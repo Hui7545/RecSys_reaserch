@@ -48,8 +48,10 @@ def prepare_genrec_cache():
     items = read_json(beauty_cache / "items.json")
     interactions = read_json(beauty_cache / "Beauty.inter.json")
     texts = read_json(beauty_cache / "texts.json")
-    if len(items) != 12101 or len(texts) != len(items) or set(texts) != set(items):
-        raise ValueError("The preserved Beauty catalog or metadata cache is incomplete")
+    if len(items) != 12101:
+        raise ValueError("Expected 12,101 items in the preserved Beauty catalog")
+    if not isinstance(texts, list) or len(texts) != len(items):
+        raise ValueError("Expected one metadata text per Beauty item in catalog order")
     if len(interactions) != 22363 or list(interactions) != [str(index) for index in range(len(interactions))]:
         raise ValueError("Beauty interactions must preserve the complete contiguous user order")
     if len(set(items)) != len(items):
@@ -72,7 +74,7 @@ def prepare_genrec_cache():
         "user2id": user2id, "item2id": item2id,
         "id2user": ["[PAD]", *users], "id2item": ["[PAD]", *items],
     })
-    write_json(processed / "metadata.sentence.json", texts)
+    write_json(processed / "metadata.sentence.json", dict(zip(items, texts, strict=True)))
     return len(items), len(interactions), sum(len(sequence) for sequence in interactions.values())
 
 
@@ -199,9 +201,9 @@ def fit(pipeline, train_loader, validation_loader, output_dir):
         if score > best_score:
             best_epoch = epoch
             best_score = score
-        temporary_checkpoint = checkpoint.with_suffix(".tmp")
-        torch.save(pipeline.accelerator.unwrap_model(model).state_dict(), temporary_checkpoint)
-        temporary_checkpoint.replace(checkpoint)
+            temporary_checkpoint = checkpoint.with_suffix(".tmp")
+            torch.save(pipeline.accelerator.unwrap_model(model).state_dict(), temporary_checkpoint)
+            temporary_checkpoint.replace(checkpoint)
         record = {
             "evaluation": epoch, **metrics, "train_loss": total_loss / len(train_loader),
             "seconds": round(time.monotonic() - start, 2), "optimizer_steps": scheduler.last_epoch,

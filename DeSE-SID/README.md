@@ -4,7 +4,7 @@ This repository reproduces the DeSE-SID semantic-ID hierarchy and its TIGER next
 
 ## Colab A100 run
 
-Open [DeSE-SID-Colab-A100.ipynb](DeSE-SID-Colab-A100.ipynb) in Colab, select an A100 GPU runtime, then run the cells in order. The notebook clones this repository into /content, installs the Colab dependencies, verifies the preserved cache, generates the SID hierarchy on cuda:0, trains TIGER in one process, and copies the outputs to Drive.
+Open [DeSE-SID-Colab-A100.ipynb](DeSE-SID-Colab-A100.ipynb) in Colab, select an A100 GPU runtime, then run the cells in order. The first cell updates an existing /content checkout when available or clones the repository when needed. The notebook installs the Colab dependencies, verifies the preserved cache, generates the SID hierarchy on cuda:0, trains TIGER in one process, and copies the outputs to Drive.
 
 The checked-in cache contains 12,101 ASINs, 22,363 user sequences, their processed metadata text, and 768-dimensional Sentence-T5 embeddings. The embedding model does not need to run again. The raw SNAP review and metadata archives are not included. To rebuild a missing cache, main.py can download those source files from Stanford SNAP and regenerate the same cache.
 
