@@ -1,0 +1,105 @@
+{
+  "initial_sha256": "87e3413fa583151e7e52ddcd7564a938aa180cb5c3a6280e256013fbd305bb9c",
+  "reverse_sha256": "aa744ca0fb345bbebcf6e716266e0f7c8db791d6acf84b376345a4bf8e231e59",
+  "entropy_bits": 9.395084244373864,
+  "graph_seed": 42,
+  "source_sha256": "2065e82b8a38e9749c5f3fbc5ecd0c9400a5c606f854af31911a31bf3faefe5e",
+  "split": {
+    "users": 22363,
+    "items": 12101,
+    "interactions": 198502,
+    "train_interactions": 153776,
+    "validation_targets": 22363,
+    "test_targets": 22363,
+    "train_catalog_size": 12068,
+    "train_adjacent_pairs": 131413,
+    "undirected_edges": 111649,
+    "undirected_weight": 131413,
+    "holdout_per_user": 2
+  },
+  "dataset": "Amazon Reviews 2014 Beauty 5-core",
+  "encoder": "sentence-transformers/sentence-t5-base",
+  "settings": {
+    "seed": 42,
+    "rank": 4,
+    "sweeps": 4,
+    "lbfgs_maxiter": 35,
+    "bucket_prior_mass": 50.0,
+    "same_day_weight": 0.5,
+    "ridge": 0.0003,
+    "strong_reverse_min_events": 2
+  },
+  "data_sha256": {
+    "items.json": "9dc382bb37fe5ca4801c8ddba77c9317a441ddec5be22bf06970fdef6b46afdf",
+    "Beauty.inter.json": "ee5a1dbca3c8fb7651322f5b04f7a3965da655d01f6e80d366e4d60ac116b08c",
+    "all_seqs.json": "63aae9eebdca932c8b379ca3aafe7a5e2e7303ea08a8032973c32b772d880c45",
+    "id_mapping.json": "4d88fede709699e3415962419728b07dc8600140ebc000484dd371c81f66a0be"
+  },
+  "cross": {
+    "events": 108450,
+    "same_day": 43894,
+    "later_day": 64556,
+    "unique_edges": 100924,
+    "weighted_overlap_rewired": 0.09918153127637191,
+    "event_endpoint_pair_unchanged_rewired": 0.04464730290456431
+  },
+  "protection": {
+    "cold_items": 33,
+    "locked_items_including_cold": 2220,
+    "strong_reverse_edges": 1382,
+    "strong_reverse_events": 6606,
+    "locked_reverse_edges": 1372,
+    "locked_reverse_events": 6576,
+    "initial_reverse_rule_events": 10937
+  },
+  "books": {
+    "protected": {
+      "changed_items": 11167,
+      "changed_from_reverse": 8314,
+      "locked_items": 2220,
+      "reverse_rule_events": 7486,
+      "final_objective": {
+        "bucket_nll_nats": 4.361910350714647,
+        "leaf_nll_nats": 2.248161085125088,
+        "objective_nats": 6.63176978062428
+      },
+      "sha256": "3dbc33b18ab8189d835d4789a946c3abde0c661817c3f7bde724ba12728643c5"
+    },
+    "unprotected": {
+      "changed_items": 11183,
+      "changed_from_reverse": 10249,
+      "locked_items": 33,
+      "reverse_rule_events": 2427,
+      "final_objective": {
+        "bucket_nll_nats": 4.351651593257738,
+        "leaf_nll_nats": 2.144582811014324,
+        "objective_nats": 6.5211862275617705
+      },
+      "sha256": "2330f773c2b88218585eb8ad433829e07953b507df3ee0c06aaea818b8e73118"
+    },
+    "rewired": {
+      "changed_items": 11168,
+      "changed_from_reverse": 8418,
+      "locked_items": 2220,
+      "reverse_rule_events": 7424,
+      "final_objective": {
+        "bucket_nll_nats": 4.3682290328861635,
+        "leaf_nll_nats": 2.2439461884927483,
+        "objective_nats": 6.632216931391736
+      },
+      "sha256": "62130fe934213d4c4fe89b3712600e19fbacd576a6f4db0d2955d3cceb94146e"
+    },
+    "source_blind": {
+      "changed_items": 11166,
+      "changed_from_reverse": 8502,
+      "locked_items": 2220,
+      "reverse_rule_events": 7439,
+      "final_objective": {
+        "bucket_nll_nats": 4.411304538383108,
+        "leaf_nll_nats": 2.2542282241584095,
+        "objective_nats": 6.667920237243813
+      },
+      "sha256": "bcc562a1a42c70ef41b13a2bd7921ca37d8fe0fb01c6e778dcf22322830336cf"
+    }
+  }
+}

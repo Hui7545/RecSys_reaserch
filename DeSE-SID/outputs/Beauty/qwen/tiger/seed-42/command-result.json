@@ -1,0 +1,16 @@
+{
+  "best_epoch": 74,
+  "best_val_score": 0.04516705125570297,
+  "test_results": {
+    "recall@5": 0.03774091228842735,
+    "recall@10": 0.06161963939666748,
+    "ndcg@5": 0.024645673111081123,
+    "ndcg@10": 0.0322553813457489
+  },
+  "checkpoint": {
+    "path": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/qwen/tiger/seed-42/checkpoints/Beauty-DeSE-SID-Qwen-TIGER-seed42-Dec-24-2026_13-58-7e9ba6ad.pth",
+    "size": 19736259,
+    "sha256": "7e650e71ab8a93cf977a61fed622326aa5e582550621c3ba1007f4cd61246fd9"
+  },
+  "peak_gpu_memory_bytes": 8197767168
+}

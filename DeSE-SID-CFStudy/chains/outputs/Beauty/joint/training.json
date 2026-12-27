@@ -1,0 +1,171 @@
+{
+  "dataset": "Amazon Reviews 2014 Beauty 5-core",
+  "encoder": "sentence-transformers/sentence-t5-base",
+  "split": {
+    "users": 22363,
+    "items": 12101,
+    "interactions": 198502,
+    "train_interactions": 153776,
+    "validation_targets": 22363,
+    "test_targets": 22363,
+    "train_catalog_size": 12068,
+    "train_adjacent_pairs": 131413,
+    "undirected_edges": 111649,
+    "undirected_weight": 131413,
+    "holdout_per_user": 2
+  },
+  "seed": 42,
+  "source_sid_sha256": {
+    "se": "87e3413fa583151e7e52ddcd7564a938aa180cb5c3a6280e256013fbd305bb9c",
+    "reverse": "aa744ca0fb345bbebcf6e716266e0f7c8db791d6acf84b376345a4bf8e231e59"
+  },
+  "build_sha256": "183ee069d3e5b0abc9a601fffd96b85584dfc6b15967b250873bc566e2af916f",
+  "sign": -1,
+  "data_sha256": {
+    "items.json": "9dc382bb37fe5ca4801c8ddba77c9317a441ddec5be22bf06970fdef6b46afdf",
+    "Beauty.inter.json": "ee5a1dbca3c8fb7651322f5b04f7a3965da655d01f6e80d366e4d60ac116b08c",
+    "all_seqs.json": "63aae9eebdca932c8b379ca3aafe7a5e2e7303ea08a8032973c32b772d880c45",
+    "id_mapping.json": "4d88fede709699e3415962419728b07dc8600140ebc000484dd371c81f66a0be"
+  },
+  "entropy_cap_bits": 9.395084244373864,
+  "strength": 2.0,
+  "rounds": 5,
+  "uniform_trials": 8,
+  "method": "joint",
+  "diagnostics": {
+    "entropy_bits": 9.387273987409301,
+    "bucket_changes": 1250,
+    "leaf_changes": 10959,
+    "train": {
+      "all": {
+        "events": 131413,
+        "same_parent": 39120,
+        "same_bucket": 23339,
+        "minus1": 11154,
+        "plus1": 966
+      },
+      "same_day": {
+        "events": 57021,
+        "same_parent": 20328,
+        "same_bucket": 13281,
+        "minus1": 7498,
+        "plus1": 269
+      },
+      "later_day": {
+        "events": 74392,
+        "same_parent": 18792,
+        "same_bucket": 10058,
+        "minus1": 3656,
+        "plus1": 697
+      }
+    },
+    "validation": {
+      "all": {
+        "events": 22363,
+        "same_parent": 3994,
+        "same_bucket": 1811,
+        "minus1": 593,
+        "plus1": 120
+      },
+      "same_day": {
+        "events": 10662,
+        "same_parent": 2462,
+        "same_bucket": 1204,
+        "minus1": 498,
+        "plus1": 50
+      },
+      "later_day": {
+        "events": 11701,
+        "same_parent": 1532,
+        "same_bucket": 607,
+        "minus1": 95,
+        "plus1": 70
+      },
+      "later_day_unseen_both": {
+        "events": 10551,
+        "same_parent": 856,
+        "same_bucket": 219,
+        "minus1": 3,
+        "plus1": 5
+      }
+    },
+    "test": {
+      "all": {
+        "events": 22363,
+        "same_parent": 3440,
+        "same_bucket": 1577,
+        "minus1": 503,
+        "plus1": 86
+      },
+      "same_day": {
+        "events": 9719,
+        "same_parent": 2044,
+        "same_bucket": 995,
+        "minus1": 412,
+        "plus1": 26
+      },
+      "later_day": {
+        "events": 12644,
+        "same_parent": 1396,
+        "same_bucket": 582,
+        "minus1": 91,
+        "plus1": 60
+      },
+      "later_day_unseen_both": {
+        "events": 11653,
+        "same_parent": 825,
+        "same_bucket": 205,
+        "minus1": 6,
+        "plus1": 0
+      }
+    }
+  },
+  "trajectory": [
+    {
+      "round": 0,
+      "entropy_bits": 9.395084244373864,
+      "rule_weight": 10937,
+      "loss_bits": 9.228631914695674
+    },
+    {
+      "round": 1,
+      "swaps": 645,
+      "cross_bucket_swaps": 564,
+      "entropy_bits": 9.390516418785353,
+      "rule_weight": 11115,
+      "loss_bits": 9.221355072495411
+    },
+    {
+      "round": 2,
+      "swaps": 238,
+      "cross_bucket_swaps": 217,
+      "entropy_bits": 9.389176567551853,
+      "rule_weight": 11137,
+      "loss_bits": 9.219680398984055
+    },
+    {
+      "round": 3,
+      "swaps": 161,
+      "cross_bucket_swaps": 153,
+      "entropy_bits": 9.388337614745321,
+      "rule_weight": 11145,
+      "loss_bits": 9.218719692621939
+    },
+    {
+      "round": 4,
+      "swaps": 115,
+      "cross_bucket_swaps": 109,
+      "entropy_bits": 9.387610300876691,
+      "rule_weight": 11151,
+      "loss_bits": 9.217901063586622
+    },
+    {
+      "round": 5,
+      "swaps": 89,
+      "cross_bucket_swaps": 85,
+      "entropy_bits": 9.387273987409301,
+      "rule_weight": 11154,
+      "loss_bits": 9.217519092535888
+    }
+  ]
+}

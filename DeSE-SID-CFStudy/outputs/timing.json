@@ -1,0 +1,817 @@
+{
+  "train_boundary": "Each user excludes the last two events. A transition is available on its later endpoint's UTC date.",
+  "strict_cutoff": "Use only training records dated strictly before each held-out target's UTC date.",
+  "evaluation_history": "For both priors, use and exclude the same last 20 visible items, including same-day history.",
+  "prior_parameters": {
+    "smoothing": 50.0,
+    "recency": 0.6,
+    "max_lag": 16,
+    "decay": 0.5,
+    "reverse_weight": 0.35
+  },
+  "dese_catalog": {
+    "codebook_sha256": "0fd628bf5c2998f81dc9a12527c8a5fd171d2488928b44abf1cd9d65525ec52f",
+    "checkpoint_sha256": "259d30c6efb1bea839117b23cb1a16af416ba3a22761c32a2725195a2c1f4c0a",
+    "actual_sid_widths": [
+      6,
+      36,
+      216,
+      1222,
+      46
+    ],
+    "allocated_sid_widths": [
+      6,
+      36,
+      216,
+      1222,
+      55
+    ],
+    "distinct_prefixes": [
+      6,
+      36,
+      216,
+      1222,
+      12101
+    ],
+    "sid_depth": 5,
+    "n_parameters": 4912384,
+    "world_size": 4,
+    "vocab_size": 3537,
+    "size": 12101
+  },
+  "training_interactions": 153776,
+  "inputs_sha256": {
+    "Beauty.inter.json": "ee5a1dbca3c8fb7651322f5b04f7a3965da655d01f6e80d366e4d60ac116b08c",
+    "items.json": "9dc382bb37fe5ca4801c8ddba77c9317a441ddec5be22bf06970fdef6b46afdf",
+    "all_seqs.json": "63aae9eebdca932c8b379ca3aafe7a5e2e7303ea08a8032973c32b772d880c45",
+    "id_mapping.json": "4d88fede709699e3415962419728b07dc8600140ebc000484dd371c81f66a0be",
+    "cf_only.json": "8717730de008f6bda214b7d7c161a7e482cd140410b3393680193343bb070ee8"
+  },
+  "code_sha256": "d1f671b6fe35467aeedef8be9457f53edd5befa0034f2a914d2380abaa8e0d48",
+  "independent_refit_checks": [
+    {
+      "target_day_since_epoch": 12556,
+      "queries": 2,
+      "training_rows": 35
+    },
+    {
+      "target_day_since_epoch": 14723,
+      "queries": 1,
+      "training_rows": 6965
+    },
+    {
+      "target_day_since_epoch": 15090,
+      "queries": 2,
+      "training_rows": 13150
+    },
+    {
+      "target_day_since_epoch": 15313,
+      "queries": 6,
+      "training_rows": 20514
+    },
+    {
+      "target_day_since_epoch": 15506,
+      "queries": 3,
+      "training_rows": 31350
+    },
+    {
+      "target_day_since_epoch": 15698,
+      "queries": 10,
+      "training_rows": 48971
+    },
+    {
+      "target_day_since_epoch": 15890,
+      "queries": 36,
+      "training_rows": 89382
+    },
+    {
+      "target_day_since_epoch": 16082,
+      "queries": 46,
+      "training_rows": 121117
+    },
+    {
+      "target_day_since_epoch": 16274,
+      "queries": 13,
+      "training_rows": 153772
+    }
+  ],
+  "bootstrap": {
+    "samples": 10000,
+    "seed": 42,
+    "unit": "user"
+  },
+  "splits": {
+    "val": {
+      "users": 22363,
+      "full_cf_exact_archive_match": true,
+      "dese_prediction_sha256": "df9a5ec76df1431a32bdc04c67387c00cdab437c42855c2fe0510afba7715bea",
+      "full_cf_prediction_sha256": "3774f3bd409bb4e4ebafee0747d9c2d9dad658610c184084151fb53e44be2dbd",
+      "dese_full": {
+        "users": 22363,
+        "methods": {
+          "none": {
+            "recall@5": 0.07315655323525466,
+            "ndcg@5": 0.048849651841668236,
+            "recall@10": 0.10915351249832313,
+            "ndcg@10": 0.060404985238192724,
+            "hits@10": 2441
+          },
+          "flat": {
+            "recall@5": 0.09310021016858203,
+            "ndcg@5": 0.06693608789344076,
+            "recall@10": 0.12440191387559808,
+            "ndcg@10": 0.0770088731853174,
+            "hits@10": 2782
+          }
+        },
+        "paired_second_minus_first": {
+          "ndcg@10": {
+            "delta": 0.01660388794712468,
+            "ci95": [
+              0.014509158115956102,
+              0.01873232319111219
+            ]
+          },
+          "recall@10": {
+            "delta": 0.015248401377274963,
+            "ci95": [
+              0.011760497249921746,
+              0.01878102222420963
+            ]
+          },
+          "gained_hits": 959,
+          "lost_hits": 618,
+          "shared_hits": 1823
+        },
+        "contribution_to_all_ndcg@10": {
+          "none": 0.060404985238192724,
+          "flat": 0.0770088731853174
+        },
+        "paired_contribution_to_all_ndcg@10": 0.016603887947124682
+      },
+      "dese_by_first_forward_adjacent_edge_day": {
+        "seen_earlier_day": {
+          "users": 1815,
+          "methods": {
+            "none": {
+              "recall@5": 0.3884297520661157,
+              "ndcg@5": 0.2742166112589572,
+              "recall@10": 0.5300275482093664,
+              "ndcg@10": 0.32007926286429955,
+              "hits@10": 962
+            },
+            "flat": {
+              "recall@5": 0.6424242424242425,
+              "ndcg@5": 0.491743006424305,
+              "recall@10": 0.7614325068870523,
+              "ndcg@10": 0.5305407293506943,
+              "hits@10": 1382
+            }
+          },
+          "paired_second_minus_first": {
+            "ndcg@10": {
+              "delta": 0.21046146648639477,
+              "ci95": [
+                0.19626932139577383,
+                0.22492888853455223
+              ]
+            },
+            "recall@10": {
+              "delta": 0.23140495867768596,
+              "ci95": [
+                0.21101928374655649,
+                0.2528925619834711
+              ]
+            },
+            "gained_hits": 443,
+            "lost_hits": 23,
+            "shared_hits": 939
+          },
+          "contribution_to_all_ndcg@10": {
+            "none": 0.025977903774033164,
+            "flat": 0.04305913445295846
+          },
+          "paired_contribution_to_all_ndcg@10": 0.017081230678925297
+        },
+        "seen_same_day": {
+          "users": 44,
+          "methods": {
+            "none": {
+              "recall@5": 0.6590909090909091,
+              "ndcg@5": 0.51027439537755,
+              "recall@10": 0.7954545454545454,
+              "ndcg@10": 0.5556283934078323,
+              "hits@10": 35
+            },
+            "flat": {
+              "recall@5": 0.75,
+              "ndcg@5": 0.6405517599088513,
+              "recall@10": 0.8181818181818182,
+              "ndcg@10": 0.6611326621535695,
+              "hits@10": 36
+            }
+          },
+          "paired_second_minus_first": {
+            "ndcg@10": {
+              "delta": 0.10550426874573705,
+              "ci95": [
+                0.04916475109667505,
+                0.1673340679655553
+              ]
+            },
+            "recall@10": {
+              "delta": 0.022727272727272728,
+              "ci95": [
+                -0.045454545454545456,
+                0.11363636363636363
+              ]
+            },
+            "gained_hits": 2,
+            "lost_hits": 1,
+            "shared_hits": 34
+          },
+          "contribution_to_all_ndcg@10": {
+            "none": 0.00109321867861846,
+            "flat": 0.0013008020898250259
+          },
+          "paired_contribution_to_all_ndcg@10": 0.00020758341120656588
+        },
+        "seen_later_day": {
+          "users": 653,
+          "methods": {
+            "none": {
+              "recall@5": 0.27565084226646247,
+              "ndcg@5": 0.1790308018615962,
+              "recall@10": 0.38131699846860645,
+              "ndcg@10": 0.2127750321869615,
+              "hits@10": 249
+            },
+            "flat": {
+              "recall@5": 0.4655436447166922,
+              "ndcg@5": 0.3255403409509496,
+              "recall@10": 0.6125574272588055,
+              "ndcg@10": 0.3729068547978964,
+              "hits@10": 400
+            }
+          },
+          "paired_second_minus_first": {
+            "ndcg@10": {
+              "delta": 0.16013182261093495,
+              "ci95": [
+                0.1383036906445019,
+                0.18299376916656965
+              ]
+            },
+            "recall@10": {
+              "delta": 0.23124042879019907,
+              "ci95": [
+                0.19295558958652373,
+                0.26952526799387444
+              ]
+            },
+            "gained_hits": 172,
+            "lost_hits": 21,
+            "shared_hits": 228
+          },
+          "contribution_to_all_ndcg@10": {
+            "none": 0.006213034745699855,
+            "flat": 0.010888886830167078
+          },
+          "paired_contribution_to_all_ndcg@10": 0.004675852084467223
+        },
+        "unseen": {
+          "users": 19851,
+          "methods": {
+            "none": {
+              "recall@5": 0.036370963679411616,
+              "ndcg@5": 0.022939017061507482,
+              "recall@10": 0.06019847866606216,
+              "ndcg@10": 0.030552772024329742,
+              "hits@10": 1195
+            },
+            "flat": {
+              "recall@5": 0.029167296357866104,
+              "ndcg@5": 0.01831726647644665,
+              "recall@10": 0.04856178530048864,
+              "ndcg@10": 0.024513626212984703,
+              "hits@10": 964
+            }
+          },
+          "paired_second_minus_first": {
+            "ndcg@10": {
+              "delta": -0.0060391458113450355,
+              "ci95": [
+                -0.007607473351513295,
+                -0.0045000543645145425
+              ]
+            },
+            "recall@10": {
+              "delta": -0.011636693365573523,
+              "ci95": [
+                -0.014608835826910483,
+                -0.008664550904236562
+              ]
+            },
+            "gained_hits": 342,
+            "lost_hits": 573,
+            "shared_hits": 622
+          },
+          "contribution_to_all_ndcg@10": {
+            "none": 0.02712082803984124,
+            "flat": 0.021760049812366827
+          },
+          "paired_contribution_to_all_ndcg@10": -0.005360778227474414
+        }
+      },
+      "cf_only_by_predecessor_day": {
+        "all": {
+          "users": 22363,
+          "methods": {
+            "full_train": {
+              "recall@5": 0.07964047757456513,
+              "ndcg@5": 0.058836875186513336,
+              "recall@10": 0.10588919196887717,
+              "ndcg@10": 0.0673097004123962,
+              "hits@10": 2368
+            },
+            "strict_earlier_days": {
+              "recall@5": 0.06470509323436033,
+              "ndcg@5": 0.04713974016362628,
+              "recall@10": 0.08531950096140947,
+              "ndcg@10": 0.0537824138255782,
+              "hits@10": 1908
+            }
+          },
+          "paired_second_minus_first": {
+            "ndcg@10": {
+              "delta": -0.013527286586817996,
+              "ci95": [
+                -0.015047833667577311,
+                -0.012031807759912031
+              ]
+            },
+            "recall@10": {
+              "delta": -0.02056969100746769,
+              "ci95": [
+                -0.023029110584447524,
+                -0.018110271430487858
+              ]
+            },
+            "gained_hits": 155,
+            "lost_hits": 615,
+            "shared_hits": 1753
+          },
+          "contribution_to_all_ndcg@10": {
+            "full_train": 0.0673097004123962,
+            "strict_earlier_days": 0.0537824138255782
+          },
+          "paired_contribution_to_all_ndcg@10": -0.013527286586818003
+        },
+        "same_day": {
+          "users": 10662,
+          "methods": {
+            "full_train": {
+              "recall@5": 0.11789532920652786,
+              "ndcg@5": 0.08884998746372773,
+              "recall@10": 0.15156631026073908,
+              "ndcg@10": 0.09972804498127295,
+              "hits@10": 1616
+            },
+            "strict_earlier_days": {
+              "recall@5": 0.09594822734946538,
+              "ndcg@5": 0.07173672793259117,
+              "recall@10": 0.12155317951603826,
+              "ndcg@10": 0.0800059678671973,
+              "hits@10": 1296
+            }
+          },
+          "paired_second_minus_first": {
+            "ndcg@10": {
+              "delta": -0.019722077114075653,
+              "ci95": [
+                -0.022391122448347955,
+                -0.01710737746698985
+              ]
+            },
+            "recall@10": {
+              "delta": -0.030013130744700807,
+              "ci95": [
+                -0.03404614518851998,
+                -0.026167698368036015
+              ]
+            },
+            "gained_hits": 83,
+            "lost_hits": 403,
+            "shared_hits": 1213
+          },
+          "contribution_to_all_ndcg@10": {
+            "full_train": 0.04754730651479373,
+            "strict_earlier_days": 0.03814441843223439
+          },
+          "paired_contribution_to_all_ndcg@10": -0.009402888082559346
+        },
+        "cross_day": {
+          "users": 11701,
+          "methods": {
+            "full_train": {
+              "recall@5": 0.04478249722245962,
+              "ndcg@5": 0.0314888021073184,
+              "recall@10": 0.06426801128108708,
+              "ndcg@10": 0.03776996963781588,
+              "hits@10": 752
+            },
+            "strict_earlier_days": {
+              "recall@5": 0.03623621912657038,
+              "ndcg@5": 0.024726862324748942,
+              "recall@10": 0.05230322194684215,
+              "ndcg@10": 0.029887402015327528,
+              "hits@10": 612
+            }
+          },
+          "paired_second_minus_first": {
+            "ndcg@10": {
+              "delta": -0.007882567622488354,
+              "ci95": [
+                -0.009517022315395824,
+                -0.006258819389170002
+              ]
+            },
+            "recall@10": {
+              "delta": -0.011964789334244936,
+              "ci95": [
+                -0.014785061105888385,
+                -0.00922998034356038
+              ]
+            },
+            "gained_hits": 72,
+            "lost_hits": 212,
+            "shared_hits": 540
+          },
+          "contribution_to_all_ndcg@10": {
+            "full_train": 0.01976239389760245,
+            "strict_earlier_days": 0.0156379953933438
+          },
+          "paired_contribution_to_all_ndcg@10": -0.00412439850425865
+        }
+      },
+      "users_with_later_training_records": 22361,
+      "median_fraction_of_training_records_strictly_later": 0.2542919571324524
+    },
+    "test": {
+      "users": 22363,
+      "full_cf_exact_archive_match": true,
+      "dese_prediction_sha256": "804cc9c6ac3632f050c345cc20ce8524afcd80442a365789f2c10b62c35ab56b",
+      "full_cf_prediction_sha256": "9ce092b40ef56bbfcd0a6786cbb6c06a287fb14286ecb82a5852fdf5e5b5f912",
+      "dese_full": {
+        "users": 22363,
+        "methods": {
+          "none": {
+            "recall@5": 0.054867414926441,
+            "ndcg@5": 0.035807952146254735,
+            "recall@10": 0.08286008138442964,
+            "ndcg@10": 0.044814801314955396,
+            "hits@10": 1853
+          },
+          "flat": {
+            "recall@5": 0.07212806868488128,
+            "ndcg@5": 0.051756211167510516,
+            "recall@10": 0.10065733577784734,
+            "ndcg@10": 0.06098290171992284,
+            "hits@10": 2251
+          }
+        },
+        "paired_second_minus_first": {
+          "ndcg@10": {
+            "delta": 0.016168100404967457,
+            "ci95": [
+              0.014085760979123684,
+              0.018255028059290267
+            ]
+          },
+          "recall@10": {
+            "delta": 0.0177972543934177,
+            "ci95": [
+              0.014398783705227385,
+              0.021240441801189464
+            ]
+          },
+          "gained_hits": 950,
+          "lost_hits": 552,
+          "shared_hits": 1301
+        },
+        "contribution_to_all_ndcg@10": {
+          "none": 0.044814801314955396,
+          "flat": 0.06098290171992284
+        },
+        "paired_contribution_to_all_ndcg@10": 0.016168100404967446
+      },
+      "dese_by_first_forward_adjacent_edge_day": {
+        "seen_earlier_day": {
+          "users": 1441,
+          "methods": {
+            "none": {
+              "recall@5": 0.33171408743927827,
+              "ndcg@5": 0.2289456810790751,
+              "recall@10": 0.45246356696738377,
+              "ndcg@10": 0.2679427163348851,
+              "hits@10": 652
+            },
+            "flat": {
+              "recall@5": 0.6155447605829285,
+              "ndcg@5": 0.4772604378061065,
+              "recall@10": 0.7501734906315058,
+              "ndcg@10": 0.520868208816621,
+              "hits@10": 1081
+            }
+          },
+          "paired_second_minus_first": {
+            "ndcg@10": {
+              "delta": 0.2529254924817359,
+              "ci95": [
+                0.23477728103704773,
+                0.2708335128101708
+              ]
+            },
+            "recall@10": {
+              "delta": 0.29770992366412213,
+              "ci95": [
+                0.2734212352532963,
+                0.32338653712699517
+              ]
+            },
+            "gained_hits": 447,
+            "lost_hits": 18,
+            "shared_hits": 634
+          },
+          "contribution_to_all_ndcg@10": {
+            "none": 0.017265369326055068,
+            "flat": 0.033563076908498454
+          },
+          "paired_contribution_to_all_ndcg@10": 0.016297707582443387
+        },
+        "seen_same_day": {
+          "users": 43,
+          "methods": {
+            "none": {
+              "recall@5": 0.4883720930232558,
+              "ndcg@5": 0.3869998880022256,
+              "recall@10": 0.7209302325581395,
+              "ndcg@10": 0.46104962186904713,
+              "hits@10": 31
+            },
+            "flat": {
+              "recall@5": 0.7441860465116279,
+              "ndcg@5": 0.6052573794076354,
+              "recall@10": 0.8372093023255814,
+              "ndcg@10": 0.6350163408593382,
+              "hits@10": 36
+            }
+          },
+          "paired_second_minus_first": {
+            "ndcg@10": {
+              "delta": 0.17396671899029112,
+              "ci95": [
+                0.09649462947222809,
+                0.2564657195040651
+              ]
+            },
+            "recall@10": {
+              "delta": 0.11627906976744186,
+              "ci95": [
+                0.0,
+                0.23255813953488372
+              ]
+            },
+            "gained_hits": 6,
+            "lost_hits": 1,
+            "shared_hits": 30
+          },
+          "contribution_to_all_ndcg@10": {
+            "none": 0.0008865149461328545,
+            "flat": 0.0012210214486853973
+          },
+          "paired_contribution_to_all_ndcg@10": 0.0003345065025525428
+        },
+        "seen_later_day": {
+          "users": 441,
+          "methods": {
+            "none": {
+              "recall@5": 0.23809523809523808,
+              "ndcg@5": 0.16576399157082256,
+              "recall@10": 0.3492063492063492,
+              "ndcg@10": 0.20118177089181447,
+              "hits@10": 154
+            },
+            "flat": {
+              "recall@5": 0.47845804988662133,
+              "ndcg@5": 0.3377515469639774,
+              "recall@10": 0.6530612244897959,
+              "ndcg@10": 0.3941529184477206,
+              "hits@10": 288
+            }
+          },
+          "paired_second_minus_first": {
+            "ndcg@10": {
+              "delta": 0.1929711475559061,
+              "ci95": [
+                0.1629233380135162,
+                0.22346517679288297
+              ]
+            },
+            "recall@10": {
+              "delta": 0.30385487528344673,
+              "ci95": [
+                0.2585034013605442,
+                0.3492063492063492
+              ]
+            },
+            "gained_hits": 141,
+            "lost_hits": 7,
+            "shared_hits": 147
+          },
+          "contribution_to_all_ndcg@10": {
+            "none": 0.003967319275736268,
+            "flat": 0.007772724457158913
+          },
+          "paired_contribution_to_all_ndcg@10": 0.0038054051814226447
+        },
+        "unseen": {
+          "users": 20438,
+          "methods": {
+            "none": {
+              "recall@5": 0.030482434680497113,
+              "ndcg@5": 0.01864759721816807,
+              "recall@10": 0.04971132204716704,
+              "ndcg@10": 0.024833234801062667,
+              "hits@10": 1016
+            },
+            "flat": {
+              "recall@5": 0.023632449359037088,
+              "ndcg@5": 0.014420068496662873,
+              "recall@10": 0.041393482728251295,
+              "ndcg@10": 0.02016158149356529,
+              "hits@10": 846
+            }
+          },
+          "paired_second_minus_first": {
+            "ndcg@10": {
+              "delta": -0.004671653307497377,
+              "ci95": [
+                -0.006117839328992245,
+                -0.003215257744659184
+              ]
+            },
+            "recall@10": {
+              "delta": -0.008317839318915745,
+              "ci95": [
+                -0.01115569038066347,
+                -0.00547998825716802
+              ]
+            },
+            "gained_hits": 356,
+            "lost_hits": 526,
+            "shared_hits": 490
+          },
+          "contribution_to_all_ndcg@10": {
+            "none": 0.0226955977670312,
+            "flat": 0.018426078905580085
+          },
+          "paired_contribution_to_all_ndcg@10": -0.004269518861451115
+        }
+      },
+      "cf_only_by_predecessor_day": {
+        "all": {
+          "users": 22363,
+          "methods": {
+            "full_train": {
+              "recall@5": 0.06135133926575147,
+              "ndcg@5": 0.045320932186465886,
+              "recall@10": 0.08415686625229173,
+              "ndcg@10": 0.05267209588361933,
+              "hits@10": 1882
+            },
+            "strict_earlier_days": {
+              "recall@5": 0.05106649376201762,
+              "ndcg@5": 0.03736914161755668,
+              "recall@10": 0.07123373429325225,
+              "ndcg@10": 0.043850786599316786,
+              "hits@10": 1593
+            }
+          },
+          "paired_second_minus_first": {
+            "ndcg@10": {
+              "delta": -0.008821309284302555,
+              "ci95": [
+                -0.010117629165163131,
+                -0.00752555205116557
+              ]
+            },
+            "recall@10": {
+              "delta": -0.012923131959039484,
+              "ci95": [
+                -0.014980101059786255,
+                -0.010910879577874167
+              ]
+            },
+            "gained_hits": 132,
+            "lost_hits": 421,
+            "shared_hits": 1461
+          },
+          "contribution_to_all_ndcg@10": {
+            "full_train": 0.05267209588361933,
+            "strict_earlier_days": 0.043850786599316786
+          },
+          "paired_contribution_to_all_ndcg@10": -0.008821309284302546
+        },
+        "same_day": {
+          "users": 9719,
+          "methods": {
+            "full_train": {
+              "recall@5": 0.09692355180574133,
+              "ndcg@5": 0.07396337623189746,
+              "recall@10": 0.12624755633295606,
+              "ndcg@10": 0.08341563362096165,
+              "hits@10": 1227
+            },
+            "strict_earlier_days": {
+              "recall@5": 0.07902047535754707,
+              "ndcg@5": 0.060282861251072566,
+              "recall@10": 0.10299413519909456,
+              "ndcg@10": 0.06799941880777667,
+              "hits@10": 1001
+            }
+          },
+          "paired_second_minus_first": {
+            "ndcg@10": {
+              "delta": -0.01541621481318498,
+              "ci95": [
+                -0.017879749490756963,
+                -0.012978318378831524
+              ]
+            },
+            "recall@10": {
+              "delta": -0.02325342113386151,
+              "ci95": [
+                -0.027060397160201668,
+                -0.01944644510752135
+              ]
+            },
+            "gained_hits": 66,
+            "lost_hits": 292,
+            "shared_hits": 935
+          },
+          "contribution_to_all_ndcg@10": {
+            "full_train": 0.036252584320624524,
+            "strict_earlier_days": 0.02955266965043963
+          },
+          "paired_contribution_to_all_ndcg@10": -0.006699914670184895
+        },
+        "cross_day": {
+          "users": 12644,
+          "methods": {
+            "full_train": {
+              "recall@5": 0.03400822524517558,
+              "ndcg@5": 0.023304488523262046,
+              "recall@10": 0.05180322682695349,
+              "ndcg@10": 0.029040615080927954,
+              "hits@10": 655
+            },
+            "strict_earlier_days": {
+              "recall@5": 0.02957924707371085,
+              "ndcg@5": 0.01975616778663759,
+              "recall@10": 0.04682062638405568,
+              "ndcg@10": 0.02528857871937203,
+              "hits@10": 592
+            }
+          },
+          "paired_second_minus_first": {
+            "ndcg@10": {
+              "delta": -0.003752036361555932,
+              "ci95": [
+                -0.00496985814359275,
+                -0.002554180615134353
+              ]
+            },
+            "recall@10": {
+              "delta": -0.004982600442897817,
+              "ci95": [
+                -0.0071180006327111675,
+                -0.002847200253084467
+              ]
+            },
+            "gained_hits": 66,
+            "lost_hits": 129,
+            "shared_hits": 526
+          },
+          "contribution_to_all_ndcg@10": {
+            "full_train": 0.016419511562994815,
+            "strict_earlier_days": 0.01429811694887716
+          },
+          "paired_contribution_to_all_ndcg@10": -0.0021213946141176547
+        }
+      },
+      "users_with_later_training_records": 22352,
+      "median_fraction_of_training_records_strictly_later": 0.17053376339610862
+    }
+  }
+}

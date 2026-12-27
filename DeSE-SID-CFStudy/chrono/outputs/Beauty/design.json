@@ -1,0 +1,200 @@
+{
+  "books": {
+    "se": {
+      "entropy_bits": 9.712699225462684,
+      "changed_buckets": 0,
+      "changed_leaves": 0,
+      "train_edge_counts": {
+        "events": 173686,
+        "same_parent": 53802,
+        "same_bucket": 32183,
+        "minus1": 2507,
+        "plus1": 2740
+      },
+      "sha256": "f7accc0a93a42c80cb16d5fe20fed661b0e376c9d0a8864a53347c6bfafe0f8d"
+    },
+    "reverse": {
+      "entropy_bits": 9.712699225462684,
+      "changed_buckets": 0,
+      "changed_leaves": 10445,
+      "train_edge_counts": {
+        "events": 173686,
+        "same_parent": 53802,
+        "same_bucket": 32183,
+        "minus1": 8727,
+        "plus1": 1437
+      },
+      "sha256": "7166d4007fc4f9f9c2d3904b20552b4be117428e63c179a539d1ff9864e81a40"
+    },
+    "joint": {
+      "entropy_bits": 9.698065274341719,
+      "changed_buckets": 202,
+      "changed_leaves": 10448,
+      "train_edge_counts": {
+        "events": 173686,
+        "same_parent": 53802,
+        "same_bucket": 31757,
+        "minus1": 8740,
+        "plus1": 1484
+      },
+      "sha256": "7223ee00250c571c1261179a0d469e69e23ddb4f7a0d330258b35b9ec30906f2"
+    },
+    "rewired": {
+      "entropy_bits": 9.712699225462684,
+      "changed_buckets": 0,
+      "changed_leaves": 10432,
+      "train_edge_counts": {
+        "events": 173686,
+        "same_parent": 53802,
+        "same_bucket": 32183,
+        "minus1": 3041,
+        "plus1": 2003
+      },
+      "sha256": "3c7b999fc7e7482dd4d7d8c4631c474517b011b7a6625dc05f98937988032ac4"
+    }
+  },
+  "joint_trace": [
+    {
+      "round": 0,
+      "entropy_bits": 9.712699225462684,
+      "rule_weight": 8697,
+      "loss_bits": 9.612552984545166
+    },
+    {
+      "round": 1,
+      "swaps": 364,
+      "cross_bucket_swaps": 166,
+      "entropy_bits": 9.700061097247357,
+      "rule_weight": 8717,
+      "loss_bits": 9.599684555672331
+    },
+    {
+      "round": 2,
+      "swaps": 71,
+      "cross_bucket_swaps": 39,
+      "entropy_bits": 9.698921551250052,
+      "rule_weight": 8738,
+      "loss_bits": 9.598303193984643
+    },
+    {
+      "round": 3,
+      "swaps": 32,
+      "cross_bucket_swaps": 20,
+      "entropy_bits": 9.698582483395,
+      "rule_weight": 8743,
+      "loss_bits": 9.597906550965213
+    },
+    {
+      "round": 4,
+      "swaps": 16,
+      "cross_bucket_swaps": 9,
+      "entropy_bits": 9.69831215708585,
+      "rule_weight": 8744,
+      "loss_bits": 9.597624709623187
+    },
+    {
+      "round": 5,
+      "swaps": 16,
+      "cross_bucket_swaps": 12,
+      "entropy_bits": 9.698065274341719,
+      "rule_weight": 8740,
+      "loss_bits": 9.597423887010558
+    }
+  ],
+  "rewire": {
+    "proposed": 643520,
+    "accepted": 462611,
+    "original_events": 32183,
+    "shared_events": 14767,
+    "buckets_with_edges": 1109,
+    "buckets_changed": 1051,
+    "weighted_overlap": 0.4588447316906441
+  },
+  "widths": [
+    6,
+    36,
+    216,
+    1224,
+    21
+  ],
+  "tree_seed": 42,
+  "rule_coefficient": 2.0,
+  "joint_rounds": 5,
+  "joint_uniform_trials_per_active_item": 8,
+  "rewire_proposals_per_event": 20,
+  "coverage": {
+    "cutoff_utc": "2014-01-23",
+    "catalog_all": 12101,
+    "catalog_train_known": 11599,
+    "users_all": 22363,
+    "users_train_known": 20109,
+    "train_interactions": 146197,
+    "cutoff_day_interactions_removed": 235,
+    "test_users_future_day": 12260,
+    "test_users_future_with_history": 10010,
+    "test_users_future_with_available_target": 11068,
+    "test_targets_all": 25306,
+    "test_targets_train_known": 23327,
+    "test_targets_with_history": 17343,
+    "test_targets_train_known_with_history": 15913,
+    "test_targets_history_repeats": 0,
+    "train_baskets": 91503,
+    "train_next_day_target_examples": 106601,
+    "largest_train_basket": 36,
+    "train_directed_events": 173686,
+    "train_distinct_directed_edges": 154701,
+    "train_graph_items": 11574,
+    "test_users_eligible": 9047,
+    "test_targets_eligible": 15913,
+    "test_users_eligible_single_target": 5717,
+    "cutoff_prior_fraction_of_leave_two_records": 0.7998452294246177,
+    "test_first_day_range_utc": [
+      "2014-01-24",
+      "2014-07-22"
+    ]
+  },
+  "data_sha256": {
+    "items.json": "9dc382bb37fe5ca4801c8ddba77c9317a441ddec5be22bf06970fdef6b46afdf",
+    "Beauty.inter.json": "ee5a1dbca3c8fb7651322f5b04f7a3965da655d01f6e80d366e4d60ac116b08c",
+    "Beauty.emb-sentence-t5-base-td.npy": "17d8d4253acb28e039d753862048f825aa7ff1aaa37b20227def00c9b4727a2c",
+    "all_seqs.json": "63aae9eebdca932c8b379ca3aafe7a5e2e7303ea08a8032973c32b772d880c45",
+    "id_mapping.json": "4d88fede709699e3415962419728b07dc8600140ebc000484dd371c81f66a0be"
+  },
+  "settings": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "max_history_days": 20,
+    "batch_size": 512,
+    "epochs": 5,
+    "embedding_per_token": 16,
+    "hidden_dim": 64,
+    "learning_rate": 0.003,
+    "weight_decay": 0.01,
+    "grad_clip": 2.0,
+    "device": "cpu",
+    "torch_threads": 4,
+    "torch_version": "2.8.0+cu126",
+    "numpy_version": "2.2.6",
+    "sources": {
+      "data.py": "a472b0d4695b5f46687fe0f41866a66ae927b23f8801656e1cc824f464ef35f2",
+      "model.py": "fc205f536b6ae9bf9a265f78b0a6cb0d9334e10397bea12db0bda3ab3d7966ac",
+      "probe.py": "ad73d7cec4da09c050185d86babf6fc0222a7b590d1f8202591d664974ecab09"
+    }
+  },
+  "relations": [
+    "forward_seen",
+    "reverse_only",
+    "unseen_both"
+  ],
+  "optimizer_source_sha256": {
+    "DeSE-SID-CFStudy/chrono/codebooks.py": "9e17e28434d25d510c2e508b4ed83d9d205c9232ed3002a6f558cfe338ea48c8",
+    "DeSE-SID-CFStudy/chains/build.py": "183ee069d3e5b0abc9a601fffd96b85584dfc6b15967b250873bc566e2af916f",
+    "DeSE-SID-CFStudy/roles/build.py": "6bdfda44ecd67355d9abafbd321e080649b44eb0287b878982bad3e829b25013",
+    "DeSE-SID-CFStudy/prefix/slot_exchange.py": "ae22135c879d437455c198ec938aef4ebc44e5c89008b7aa045b7e7afed6cf12",
+    "DeSE-SID-Rank/hard_tree.py": "760ab2b10842b970fec4cac9bf1dbed65a2ed1e94db309d28aa13772654b6059",
+    "DeSE-SID-Predictive/objective.py": "c7f3043b78766a9c19d68b4de3bc1f2098ce592e45e2e98528a13065b82811be"
+  }
+}

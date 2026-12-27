@@ -1,0 +1,22 @@
+{
+  "best_epoch": 48,
+  "best_val_score": 0.04807722568511963,
+  "stop_epoch": 68,
+  "test_results": {
+    "recall@5": 0.041497115045785904,
+    "recall@10": 0.06734337657690048,
+    "ndcg@5": 0.026742929592728615,
+    "ndcg@10": 0.03506312146782875
+  },
+  "checkpoint": {
+    "path": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/gris_ddp/recdmon-t5/seed-42/checkpoints/best.pth",
+    "size": 19686075,
+    "sha256": "47f05c4ba6b3e2773e12acec508b5f405f828060b3dc958070a69e0d4ce08f7f"
+  },
+  "peak_gpu_memory_bytes": [
+    1799356416,
+    1799356416,
+    1799356416,
+    1799356416
+  ]
+}

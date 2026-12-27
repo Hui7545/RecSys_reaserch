@@ -1,0 +1,210 @@
+{
+  "dataset": "Amazon Reviews 2014 Beauty 5-core",
+  "encoder": "sentence-transformers/sentence-t5-base",
+  "embedding_shape": [
+    12101,
+    768
+  ],
+  "split": {
+    "users": 22363,
+    "items": 12101,
+    "interactions": 198502,
+    "train_interactions": 153776,
+    "validation_targets": 22363,
+    "test_targets": 22363,
+    "train_catalog_size": 12068,
+    "train_adjacent_pairs": 131413,
+    "undirected_edges": 111649,
+    "undirected_weight": 131413,
+    "holdout_per_user": 2
+  },
+  "seed": 42,
+  "prior": {
+    "smoothing": 50.0,
+    "recency": 0.6,
+    "max_lag": 16,
+    "decay": 0.5,
+    "reverse_weight": 0.35
+  },
+  "folds": 3,
+  "queries": 131413,
+  "top_k": 20,
+  "max_history": 20,
+  "rounds": 5,
+  "trials": 8,
+  "depths": [
+    3,
+    4
+  ],
+  "leaf_order": "catalog_index",
+  "initial_sha256": "0fd628bf5c2998f81dc9a12527c8a5fd171d2488928b44abf1cd9d65525ec52f",
+  "method": "query_shuffled",
+  "lambda": 0.25,
+  "history": [
+    {
+      "epoch": 0,
+      "moves": [],
+      "entropy_bits": 9.647555638981325,
+      "prefix_lift_bits": [
+        -0.11567098237021725,
+        -0.15850173708193244
+      ],
+      "loss": 9.716098818844364
+    },
+    {
+      "epoch": 1,
+      "moves": [
+        {
+          "depth": 4,
+          "swaps": 2888,
+          "gain_bits": 0.03885021871530277
+        },
+        {
+          "depth": 3,
+          "swaps": 386,
+          "gain_bits": 0.020898008042494438
+        },
+        {
+          "depth": 2,
+          "swaps": 38,
+          "gain_bits": 0.014062567478045709
+        },
+        {
+          "depth": 1,
+          "swaps": 10,
+          "gain_bits": 0.03496227209813453
+        }
+      ],
+      "entropy_bits": 9.541658240761148,
+      "prefix_lift_bits": [
+        -0.11309369567825162,
+        -0.14957635131869834
+      ],
+      "loss": 9.607325752510386
+    },
+    {
+      "epoch": 2,
+      "moves": [
+        {
+          "depth": 4,
+          "swaps": 1680,
+          "gain_bits": 0.01963877382727367
+        },
+        {
+          "depth": 3,
+          "swaps": 231,
+          "gain_bits": 0.010980211532925891
+        },
+        {
+          "depth": 2,
+          "swaps": 38,
+          "gain_bits": 0.012978146238265376
+        },
+        {
+          "depth": 1,
+          "swaps": 6,
+          "gain_bits": 0.03374166506550974
+        }
+      ],
+      "entropy_bits": 9.466378308691056,
+      "prefix_lift_bits": [
+        -0.11073919371076127,
+        -0.14369539491066066
+      ],
+      "loss": 9.529986955846411
+    },
+    {
+      "epoch": 3,
+      "moves": [
+        {
+          "depth": 4,
+          "swaps": 1089,
+          "gain_bits": 0.010828391781426376
+        },
+        {
+          "depth": 3,
+          "swaps": 174,
+          "gain_bits": 0.006466215445910965
+        },
+        {
+          "depth": 2,
+          "swaps": 30,
+          "gain_bits": 0.010599981779387965
+        },
+        {
+          "depth": 1,
+          "swaps": 3,
+          "gain_bits": 0.003517041846296573
+        }
+      ],
+      "entropy_bits": 9.435679761617397,
+      "prefix_lift_bits": [
+        -0.10990021831850603,
+        -0.14168203518546962
+      ],
+      "loss": 9.498575324993391
+    },
+    {
+      "epoch": 4,
+      "moves": [
+        {
+          "depth": 4,
+          "swaps": 755,
+          "gain_bits": 0.0077768185862953695
+        },
+        {
+          "depth": 3,
+          "swaps": 147,
+          "gain_bits": 0.0043098284732721315
+        },
+        {
+          "depth": 2,
+          "swaps": 21,
+          "gain_bits": 0.003247865372390985
+        },
+        {
+          "depth": 1,
+          "swaps": 2,
+          "gain_bits": 0.003229278567442609
+        }
+      ],
+      "entropy_bits": 9.417656072243199,
+      "prefix_lift_bits": [
+        -0.10857085270997661,
+        -0.14085099429318024
+      ],
+      "loss": 9.480011533993988
+    },
+    {
+      "epoch": 5,
+      "moves": [
+        {
+          "depth": 4,
+          "swaps": 671,
+          "gain_bits": 0.004615352324775047
+        },
+        {
+          "depth": 3,
+          "swaps": 146,
+          "gain_bits": 0.0039056804763821233
+        },
+        {
+          "depth": 2,
+          "swaps": 17,
+          "gain_bits": 0.0018954183973778369
+        },
+        {
+          "depth": 1,
+          "swaps": 0,
+          "gain_bits": 0.0
+        }
+      ],
+      "entropy_bits": 9.407761840015352,
+      "prefix_lift_bits": [
+        -0.10788256303091182,
+        -0.13945040808949033
+      ],
+      "loss": 9.469595082795452
+    }
+  ]
+}

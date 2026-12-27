@@ -1,0 +1,612 @@
+INFO:root:Device: cuda
+INFO:root:Config:
+{
+    "dataset": "AmazonReviews2014",
+    "model": "TIGER",
+    "num_proc": "1",
+    "eval_num_proc": "1",
+    "cache_dir": "/tmp/gris-repro-assets/cache",
+    "log_dir": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/logs",
+    "tensorboard_log_dir": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/tensorboard",
+    "ckpt_dir": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints",
+    "run_id": "Beauty-DeSE-SID-TIGER-seed42",
+    "rand_seed": "42",
+    "reproducibility": "True",
+    "train_batch_size": "512",
+    "eval_batch_size": "32",
+    "final_metrics_file": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/metrics.json",
+    "num_workers": "2",
+    "lr": "0.0003",
+    "weight_decay": "0.05",
+    "scheduler": "cosine",
+    "warmup_steps": "10000",
+    "steps": "None",
+    "epochs": "150",
+    "max_grad_norm": "1.0",
+    "eval_interval": "1",
+    "patience": "20",
+    "val_eval_user_limit": "0.2",
+    "val_on_test": "False",
+    "topk": "[5, 10]",
+    "metrics": "['recall', 'ndcg']",
+    "val_metric": "ndcg@10",
+    "category": "Beauty",
+    "metadata": "sentence",
+    "split": "leave_one_out",
+    "sent_emb_model": "sentence-transformers/sentence-t5-base",
+    "sent_emb_batch_size": "512",
+    "sent_emb_dim": "768",
+    "sent_emb_pca": "-1",
+    "rq_faiss": "False",
+    "faiss_omp_num_threads": "32",
+    "rq_n_codebooks": "5",
+    "rq_codebook_size": "[6, 36, 216, 1265, 95]",
+    "rqvae_hidden_sizes": "[512, 256, 128, 32]",
+    "rqvae_dropout": "0.0",
+    "rqvae_lr": "0.4",
+    "rqvae_batch_size": "1024",
+    "rqvae_epoch": "20000",
+    "rqvae_beta": "0.25",
+    "rqvae_verbose": "500",
+    "rqvae_low_usage_threshold": "-1",
+    "deduplicate_on_creation": "False",
+    "deduplicate_on_load": "False",
+    "n_user_tokens": "2000",
+    "max_item_seq_len": "20",
+    "num_beams": "20",
+    "num_layers": "4",
+    "num_decoder_layers": "4",
+    "d_model": "128",
+    "d_ff": "1024",
+    "num_heads": "6",
+    "d_kv": "64",
+    "dropout_rate": "0.1",
+    "activation_function": "relu",
+    "feed_forward_proj": "relu",
+    "sem_ids_path": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/Beauty.sem_ids",
+    "run_local_time": "Dec-24-2026_12-27",
+    "device": "cuda",
+    "use_ddp": "False",
+    "test_nrows": "None",
+    "resume_training": "False",
+    "accelerator": "<accelerate.accelerator.Accelerator object at 0x7ac006fa9ea0>"
+}
+INFO:root:[DATASET] Amazon Reviews 2014 for category: Beauty
+INFO:root:[DATASET] Reviews have been processed...
+INFO:root:[DATASET] Metadata has been processed...
+INFO:root:[Dataset] AmazonReviews2014
+	Number of users: 22364
+	Number of items: 12102
+	Number of interactions: 198502
+	Average item sequence length: 8.875961366481846
+INFO:root:[TOKENIZER] Loading semantic IDs from /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/Beauty.sem_ids...
+INFO:root:TIGER(
+  (t5): T5ForConditionalGeneration(
+    (shared): Embedding(3620, 128)
+    (encoder): T5Stack(
+      (embed_tokens): Embedding(3620, 128)
+      (block): ModuleList(
+        (0): T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+                (relative_attention_bias): Embedding(32, 6)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerFF(
+              (DenseReluDense): T5DenseActDense(
+                (wi): Linear(in_features=128, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=128, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): ReLU()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+        (1-3): 3 x T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerFF(
+              (DenseReluDense): T5DenseActDense(
+                (wi): Linear(in_features=128, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=128, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): ReLU()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+      )
+      (final_layer_norm): T5LayerNorm()
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+    (decoder): T5Stack(
+      (embed_tokens): Embedding(3620, 128)
+      (block): ModuleList(
+        (0): T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+                (relative_attention_bias): Embedding(32, 6)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerCrossAttention(
+              (EncDecAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (2): T5LayerFF(
+              (DenseReluDense): T5DenseActDense(
+                (wi): Linear(in_features=128, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=128, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): ReLU()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+        (1-3): 3 x T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerCrossAttention(
+              (EncDecAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (2): T5LayerFF(
+              (DenseReluDense): T5DenseActDense(
+                (wi): Linear(in_features=128, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=128, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): ReLU()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+      )
+      (final_layer_norm): T5LayerNorm()
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+    (lm_head): Linear(in_features=128, out_features=3620, bias=False)
+  )
+)
+INFO:root:#Embedding parameters: 463360
+#Non-embedding parameters: 4459648
+#Total trainable parameters: 4923008
+
+INFO:root:Validation evaluation limited to 4473 randomly sampled users/sequences out of 22363 using rand_seed=42.
+2026-12-24 12:28:11.683345: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1798086491.702242 2432153 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1798086491.708021 2432153 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1798086491.725496 2432153 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1798086491.725526 2432153 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1798086491.725532 2432153 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1798086491.725535 2432153 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+2026-12-24 12:28:11.730969: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+Traceback (most recent call last):
+  File "/home/lxh/.local/lib/python3.10/site-packages/tensorboard/compat/__init__.py", line 42, in tf
+    from tensorboard.compat import notf  # noqa: F401
+ImportError: cannot import name 'notf' from 'tensorboard.compat' (/home/lxh/.local/lib/python3.10/site-packages/tensorboard/compat/__init__.py)
+
+During handling of the above exception, another exception occurred:
+
+AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+Traceback (most recent call last):
+  File "/home/lxh/.local/lib/python3.10/site-packages/tensorboard/compat/__init__.py", line 42, in tf
+    from tensorboard.compat import notf  # noqa: F401
+ImportError: cannot import name 'notf' from 'tensorboard.compat' (/home/lxh/.local/lib/python3.10/site-packages/tensorboard/compat/__init__.py)
+
+During handling of the above exception, another exception occurred:
+
+AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+Traceback (most recent call last):
+  File "/home/lxh/.local/lib/python3.10/site-packages/tensorboard/compat/__init__.py", line 42, in tf
+    from tensorboard.compat import notf  # noqa: F401
+ImportError: cannot import name 'notf' from 'tensorboard.compat' (/home/lxh/.local/lib/python3.10/site-packages/tensorboard/compat/__init__.py)
+
+During handling of the above exception, another exception occurred:
+
+AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+Traceback (most recent call last):
+  File "/home/lxh/.local/lib/python3.10/site-packages/tensorboard/compat/__init__.py", line 42, in tf
+    from tensorboard.compat import notf  # noqa: F401
+ImportError: cannot import name 'notf' from 'tensorboard.compat' (/home/lxh/.local/lib/python3.10/site-packages/tensorboard/compat/__init__.py)
+
+During handling of the above exception, another exception occurred:
+
+AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+Traceback (most recent call last):
+  File "/home/lxh/.local/lib/python3.10/site-packages/tensorboard/compat/__init__.py", line 42, in tf
+    from tensorboard.compat import notf  # noqa: F401
+ImportError: cannot import name 'notf' from 'tensorboard.compat' (/home/lxh/.local/lib/python3.10/site-packages/tensorboard/compat/__init__.py)
+
+During handling of the above exception, another exception occurred:
+
+AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+Training - [Epoch 1]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 1]:  11%|█         | 28/257 [00:08<01:07,  3.40it/s]Training - [Epoch 1]:  23%|██▎       | 59/257 [00:16<00:54,  3.64it/s]Training - [Epoch 1]:  35%|███▌      | 90/257 [00:24<00:44,  3.71it/s]Training - [Epoch 1]:  47%|████▋     | 121/257 [00:32<00:36,  3.74it/s]Training - [Epoch 1]:  59%|█████▉    | 152/257 [00:40<00:27,  3.75it/s]Training - [Epoch 1]:  71%|███████   | 183/257 [00:49<00:19,  3.76it/s]Training - [Epoch 1]:  83%|████████▎ | 214/257 [00:57<00:11,  3.76it/s]Training - [Epoch 1]:  95%|█████████▌| 245/257 [01:05<00:03,  3.76it/s]Training - [Epoch 1]: 100%|██████████| 257/257 [01:08<00:00,  3.73it/s]
+INFO:root:[Epoch 1] Train Loss: 7.8007946070066225
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  61%|██████    | 85/140 [00:08<00:05, 10.51it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.55it/s]
+INFO:root:[Epoch 1] Val Results: OrderedDict([('recall@5', 0.0), ('recall@10', 0.0), ('ndcg@5', 0.0), ('ndcg@10', 0.0)])
+INFO:root:[Epoch 1] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 2]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 2]:  12%|█▏        | 30/257 [00:08<01:02,  3.64it/s]Training - [Epoch 2]:  23%|██▎       | 60/257 [00:16<00:53,  3.69it/s]Training - [Epoch 2]:  35%|███▌      | 90/257 [00:24<00:45,  3.70it/s]Training - [Epoch 2]:  47%|████▋     | 120/257 [00:32<00:36,  3.71it/s]Training - [Epoch 2]:  58%|█████▊    | 150/257 [00:40<00:28,  3.71it/s]Training - [Epoch 2]:  70%|███████   | 180/257 [00:48<00:20,  3.70it/s]Training - [Epoch 2]:  82%|████████▏ | 210/257 [00:56<00:12,  3.69it/s]Training - [Epoch 2]:  93%|█████████▎| 240/257 [01:05<00:04,  3.68it/s]Training - [Epoch 2]: 100%|██████████| 257/257 [01:09<00:00,  3.69it/s]
+INFO:root:[Epoch 2] Train Loss: 5.684030295346034
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  62%|██████▏   | 87/140 [00:08<00:04, 10.77it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.65it/s]
+INFO:root:[Epoch 2] Val Results: OrderedDict([('recall@5', 0.003800581209361553), ('recall@10', 0.00424770824611187), ('ndcg@5', 0.0024695219472050667), ('ndcg@10', 0.0026196835096925497)])
+INFO:root:[Epoch 2] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 3]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 3]:  11%|█▏        | 29/257 [00:08<01:03,  3.57it/s]Training - [Epoch 3]:  23%|██▎       | 59/257 [00:16<00:54,  3.62it/s]Training - [Epoch 3]:  35%|███▍      | 89/257 [00:24<00:46,  3.63it/s]Training - [Epoch 3]:  46%|████▋     | 119/257 [00:32<00:38,  3.63it/s]Training - [Epoch 3]:  58%|█████▊    | 149/257 [00:41<00:29,  3.64it/s]Training - [Epoch 3]:  70%|██████▉   | 179/257 [00:49<00:21,  3.63it/s]Training - [Epoch 3]:  81%|████████▏ | 209/257 [00:57<00:13,  3.63it/s]Training - [Epoch 3]:  93%|█████████▎| 239/257 [01:05<00:04,  3.62it/s]Training - [Epoch 3]: 100%|██████████| 257/257 [01:10<00:00,  3.63it/s]
+INFO:root:[Epoch 3] Train Loss: 4.569858755119116
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  59%|█████▉    | 83/140 [00:08<00:05, 10.30it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.49it/s]
+INFO:root:[Epoch 3] Val Results: OrderedDict([('recall@5', 0.007824726402759552), ('recall@10', 0.01140174362808466), ('ndcg@5', 0.005050462670624256), ('ndcg@10', 0.006175576243549585)])
+INFO:root:[Epoch 3] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 4]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 4]:  11%|█▏        | 29/257 [00:08<01:04,  3.56it/s]Training - [Epoch 4]:  23%|██▎       | 58/257 [00:16<00:55,  3.59it/s]Training - [Epoch 4]:  34%|███▍      | 87/257 [00:24<00:47,  3.61it/s]Training - [Epoch 4]:  46%|████▌     | 117/257 [00:32<00:38,  3.62it/s]Training - [Epoch 4]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 4]:  68%|██████▊   | 175/257 [00:48<00:22,  3.61it/s]Training - [Epoch 4]:  80%|███████▉  | 205/257 [00:56<00:14,  3.63it/s]Training - [Epoch 4]:  91%|█████████▏| 235/257 [01:05<00:06,  3.62it/s]Training - [Epoch 4]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 4] Train Loss: 3.9727317748830475
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  60%|██████    | 84/140 [00:08<00:05, 10.42it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.46it/s]
+INFO:root:[Epoch 4] Val Results: OrderedDict([('recall@5', 0.011625307612121105), ('recall@10', 0.019897161051630974), ('ndcg@5', 0.007100281771272421), ('ndcg@10', 0.009718243964016438)])
+INFO:root:[Epoch 4] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 5]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 5]:  11%|█▏        | 29/257 [00:08<01:04,  3.55it/s]Training - [Epoch 5]:  23%|██▎       | 58/257 [00:16<00:55,  3.59it/s]Training - [Epoch 5]:  34%|███▍      | 87/257 [00:24<00:47,  3.60it/s]Training - [Epoch 5]:  45%|████▌     | 116/257 [00:32<00:39,  3.60it/s]Training - [Epoch 5]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 5]:  68%|██████▊   | 175/257 [00:48<00:22,  3.61it/s]Training - [Epoch 5]:  80%|███████▉  | 205/257 [00:56<00:14,  3.63it/s]Training - [Epoch 5]:  91%|█████████▏| 235/257 [01:05<00:06,  3.61it/s]Training - [Epoch 5]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 5] Train Loss: 3.610949904074465
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  61%|██████    | 85/140 [00:08<00:05, 10.59it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.50it/s]
+INFO:root:[Epoch 5] Val Results: OrderedDict([('recall@5', 0.013413816690444946), ('recall@10', 0.021909233182668686), ('ndcg@5', 0.008356100879609585), ('ndcg@10', 0.011126916855573654)])
+INFO:root:[Epoch 5] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 6]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 6]:  11%|█▏        | 29/257 [00:08<01:03,  3.58it/s]Training - [Epoch 6]:  23%|██▎       | 58/257 [00:16<00:56,  3.53it/s]Training - [Epoch 6]:  34%|███▍      | 87/257 [00:24<00:47,  3.56it/s]Training - [Epoch 6]:  45%|████▌     | 116/257 [00:32<00:39,  3.58it/s]Training - [Epoch 6]:  57%|█████▋    | 146/257 [00:40<00:30,  3.60it/s]Training - [Epoch 6]:  68%|██████▊   | 175/257 [00:48<00:22,  3.60it/s]Training - [Epoch 6]:  79%|███████▉  | 204/257 [00:56<00:14,  3.60it/s]Training - [Epoch 6]:  91%|█████████ | 233/257 [01:04<00:06,  3.61it/s]Training - [Epoch 6]: 100%|██████████| 257/257 [01:11<00:00,  3.60it/s]
+INFO:root:[Epoch 6] Train Loss: 3.3416140877319216
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  60%|██████    | 84/140 [00:08<00:05, 10.41it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.56it/s]
+INFO:root:[Epoch 6] Val Results: OrderedDict([('recall@5', 0.012743125669658184), ('recall@10', 0.026827633380889893), ('ndcg@5', 0.0087579395622015), ('ndcg@10', 0.013237206265330315)])
+INFO:root:[Epoch 6] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 7]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 7]:  11%|█         | 28/257 [00:08<01:05,  3.49it/s]Training - [Epoch 7]:  22%|██▏       | 57/257 [00:16<00:56,  3.56it/s]Training - [Epoch 7]:  33%|███▎      | 86/257 [00:24<00:47,  3.57it/s]Training - [Epoch 7]:  45%|████▌     | 116/257 [00:32<00:39,  3.60it/s]Training - [Epoch 7]:  56%|█████▋    | 145/257 [00:40<00:31,  3.60it/s]Training - [Epoch 7]:  68%|██████▊   | 174/257 [00:48<00:23,  3.60it/s]Training - [Epoch 7]:  79%|███████▉  | 203/257 [00:56<00:14,  3.60it/s]Training - [Epoch 7]:  90%|█████████ | 232/257 [01:04<00:06,  3.61it/s]Training - [Epoch 7]: 100%|██████████| 257/257 [01:11<00:00,  3.60it/s]
+INFO:root:[Epoch 7] Train Loss: 3.1234327884035817
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  60%|██████    | 84/140 [00:08<00:05, 10.43it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.41it/s]
+INFO:root:[Epoch 7] Val Results: OrderedDict([('recall@5', 0.016767270863056183), ('recall@10', 0.03018108569085598), ('ndcg@5', 0.010753306560218334), ('ndcg@10', 0.015015173703432083)])
+INFO:root:[Epoch 7] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 8]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 8]:  11%|█▏        | 29/257 [00:08<01:04,  3.52it/s]Training - [Epoch 8]:  23%|██▎       | 58/257 [00:16<00:55,  3.58it/s]Training - [Epoch 8]:  34%|███▍      | 88/257 [00:24<00:46,  3.60it/s]Training - [Epoch 8]:  46%|████▌     | 117/257 [00:32<00:38,  3.61it/s]Training - [Epoch 8]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 8]:  68%|██████▊   | 175/257 [00:48<00:22,  3.61it/s]Training - [Epoch 8]:  79%|███████▉  | 204/257 [00:56<00:14,  3.61it/s]Training - [Epoch 8]:  91%|█████████ | 233/257 [01:04<00:06,  3.61it/s]Training - [Epoch 8]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 8] Train Loss: 2.9279928476430097
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  60%|██████    | 84/140 [00:08<00:05, 10.45it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.44it/s]
+INFO:root:[Epoch 8] Val Results: OrderedDict([('recall@5', 0.021909233182668686), ('recall@10', 0.03644086793065071), ('ndcg@5', 0.014233769848942757), ('ndcg@10', 0.018892236053943634)])
+INFO:root:[Epoch 8] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 9]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 9]:  11%|█▏        | 29/257 [00:08<01:04,  3.51it/s]Training - [Epoch 9]:  23%|██▎       | 59/257 [00:16<00:55,  3.58it/s]Training - [Epoch 9]:  34%|███▍      | 88/257 [00:24<00:46,  3.60it/s]Training - [Epoch 9]:  46%|████▌     | 117/257 [00:32<00:38,  3.61it/s]Training - [Epoch 9]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 9]:  68%|██████▊   | 175/257 [00:48<00:22,  3.61it/s]Training - [Epoch 9]:  79%|███████▉  | 204/257 [00:56<00:14,  3.61it/s]Training - [Epoch 9]:  91%|█████████ | 234/257 [01:04<00:06,  3.62it/s]Training - [Epoch 9]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 9] Train Loss: 2.752400117161673
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  60%|██████    | 84/140 [00:08<00:05, 10.46it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.47it/s]
+INFO:root:[Epoch 9] Val Results: OrderedDict([('recall@5', 0.023921305313706398), ('recall@10', 0.04180639237165451), ('ndcg@5', 0.015765225514769554), ('ndcg@10', 0.021562347188591957)])
+INFO:root:[Epoch 9] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 10]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 10]:  11%|█▏        | 29/257 [00:08<01:05,  3.50it/s]Training - [Epoch 10]:  23%|██▎       | 59/257 [00:16<00:55,  3.58it/s]Training - [Epoch 10]:  35%|███▍      | 89/257 [00:24<00:46,  3.60it/s]Training - [Epoch 10]:  46%|████▋     | 119/257 [00:33<00:38,  3.61it/s]Training - [Epoch 10]:  58%|█████▊    | 148/257 [00:41<00:30,  3.61it/s]Training - [Epoch 10]:  69%|██████▉   | 177/257 [00:49<00:22,  3.61it/s]Training - [Epoch 10]:  81%|████████  | 207/257 [00:57<00:13,  3.62it/s]Training - [Epoch 10]:  92%|█████████▏| 236/257 [01:05<00:05,  3.62it/s]Training - [Epoch 10]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 10] Train Loss: 2.587080892421856
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  61%|██████    | 85/140 [00:08<00:05, 10.62it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.51it/s]
+INFO:root:[Epoch 10] Val Results: OrderedDict([('recall@5', 0.02861614152789116), ('recall@10', 0.04404202848672867), ('ndcg@5', 0.01824760250747204), ('ndcg@10', 0.023238738998770714)])
+INFO:root:[Epoch 10] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 11]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 11]:  11%|█▏        | 29/257 [00:08<01:03,  3.56it/s]Training - [Epoch 11]:  23%|██▎       | 58/257 [00:16<00:55,  3.57it/s]Training - [Epoch 11]:  34%|███▍      | 88/257 [00:24<00:46,  3.60it/s]Training - [Epoch 11]:  46%|████▌     | 118/257 [00:32<00:38,  3.61it/s]Training - [Epoch 11]:  57%|█████▋    | 147/257 [00:40<00:30,  3.61it/s]Training - [Epoch 11]:  68%|██████▊   | 176/257 [00:48<00:22,  3.61it/s]Training - [Epoch 11]:  80%|███████▉  | 205/257 [00:56<00:14,  3.61it/s]Training - [Epoch 11]:  91%|█████████ | 234/257 [01:04<00:06,  3.61it/s]Training - [Epoch 11]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 11] Train Loss: 2.4295270081160134
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  61%|██████    | 85/140 [00:08<00:05, 10.58it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.59it/s]
+INFO:root:[Epoch 11] Val Results: OrderedDict([('recall@5', 0.029510395601391792), ('recall@10', 0.04448915645480156), ('ndcg@5', 0.019240910187363625), ('ndcg@10', 0.02406097762286663)])
+INFO:root:[Epoch 11] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 12]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 12]:  11%|█         | 28/257 [00:08<01:05,  3.49it/s]Training - [Epoch 12]:  22%|██▏       | 57/257 [00:16<00:56,  3.56it/s]Training - [Epoch 12]:  34%|███▍      | 87/257 [00:24<00:47,  3.59it/s]Training - [Epoch 12]:  46%|████▌     | 117/257 [00:32<00:38,  3.62it/s]Training - [Epoch 12]:  57%|█████▋    | 146/257 [00:40<00:30,  3.60it/s]Training - [Epoch 12]:  68%|██████▊   | 176/257 [00:48<00:22,  3.61it/s]Training - [Epoch 12]:  80%|███████▉  | 205/257 [00:56<00:14,  3.62it/s]Training - [Epoch 12]:  91%|█████████ | 234/257 [01:04<00:06,  3.61it/s]Training - [Epoch 12]: 100%|██████████| 257/257 [01:11<00:00,  3.60it/s]
+INFO:root:[Epoch 12] Train Loss: 2.2853649080031575
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  60%|██████    | 84/140 [00:08<00:05, 10.46it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.46it/s]
+INFO:root:[Epoch 12] Val Results: OrderedDict([('recall@5', 0.0317460335791111), ('recall@10', 0.0476190485060215), ('ndcg@5', 0.02117006853222847), ('ndcg@10', 0.026225807145237923)])
+INFO:root:[Epoch 12] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 13]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 13]:  11%|█▏        | 29/257 [00:08<01:04,  3.55it/s]Training - [Epoch 13]:  23%|██▎       | 59/257 [00:16<00:55,  3.59it/s]Training - [Epoch 13]:  34%|███▍      | 88/257 [00:24<00:46,  3.60it/s]Training - [Epoch 13]:  46%|████▌     | 117/257 [00:32<00:38,  3.61it/s]Training - [Epoch 13]:  57%|█████▋    | 147/257 [00:40<00:30,  3.62it/s]Training - [Epoch 13]:  68%|██████▊   | 176/257 [00:48<00:22,  3.62it/s]Training - [Epoch 13]:  80%|███████▉  | 205/257 [00:56<00:14,  3.61it/s]Training - [Epoch 13]:  91%|█████████ | 234/257 [01:04<00:06,  3.61it/s]Training - [Epoch 13]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 13] Train Loss: 2.1501561315143154
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  59%|█████▉    | 83/140 [00:08<00:05, 10.27it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.33it/s]
+INFO:root:[Epoch 13] Val Results: OrderedDict([('recall@5', 0.0317460335791111), ('recall@10', 0.05141963064670563), ('ndcg@5', 0.021347137168049812), ('ndcg@10', 0.02771763689815998)])
+INFO:root:[Epoch 13] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 14]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 14]:  11%|█▏        | 29/257 [00:08<01:03,  3.57it/s]Training - [Epoch 14]:  23%|██▎       | 58/257 [00:16<00:55,  3.60it/s]Training - [Epoch 14]:  34%|███▍      | 87/257 [00:24<00:47,  3.60it/s]Training - [Epoch 14]:  45%|████▌     | 116/257 [00:32<00:39,  3.60it/s]Training - [Epoch 14]:  57%|█████▋    | 146/257 [00:40<00:30,  3.62it/s]Training - [Epoch 14]:  68%|██████▊   | 175/257 [00:48<00:22,  3.61it/s]Training - [Epoch 14]:  79%|███████▉  | 204/257 [00:56<00:14,  3.61it/s]Training - [Epoch 14]:  91%|█████████ | 233/257 [01:04<00:06,  3.61it/s]Training - [Epoch 14]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 14] Train Loss: 2.0304075627939246
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  59%|█████▉    | 83/140 [00:08<00:05, 10.27it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.38it/s]
+INFO:root:[Epoch 14] Val Results: OrderedDict([('recall@5', 0.03264028578996658), ('recall@10', 0.05231388285756111), ('ndcg@5', 0.02131883054971695), ('ndcg@10', 0.02772284485399723)])
+INFO:root:[Epoch 14] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 15]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 15]:  11%|█▏        | 29/257 [00:08<01:04,  3.56it/s]Training - [Epoch 15]:  23%|██▎       | 59/257 [00:16<00:54,  3.60it/s]Training - [Epoch 15]:  35%|███▍      | 89/257 [00:24<00:46,  3.62it/s]Training - [Epoch 15]:  46%|████▌     | 118/257 [00:32<00:38,  3.61it/s]Training - [Epoch 15]:  57%|█████▋    | 147/257 [00:40<00:30,  3.61it/s]Training - [Epoch 15]:  69%|██████▉   | 177/257 [00:49<00:22,  3.61it/s]Training - [Epoch 15]:  80%|████████  | 206/257 [00:57<00:14,  3.62it/s]Training - [Epoch 15]:  92%|█████████▏| 236/257 [01:05<00:05,  3.63it/s]Training - [Epoch 15]: 100%|██████████| 257/257 [01:11<00:00,  3.62it/s]
+INFO:root:[Epoch 15] Train Loss: 1.9244165564325533
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  59%|█████▉    | 83/140 [00:08<00:05, 10.33it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.33it/s]
+INFO:root:[Epoch 15] Val Results: OrderedDict([('recall@5', 0.034652359783649445), ('recall@10', 0.05544377490878105), ('ndcg@5', 0.021976513788104057), ('ndcg@10', 0.028676439076662064)])
+INFO:root:[Epoch 15] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 16]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 16]:  11%|█▏        | 29/257 [00:08<01:04,  3.55it/s]Training - [Epoch 16]:  23%|██▎       | 59/257 [00:16<00:55,  3.59it/s]Training - [Epoch 16]:  34%|███▍      | 88/257 [00:24<00:46,  3.60it/s]Training - [Epoch 16]:  46%|████▌     | 118/257 [00:32<00:38,  3.63it/s]Training - [Epoch 16]:  58%|█████▊    | 148/257 [00:40<00:30,  3.62it/s]Training - [Epoch 16]:  69%|██████▉   | 177/257 [00:49<00:22,  3.61it/s]Training - [Epoch 16]:  80%|████████  | 206/257 [00:57<00:14,  3.61it/s]Training - [Epoch 16]:  92%|█████████▏| 236/257 [01:05<00:05,  3.63it/s]Training - [Epoch 16]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 16] Train Loss: 1.8327004338980648
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  59%|█████▉    | 83/140 [00:08<00:05, 10.30it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.39it/s]
+INFO:root:[Epoch 16] Val Results: OrderedDict([('recall@5', 0.03509948402643204), ('recall@10', 0.05656159296631813), ('ndcg@5', 0.022813959047198296), ('ndcg@10', 0.029765544459223747)])
+INFO:root:[Epoch 16] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 17]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 17]:  11%|█▏        | 29/257 [00:08<01:04,  3.55it/s]Training - [Epoch 17]:  23%|██▎       | 58/257 [00:16<00:55,  3.60it/s]Training - [Epoch 17]:  34%|███▍      | 87/257 [00:24<00:47,  3.60it/s]Training - [Epoch 17]:  45%|████▌     | 116/257 [00:32<00:39,  3.61it/s]Training - [Epoch 17]:  57%|█████▋    | 146/257 [00:40<00:30,  3.62it/s]Training - [Epoch 17]:  68%|██████▊   | 175/257 [00:48<00:22,  3.62it/s]Training - [Epoch 17]:  79%|███████▉  | 204/257 [00:56<00:14,  3.61it/s]Training - [Epoch 17]:  91%|█████████ | 233/257 [01:04<00:06,  3.61it/s]Training - [Epoch 17]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 17] Train Loss: 1.7548903147998023
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  61%|██████    | 85/140 [00:08<00:05, 10.51it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.56it/s]
+INFO:root:[Epoch 17] Val Results: OrderedDict([('recall@5', 0.036217302083969116), ('recall@10', 0.057902973145246506), ('ndcg@5', 0.024178268387913704), ('ndcg@10', 0.031117253005504608)])
+INFO:root:[Epoch 17] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 18]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 18]:  11%|█         | 28/257 [00:08<01:05,  3.47it/s]Training - [Epoch 18]:  23%|██▎       | 58/257 [00:16<00:55,  3.57it/s]Training - [Epoch 18]:  34%|███▍      | 87/257 [00:24<00:47,  3.59it/s]Training - [Epoch 18]:  45%|████▌     | 116/257 [00:32<00:39,  3.60it/s]Training - [Epoch 18]:  56%|█████▋    | 145/257 [00:40<00:31,  3.61it/s]Training - [Epoch 18]:  68%|██████▊   | 174/257 [00:48<00:22,  3.61it/s]Training - [Epoch 18]:  79%|███████▉  | 204/257 [00:56<00:14,  3.61it/s]Training - [Epoch 18]:  91%|█████████ | 233/257 [01:04<00:06,  3.61it/s]Training - [Epoch 18]: 100%|██████████| 257/257 [01:11<00:00,  3.60it/s]
+INFO:root:[Epoch 18] Train Loss: 1.6892336342585226
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  61%|██████    | 85/140 [00:08<00:05, 10.55it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.52it/s]
+INFO:root:[Epoch 18] Val Results: OrderedDict([('recall@5', 0.0368879958987236), ('recall@10', 0.06080929934978485), ('ndcg@5', 0.02372359111905098), ('ndcg@10', 0.03126528486609459)])
+INFO:root:[Epoch 18] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 19]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 19]:  11%|█▏        | 29/257 [00:08<01:04,  3.56it/s]Training - [Epoch 19]:  23%|██▎       | 59/257 [00:16<00:54,  3.61it/s]Training - [Epoch 19]:  34%|███▍      | 88/257 [00:24<00:46,  3.60it/s]Training - [Epoch 19]:  46%|████▌     | 118/257 [00:32<00:38,  3.61it/s]Training - [Epoch 19]:  58%|█████▊    | 148/257 [00:40<00:30,  3.62it/s]Training - [Epoch 19]:  69%|██████▉   | 177/257 [00:48<00:22,  3.62it/s]Training - [Epoch 19]:  80%|████████  | 206/257 [00:57<00:14,  3.62it/s]Training - [Epoch 19]:  91%|█████████▏| 235/257 [01:05<00:06,  3.61it/s]Training - [Epoch 19]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 19] Train Loss: 1.6354059602499935
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  59%|█████▊    | 82/140 [00:08<00:05, 10.21it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.31it/s]
+INFO:root:[Epoch 19] Val Results: OrderedDict([('recall@5', 0.03644086793065071), ('recall@10', 0.06416275352239609), ('ndcg@5', 0.022747062146663666), ('ndcg@10', 0.03156125918030739)])
+INFO:root:[Epoch 19] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 20]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 20]:  11%|█▏        | 29/257 [00:08<01:04,  3.54it/s]Training - [Epoch 20]:  23%|██▎       | 59/257 [00:16<00:55,  3.60it/s]Training - [Epoch 20]:  35%|███▍      | 89/257 [00:24<00:46,  3.61it/s]Training - [Epoch 20]:  46%|████▌     | 118/257 [00:32<00:38,  3.61it/s]Training - [Epoch 20]:  57%|█████▋    | 147/257 [00:40<00:30,  3.61it/s]Training - [Epoch 20]:  68%|██████▊   | 176/257 [00:48<00:22,  3.62it/s]Training - [Epoch 20]:  80%|███████▉  | 205/257 [00:56<00:14,  3.61it/s]Training - [Epoch 20]:  91%|█████████▏| 235/257 [01:05<00:06,  3.62it/s]Training - [Epoch 20]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 20] Train Loss: 1.5887468380686838
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  60%|██████    | 84/140 [00:08<00:05, 10.48it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.48it/s]
+INFO:root:[Epoch 20] Val Results: OrderedDict([('recall@5', 0.03957075625658035), ('recall@10', 0.06259781122207642), ('ndcg@5', 0.025317367166280746), ('ndcg@10', 0.03271600231528282)])
+INFO:root:[Epoch 20] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 21]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 21]:  11%|█▏        | 29/257 [00:08<01:04,  3.55it/s]Training - [Epoch 21]:  23%|██▎       | 58/257 [00:16<00:55,  3.58it/s]Training - [Epoch 21]:  34%|███▍      | 88/257 [00:24<00:46,  3.60it/s]Training - [Epoch 21]:  46%|████▌     | 117/257 [00:32<00:38,  3.61it/s]Training - [Epoch 21]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 21]:  68%|██████▊   | 175/257 [00:48<00:22,  3.61it/s]Training - [Epoch 21]:  80%|███████▉  | 205/257 [00:56<00:14,  3.62it/s]Training - [Epoch 21]:  91%|█████████ | 234/257 [01:04<00:06,  3.62it/s]Training - [Epoch 21]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 21] Train Loss: 1.550990313407512
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  59%|█████▉    | 83/140 [00:08<00:05, 10.31it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.42it/s]
+INFO:root:[Epoch 21] Val Results: OrderedDict([('recall@5', 0.042029958218336105), ('recall@10', 0.06550413370132446), ('ndcg@5', 0.026665814220905304), ('ndcg@10', 0.034161292016506195)])
+INFO:root:[Epoch 21] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 22]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 22]:  11%|█▏        | 29/257 [00:08<01:03,  3.57it/s]Training - [Epoch 22]:  23%|██▎       | 59/257 [00:16<00:54,  3.61it/s]Training - [Epoch 22]:  34%|███▍      | 88/257 [00:24<00:46,  3.60it/s]Training - [Epoch 22]:  46%|████▌     | 118/257 [00:32<00:38,  3.61it/s]Training - [Epoch 22]:  57%|█████▋    | 147/257 [00:40<00:30,  3.61it/s]Training - [Epoch 22]:  68%|██████▊   | 176/257 [00:48<00:22,  3.61it/s]Training - [Epoch 22]:  80%|███████▉  | 205/257 [00:56<00:14,  3.61it/s]Training - [Epoch 22]:  91%|█████████▏| 235/257 [01:05<00:06,  3.62it/s]Training - [Epoch 22]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 22] Train Loss: 1.5176406236010302
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  60%|██████    | 84/140 [00:08<00:05, 10.46it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.40it/s]
+INFO:root:[Epoch 22] Val Results: OrderedDict([('recall@5', 0.03979432210326195), ('recall@10', 0.06460988521575928), ('ndcg@5', 0.025480065494775772), ('ndcg@10', 0.03356070816516876)])
+Training - [Epoch 23]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 23]:  11%|█▏        | 29/257 [00:08<01:04,  3.51it/s]Training - [Epoch 23]:  23%|██▎       | 58/257 [00:16<00:55,  3.57it/s]Training - [Epoch 23]:  34%|███▍      | 88/257 [00:24<00:47,  3.60it/s]Training - [Epoch 23]:  46%|████▌     | 118/257 [00:32<00:38,  3.61it/s]Training - [Epoch 23]:  57%|█████▋    | 147/257 [00:40<00:30,  3.61it/s]Training - [Epoch 23]:  68%|██████▊   | 176/257 [00:48<00:22,  3.61it/s]Training - [Epoch 23]:  80%|███████▉  | 205/257 [00:56<00:14,  3.61it/s]Training - [Epoch 23]:  91%|█████████▏| 235/257 [01:05<00:06,  3.62it/s]Training - [Epoch 23]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 23] Train Loss: 1.490313441373031
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  61%|██████    | 85/140 [00:08<00:05, 10.61it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.50it/s]
+INFO:root:[Epoch 23] Val Results: OrderedDict([('recall@5', 0.040912140160799026), ('recall@10', 0.06595126539468765), ('ndcg@5', 0.025638572871685028), ('ndcg@10', 0.03372694551944733)])
+Training - [Epoch 24]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 24]:  11%|█▏        | 29/257 [00:08<01:04,  3.55it/s]Training - [Epoch 24]:  23%|██▎       | 58/257 [00:16<00:55,  3.59it/s]Training - [Epoch 24]:  34%|███▍      | 87/257 [00:24<00:47,  3.60it/s]Training - [Epoch 24]:  46%|████▌     | 117/257 [00:32<00:38,  3.63it/s]Training - [Epoch 24]:  57%|█████▋    | 147/257 [00:40<00:30,  3.61it/s]Training - [Epoch 24]:  68%|██████▊   | 176/257 [00:48<00:22,  3.61it/s]Training - [Epoch 24]:  80%|███████▉  | 205/257 [00:56<00:14,  3.61it/s]Training - [Epoch 24]:  91%|█████████▏| 235/257 [01:05<00:06,  3.62it/s]Training - [Epoch 24]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 24] Train Loss: 1.4676117345052935
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  59%|█████▉    | 83/140 [00:08<00:05, 10.35it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.41it/s]
+INFO:root:[Epoch 24] Val Results: OrderedDict([('recall@5', 0.04538341239094734), ('recall@10', 0.07019896805286407), ('ndcg@5', 0.027375977486371994), ('ndcg@10', 0.03532788157463074)])
+INFO:root:[Epoch 24] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 25]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 25]:  11%|█▏        | 29/257 [00:08<01:04,  3.55it/s]Training - [Epoch 25]:  23%|██▎       | 58/257 [00:16<00:55,  3.59it/s]Training - [Epoch 25]:  34%|███▍      | 88/257 [00:24<00:46,  3.61it/s]Training - [Epoch 25]:  46%|████▌     | 117/257 [00:32<00:38,  3.61it/s]Training - [Epoch 25]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 25]:  68%|██████▊   | 175/257 [00:48<00:22,  3.61it/s]Training - [Epoch 25]:  79%|███████▉  | 204/257 [00:56<00:14,  3.61it/s]Training - [Epoch 25]:  91%|█████████ | 233/257 [01:04<00:06,  3.61it/s]Training - [Epoch 25]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 25] Train Loss: 1.4465405695169353
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  60%|██████    | 84/140 [00:08<00:05, 10.48it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.47it/s]
+INFO:root:[Epoch 25] Val Results: OrderedDict([('recall@5', 0.042477086186409), ('recall@10', 0.0684104636311531), ('ndcg@5', 0.02667424827814102), ('ndcg@10', 0.03501042723655701)])
+Training - [Epoch 26]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 26]:  11%|█▏        | 29/257 [00:08<01:04,  3.56it/s]Training - [Epoch 26]:  23%|██▎       | 58/257 [00:16<00:55,  3.59it/s]Training - [Epoch 26]:  34%|███▍      | 88/257 [00:24<00:46,  3.62it/s]Training - [Epoch 26]:  46%|████▌     | 117/257 [00:32<00:38,  3.61it/s]Training - [Epoch 26]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 26]:  68%|██████▊   | 176/257 [00:48<00:22,  3.62it/s]Training - [Epoch 26]:  80%|███████▉  | 205/257 [00:56<00:14,  3.61it/s]Training - [Epoch 26]:  91%|█████████▏| 235/257 [01:05<00:06,  3.62it/s]Training - [Epoch 26]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 26] Train Loss: 1.4296081914975949
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  60%|██████    | 84/140 [00:08<00:05, 10.48it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.50it/s]
+INFO:root:[Epoch 26] Val Results: OrderedDict([('recall@5', 0.043594904243946075), ('recall@10', 0.07243460416793823), ('ndcg@5', 0.027463745325803757), ('ndcg@10', 0.0367499515414238)])
+INFO:root:[Epoch 26] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 27]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 27]:  11%|█▏        | 29/257 [00:08<01:04,  3.56it/s]Training - [Epoch 27]:  23%|██▎       | 58/257 [00:16<00:55,  3.59it/s]Training - [Epoch 27]:  34%|███▍      | 87/257 [00:24<00:47,  3.60it/s]Training - [Epoch 27]:  46%|████▌     | 117/257 [00:32<00:38,  3.62it/s]Training - [Epoch 27]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 27]:  68%|██████▊   | 175/257 [00:48<00:22,  3.61it/s]Training - [Epoch 27]:  79%|███████▉  | 204/257 [00:56<00:14,  3.62it/s]Training - [Epoch 27]:  91%|█████████ | 233/257 [01:04<00:06,  3.62it/s]Training - [Epoch 27]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 27] Train Loss: 1.4134367328673485
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  61%|██████    | 85/140 [00:08<00:05, 10.51it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.57it/s]
+INFO:root:[Epoch 27] Val Results: OrderedDict([('recall@5', 0.04694835841655731), ('recall@10', 0.07243460416793823), ('ndcg@5', 0.03054730035364628), ('ndcg@10', 0.03884663060307503)])
+INFO:root:[Epoch 27] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 28]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 28]:  11%|█         | 28/257 [00:08<01:06,  3.45it/s]Training - [Epoch 28]:  22%|██▏       | 57/257 [00:16<00:56,  3.54it/s]Training - [Epoch 28]:  33%|███▎      | 86/257 [00:24<00:47,  3.58it/s]Training - [Epoch 28]:  45%|████▍     | 115/257 [00:32<00:39,  3.59it/s]Training - [Epoch 28]:  56%|█████▋    | 145/257 [00:40<00:31,  3.60it/s]Training - [Epoch 28]:  68%|██████▊   | 174/257 [00:48<00:22,  3.61it/s]Training - [Epoch 28]:  79%|███████▉  | 203/257 [00:56<00:14,  3.61it/s]Training - [Epoch 28]:  90%|█████████ | 232/257 [01:04<00:06,  3.61it/s]Training - [Epoch 28]: 100%|██████████| 257/257 [01:11<00:00,  3.60it/s]
+INFO:root:[Epoch 28] Train Loss: 1.3995801767022693
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  60%|██████    | 84/140 [00:08<00:05, 10.38it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.42it/s]
+INFO:root:[Epoch 28] Val Results: OrderedDict([('recall@5', 0.04493628442287445), ('recall@10', 0.07064609974622726), ('ndcg@5', 0.030056733638048172), ('ndcg@10', 0.038265161216259)])
+Training - [Epoch 29]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 29]:  11%|█▏        | 29/257 [00:08<01:04,  3.55it/s]Training - [Epoch 29]:  23%|██▎       | 58/257 [00:16<00:55,  3.59it/s]Training - [Epoch 29]:  34%|███▍      | 88/257 [00:24<00:46,  3.61it/s]Training - [Epoch 29]:  46%|████▌     | 117/257 [00:32<00:38,  3.61it/s]Training - [Epoch 29]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 29]:  68%|██████▊   | 176/257 [00:48<00:22,  3.62it/s]Training - [Epoch 29]:  80%|███████▉  | 205/257 [00:56<00:14,  3.62it/s]Training - [Epoch 29]:  91%|█████████ | 234/257 [01:04<00:06,  3.61it/s]Training - [Epoch 29]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 29] Train Loss: 1.388038522538508
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  59%|█████▉    | 83/140 [00:08<00:05, 10.34it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.36it/s]
+INFO:root:[Epoch 29] Val Results: OrderedDict([('recall@5', 0.044712722301483154), ('recall@10', 0.07019896805286407), ('ndcg@5', 0.026940613985061646), ('ndcg@10', 0.03523989021778107)])
+Training - [Epoch 30]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 30]:  11%|█▏        | 29/257 [00:08<01:03,  3.57it/s]Training - [Epoch 30]:  23%|██▎       | 59/257 [00:16<00:54,  3.61it/s]Training - [Epoch 30]:  34%|███▍      | 88/257 [00:24<00:46,  3.61it/s]Training - [Epoch 30]:  46%|████▌     | 117/257 [00:32<00:38,  3.61it/s]Training - [Epoch 30]:  57%|█████▋    | 146/257 [00:40<00:30,  3.62it/s]Training - [Epoch 30]:  68%|██████▊   | 175/257 [00:48<00:22,  3.61it/s]Training - [Epoch 30]:  80%|███████▉  | 205/257 [00:56<00:14,  3.62it/s]Training - [Epoch 30]:  91%|█████████ | 234/257 [01:04<00:06,  3.61it/s]Training - [Epoch 30]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 30] Train Loss: 1.376528679164931
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  61%|██████    | 85/140 [00:08<00:05, 10.57it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.58it/s]
+INFO:root:[Epoch 30] Val Results: OrderedDict([('recall@5', 0.047842610627412796), ('recall@10', 0.07712944597005844), ('ndcg@5', 0.030221592634916306), ('ndcg@10', 0.03968295082449913)])
+INFO:root:[Epoch 30] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 31]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 31]:  11%|█         | 28/257 [00:08<01:05,  3.47it/s]Training - [Epoch 31]:  22%|██▏       | 57/257 [00:16<00:56,  3.56it/s]Training - [Epoch 31]:  33%|███▎      | 86/257 [00:24<00:47,  3.58it/s]Training - [Epoch 31]:  45%|████▌     | 116/257 [00:32<00:39,  3.61it/s]Training - [Epoch 31]:  56%|█████▋    | 145/257 [00:40<00:31,  3.60it/s]Training - [Epoch 31]:  68%|██████▊   | 174/257 [00:48<00:23,  3.60it/s]Training - [Epoch 31]:  79%|███████▉  | 204/257 [00:56<00:14,  3.62it/s]Training - [Epoch 31]:  91%|█████████ | 233/257 [01:04<00:06,  3.61it/s]Training - [Epoch 31]: 100%|██████████| 257/257 [01:11<00:00,  3.60it/s]
+INFO:root:[Epoch 31] Train Loss: 1.367729197216405
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  60%|██████    | 84/140 [00:08<00:05, 10.42it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.43it/s]
+INFO:root:[Epoch 31] Val Results: OrderedDict([('recall@5', 0.04448915645480156), ('recall@10', 0.0737759917974472), ('ndcg@5', 0.028249800205230713), ('ndcg@10', 0.03765581175684929)])
+Training - [Epoch 32]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 32]:  11%|█▏        | 29/257 [00:08<01:03,  3.57it/s]Training - [Epoch 32]:  23%|██▎       | 58/257 [00:16<00:55,  3.58it/s]Training - [Epoch 32]:  34%|███▍      | 88/257 [00:24<00:46,  3.60it/s]Training - [Epoch 32]:  46%|████▌     | 117/257 [00:32<00:38,  3.61it/s]Training - [Epoch 32]:  57%|█████▋    | 147/257 [00:40<00:30,  3.62it/s]Training - [Epoch 32]:  68%|██████▊   | 176/257 [00:48<00:22,  3.62it/s]Training - [Epoch 32]:  80%|███████▉  | 205/257 [00:56<00:14,  3.61it/s]Training - [Epoch 32]:  91%|█████████ | 234/257 [01:04<00:06,  3.61it/s]Training - [Epoch 32]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 32] Train Loss: 1.3578893382261699
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  59%|█████▉    | 83/140 [00:08<00:05, 10.27it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.37it/s]
+INFO:root:[Epoch 32] Val Results: OrderedDict([('recall@5', 0.04583054035902023), ('recall@10', 0.0737759917974472), ('ndcg@5', 0.028623277321457863), ('ndcg@10', 0.037619698792696)])
+Training - [Epoch 33]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 33]:  11%|█▏        | 29/257 [00:08<01:04,  3.54it/s]Training - [Epoch 33]:  23%|██▎       | 59/257 [00:16<00:55,  3.59it/s]Training - [Epoch 33]:  34%|███▍      | 88/257 [00:24<00:46,  3.61it/s]Training - [Epoch 33]:  46%|████▌     | 117/257 [00:32<00:38,  3.60it/s]Training - [Epoch 33]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 33]:  68%|██████▊   | 176/257 [00:48<00:22,  3.62it/s]Training - [Epoch 33]:  80%|███████▉  | 205/257 [00:56<00:14,  3.61it/s]Training - [Epoch 33]:  91%|█████████▏| 235/257 [01:05<00:06,  3.62it/s]Training - [Epoch 33]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 33] Train Loss: 1.349910662795783
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  60%|██████    | 84/140 [00:08<00:05, 10.44it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.43it/s]
+INFO:root:[Epoch 33] Val Results: OrderedDict([('recall@5', 0.04583054035902023), ('recall@10', 0.0737759917974472), ('ndcg@5', 0.028115928173065186), ('ndcg@10', 0.037150900810956955)])
+Training - [Epoch 34]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 34]:  11%|█▏        | 29/257 [00:08<01:04,  3.55it/s]Training - [Epoch 34]:  23%|██▎       | 58/257 [00:16<00:55,  3.58it/s]Training - [Epoch 34]:  34%|███▍      | 87/257 [00:24<00:47,  3.59it/s]Training - [Epoch 34]:  46%|████▌     | 117/257 [00:32<00:38,  3.61it/s]Training - [Epoch 34]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 34]:  68%|██████▊   | 175/257 [00:48<00:22,  3.61it/s]Training - [Epoch 34]:  79%|███████▉  | 204/257 [00:56<00:14,  3.61it/s]Training - [Epoch 34]:  91%|█████████ | 233/257 [01:04<00:06,  3.61it/s]Training - [Epoch 34]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 34] Train Loss: 1.3424589044852944
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  59%|█████▉    | 83/140 [00:08<00:05, 10.34it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.39it/s]
+INFO:root:[Epoch 34] Val Results: OrderedDict([('recall@5', 0.044712722301483154), ('recall@10', 0.07109322398900986), ('ndcg@5', 0.02805778570473194), ('ndcg@10', 0.036591146141290665)])
+Training - [Epoch 35]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 35]:  11%|█▏        | 29/257 [00:08<01:04,  3.54it/s]Training - [Epoch 35]:  23%|██▎       | 58/257 [00:16<00:55,  3.58it/s]Training - [Epoch 35]:  34%|███▍      | 87/257 [00:24<00:47,  3.60it/s]Training - [Epoch 35]:  45%|████▌     | 116/257 [00:32<00:39,  3.61it/s]Training - [Epoch 35]:  56%|█████▋    | 145/257 [00:40<00:31,  3.61it/s]Training - [Epoch 35]:  68%|██████▊   | 174/257 [00:48<00:22,  3.61it/s]Training - [Epoch 35]:  79%|███████▉  | 203/257 [00:56<00:14,  3.61it/s]Training - [Epoch 35]:  91%|█████████ | 233/257 [01:04<00:06,  3.62it/s]Training - [Epoch 35]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 35] Train Loss: 1.3351141891590816
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  61%|██████    | 85/140 [00:08<00:05, 10.61it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.52it/s]
+INFO:root:[Epoch 35] Val Results: OrderedDict([('recall@5', 0.048513300716876984), ('recall@10', 0.07735300809144974), ('ndcg@5', 0.030234452337026596), ('ndcg@10', 0.03940149024128914)])
+Training - [Epoch 36]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 36]:  11%|█         | 28/257 [00:08<01:05,  3.50it/s]Training - [Epoch 36]:  23%|██▎       | 58/257 [00:16<00:55,  3.58it/s]Training - [Epoch 36]:  34%|███▍      | 87/257 [00:24<00:47,  3.59it/s]Training - [Epoch 36]:  45%|████▌     | 116/257 [00:32<00:39,  3.60it/s]Training - [Epoch 36]:  56%|█████▋    | 145/257 [00:40<00:31,  3.61it/s]Training - [Epoch 36]:  68%|██████▊   | 174/257 [00:48<00:23,  3.61it/s]Training - [Epoch 36]:  79%|███████▉  | 204/257 [00:56<00:14,  3.61it/s]Training - [Epoch 36]:  91%|█████████ | 233/257 [01:04<00:06,  3.61it/s]Training - [Epoch 36]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 36] Train Loss: 1.3288105721603571
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  59%|█████▊    | 82/140 [00:08<00:05, 10.20it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.37it/s]
+INFO:root:[Epoch 36] Val Results: OrderedDict([('recall@5', 0.047395482659339905), ('recall@10', 0.07623519003391266), ('ndcg@5', 0.029816461727023125), ('ndcg@10', 0.03905916213989258)])
+Training - [Epoch 37]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 37]:  11%|█         | 28/257 [00:08<01:05,  3.50it/s]Training - [Epoch 37]:  23%|██▎       | 58/257 [00:16<00:55,  3.57it/s]Training - [Epoch 37]:  34%|███▍      | 88/257 [00:24<00:46,  3.60it/s]Training - [Epoch 37]:  46%|████▌     | 117/257 [00:32<00:38,  3.60it/s]Training - [Epoch 37]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 37]:  68%|██████▊   | 175/257 [00:48<00:22,  3.61it/s]Training - [Epoch 37]:  79%|███████▉  | 204/257 [00:56<00:14,  3.61it/s]Training - [Epoch 37]:  91%|█████████ | 234/257 [01:04<00:06,  3.63it/s]Training - [Epoch 37]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 37] Train Loss: 1.3234226986591917
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  61%|██████▏   | 86/140 [00:08<00:05, 10.63it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.65it/s]
+INFO:root:[Epoch 37] Val Results: OrderedDict([('recall@5', 0.04717192053794861), ('recall@10', 0.07645875215530396), ('ndcg@5', 0.029569054022431374), ('ndcg@10', 0.03907282277941704)])
+Training - [Epoch 38]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 38]:  11%|█         | 28/257 [00:08<01:05,  3.49it/s]Training - [Epoch 38]:  22%|██▏       | 57/257 [00:16<00:56,  3.53it/s]Training - [Epoch 38]:  33%|███▎      | 86/257 [00:24<00:47,  3.57it/s]Training - [Epoch 38]:  45%|████▍     | 115/257 [00:32<00:39,  3.58it/s]Training - [Epoch 38]:  56%|█████▋    | 145/257 [00:40<00:31,  3.60it/s]Training - [Epoch 38]:  68%|██████▊   | 174/257 [00:48<00:23,  3.60it/s]Training - [Epoch 38]:  79%|███████▉  | 204/257 [00:56<00:14,  3.62it/s]Training - [Epoch 38]:  91%|█████████ | 233/257 [01:04<00:06,  3.61it/s]Training - [Epoch 38]: 100%|██████████| 257/257 [01:11<00:00,  3.60it/s]
+INFO:root:[Epoch 38] Train Loss: 1.316928957686814
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  59%|█████▉    | 83/140 [00:08<00:05, 10.30it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.36it/s]
+INFO:root:[Epoch 38] Val Results: OrderedDict([('recall@5', 0.043594904243946075), ('recall@10', 0.07467024028301239), ('ndcg@5', 0.027651295065879822), ('ndcg@10', 0.03757485747337341)])
+Training - [Epoch 39]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 39]:  11%|█▏        | 29/257 [00:08<01:04,  3.55it/s]Training - [Epoch 39]:  23%|██▎       | 59/257 [00:16<00:54,  3.61it/s]Training - [Epoch 39]:  34%|███▍      | 88/257 [00:24<00:46,  3.61it/s]Training - [Epoch 39]:  46%|████▌     | 118/257 [00:32<00:38,  3.62it/s]Training - [Epoch 39]:  57%|█████▋    | 147/257 [00:40<00:30,  3.61it/s]Training - [Epoch 39]:  68%|██████▊   | 176/257 [00:48<00:22,  3.61it/s]Training - [Epoch 39]:  80%|███████▉  | 205/257 [00:56<00:14,  3.61it/s]Training - [Epoch 39]:  91%|█████████ | 234/257 [01:04<00:06,  3.62it/s]Training - [Epoch 39]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 39] Train Loss: 1.3110820695120073
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  61%|██████    | 85/140 [00:08<00:05, 10.54it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.46it/s]
+INFO:root:[Epoch 39] Val Results: OrderedDict([('recall@5', 0.048513300716876984), ('recall@10', 0.07467024028301239), ('ndcg@5', 0.03057432919740677), ('ndcg@10', 0.03899829462170601)])
+Training - [Epoch 40]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 40]:  11%|█▏        | 29/257 [00:08<01:03,  3.57it/s]Training - [Epoch 40]:  23%|██▎       | 58/257 [00:16<00:55,  3.59it/s]Training - [Epoch 40]:  34%|███▍      | 87/257 [00:24<00:47,  3.61it/s]Training - [Epoch 40]:  45%|████▌     | 116/257 [00:32<00:39,  3.61it/s]Training - [Epoch 40]:  57%|█████▋    | 146/257 [00:40<00:30,  3.62it/s]Training - [Epoch 40]:  68%|██████▊   | 175/257 [00:48<00:22,  3.61it/s]Training - [Epoch 40]:  80%|███████▉  | 205/257 [00:56<00:14,  3.64it/s]Training - [Epoch 40]:  91%|█████████▏| 235/257 [01:05<00:06,  3.62it/s]Training - [Epoch 40]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 40] Train Loss: 1.3069230689148958
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  60%|██████    | 84/140 [00:08<00:05, 10.49it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.52it/s]
+INFO:root:[Epoch 40] Val Results: OrderedDict([('recall@5', 0.048513300716876984), ('recall@10', 0.07757657021284103), ('ndcg@5', 0.02884620614349842), ('ndcg@10', 0.038230691105127335)])
+Training - [Epoch 41]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 41]:  11%|█▏        | 29/257 [00:08<01:04,  3.52it/s]Training - [Epoch 41]:  23%|██▎       | 59/257 [00:16<00:55,  3.59it/s]Training - [Epoch 41]:  34%|███▍      | 88/257 [00:24<00:46,  3.60it/s]Training - [Epoch 41]:  46%|████▌     | 118/257 [00:32<00:38,  3.61it/s]Training - [Epoch 41]:  57%|█████▋    | 147/257 [00:40<00:30,  3.61it/s]Training - [Epoch 41]:  69%|██████▉   | 177/257 [00:49<00:22,  3.62it/s]Training - [Epoch 41]:  80%|████████  | 206/257 [00:57<00:14,  3.61it/s]Training - [Epoch 41]:  91%|█████████▏| 235/257 [01:05<00:06,  3.62it/s]Training - [Epoch 41]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 41] Train Loss: 1.3003563421709528
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  60%|██████    | 84/140 [00:08<00:05, 10.42it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.50it/s]
+INFO:root:[Epoch 41] Val Results: OrderedDict([('recall@5', 0.04717192053794861), ('recall@10', 0.07578805834054947), ('ndcg@5', 0.029532551765441895), ('ndcg@10', 0.03877708688378334)])
+Training - [Epoch 42]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 42]:  11%|█▏        | 29/257 [00:08<01:04,  3.54it/s]Training - [Epoch 42]:  23%|██▎       | 58/257 [00:16<00:55,  3.58it/s]Training - [Epoch 42]:  34%|███▍      | 87/257 [00:24<00:47,  3.60it/s]Training - [Epoch 42]:  45%|████▌     | 116/257 [00:32<00:39,  3.61it/s]Training - [Epoch 42]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 42]:  68%|██████▊   | 175/257 [00:48<00:22,  3.62it/s]Training - [Epoch 42]:  79%|███████▉  | 204/257 [00:56<00:14,  3.62it/s]Training - [Epoch 42]:  91%|█████████ | 234/257 [01:04<00:06,  3.62it/s]Training - [Epoch 42]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 42] Train Loss: 1.294605704596998
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  60%|██████    | 84/140 [00:08<00:05, 10.49it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.45it/s]
+INFO:root:[Epoch 42] Val Results: OrderedDict([('recall@5', 0.047842610627412796), ('recall@10', 0.07556449621915817), ('ndcg@5', 0.029308827593922615), ('ndcg@10', 0.03829295560717583)])
+Training - [Epoch 43]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 43]:  11%|█▏        | 29/257 [00:08<01:03,  3.58it/s]Training - [Epoch 43]:  23%|██▎       | 58/257 [00:16<00:55,  3.59it/s]Training - [Epoch 43]:  34%|███▍      | 87/257 [00:24<00:47,  3.59it/s]Training - [Epoch 43]:  45%|████▌     | 116/257 [00:32<00:39,  3.60it/s]Training - [Epoch 43]:  56%|█████▋    | 145/257 [00:40<00:31,  3.61it/s]Training - [Epoch 43]:  68%|██████▊   | 174/257 [00:48<00:22,  3.61it/s]Training - [Epoch 43]:  79%|███████▉  | 204/257 [00:56<00:14,  3.62it/s]Training - [Epoch 43]:  91%|█████████ | 233/257 [01:04<00:06,  3.62it/s]Training - [Epoch 43]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 43] Train Loss: 1.2894361557199798
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  61%|██████    | 85/140 [00:08<00:05, 10.54it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.50it/s]
+INFO:root:[Epoch 43] Val Results: OrderedDict([('recall@5', 0.04650123044848442), ('recall@10', 0.07690587639808655), ('ndcg@5', 0.029204193502664566), ('ndcg@10', 0.03907312452793121)])
+Training - [Epoch 44]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 44]:  11%|█▏        | 29/257 [00:08<01:04,  3.53it/s]Training - [Epoch 44]:  23%|██▎       | 58/257 [00:16<00:55,  3.58it/s]Training - [Epoch 44]:  34%|███▍      | 87/257 [00:24<00:47,  3.60it/s]Training - [Epoch 44]:  45%|████▌     | 116/257 [00:32<00:39,  3.61it/s]Training - [Epoch 44]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 44]:  68%|██████▊   | 175/257 [00:48<00:22,  3.61it/s]Training - [Epoch 44]:  80%|███████▉  | 205/257 [00:56<00:14,  3.62it/s]Training - [Epoch 44]:  91%|█████████ | 234/257 [01:04<00:06,  3.62it/s]Training - [Epoch 44]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 44] Train Loss: 1.2844274359454442
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  61%|██████    | 85/140 [00:08<00:05, 10.56it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.46it/s]
+INFO:root:[Epoch 44] Val Results: OrderedDict([('recall@5', 0.04560697451233864), ('recall@10', 0.0793650820851326), ('ndcg@5', 0.029778756201267242), ('ndcg@10', 0.04064178094267845)])
+INFO:root:[Epoch 44] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 45]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 45]:  11%|█▏        | 29/257 [00:08<01:04,  3.56it/s]Training - [Epoch 45]:  23%|██▎       | 58/257 [00:16<00:55,  3.58it/s]Training - [Epoch 45]:  34%|███▍      | 88/257 [00:24<00:46,  3.61it/s]Training - [Epoch 45]:  46%|████▌     | 117/257 [00:32<00:38,  3.60it/s]Training - [Epoch 45]:  57%|█████▋    | 147/257 [00:40<00:30,  3.61it/s]Training - [Epoch 45]:  68%|██████▊   | 176/257 [00:48<00:22,  3.61it/s]Training - [Epoch 45]:  80%|████████  | 206/257 [00:57<00:14,  3.62it/s]Training - [Epoch 45]:  91%|█████████▏| 235/257 [01:05<00:06,  3.62it/s]Training - [Epoch 45]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 45] Train Loss: 1.2789287260998083
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  60%|██████    | 84/140 [00:08<00:05, 10.47it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.41it/s]
+INFO:root:[Epoch 45] Val Results: OrderedDict([('recall@5', 0.0476190485060215), ('recall@10', 0.07645875215530396), ('ndcg@5', 0.030904533341526985), ('ndcg@10', 0.04019865393638611)])
+Training - [Epoch 46]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 46]:  11%|█▏        | 29/257 [00:08<01:04,  3.55it/s]Training - [Epoch 46]:  23%|██▎       | 59/257 [00:16<00:54,  3.61it/s]Training - [Epoch 46]:  34%|███▍      | 88/257 [00:24<00:46,  3.60it/s]Training - [Epoch 46]:  46%|████▌     | 117/257 [00:32<00:38,  3.61it/s]Training - [Epoch 46]:  57%|█████▋    | 147/257 [00:40<00:30,  3.62it/s]Training - [Epoch 46]:  68%|██████▊   | 176/257 [00:48<00:22,  3.62it/s]Training - [Epoch 46]:  80%|████████  | 206/257 [00:56<00:14,  3.63it/s]Training - [Epoch 46]:  92%|█████████▏| 236/257 [01:05<00:05,  3.62it/s]Training - [Epoch 46]: 100%|██████████| 257/257 [01:11<00:00,  3.62it/s]
+INFO:root:[Epoch 46] Train Loss: 1.2729095382913078
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  60%|██████    | 84/140 [00:08<00:05, 10.41it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.49it/s]
+INFO:root:[Epoch 46] Val Results: OrderedDict([('recall@5', 0.04985468462109566), ('recall@10', 0.07623519003391266), ('ndcg@5', 0.031087543815374374), ('ndcg@10', 0.03959594666957855)])
+Training - [Epoch 47]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 47]:  11%|█         | 28/257 [00:08<01:05,  3.49it/s]Training - [Epoch 47]:  22%|██▏       | 57/257 [00:16<00:56,  3.56it/s]Training - [Epoch 47]:  34%|███▍      | 87/257 [00:24<00:47,  3.59it/s]Training - [Epoch 47]:  45%|████▌     | 116/257 [00:32<00:39,  3.60it/s]Training - [Epoch 47]:  56%|█████▋    | 145/257 [00:40<00:31,  3.61it/s]Training - [Epoch 47]:  68%|██████▊   | 174/257 [00:48<00:23,  3.61it/s]Training - [Epoch 47]:  79%|███████▉  | 204/257 [00:56<00:14,  3.62it/s]Training - [Epoch 47]:  91%|█████████ | 234/257 [01:04<00:06,  3.62it/s]Training - [Epoch 47]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 47] Train Loss: 1.2691424454232598
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  60%|██████    | 84/140 [00:08<00:05, 10.42it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.48it/s]
+INFO:root:[Epoch 47] Val Results: OrderedDict([('recall@5', 0.048513300716876984), ('recall@10', 0.0793650820851326), ('ndcg@5', 0.03005577251315117), ('ndcg@10', 0.039851803332567215)])
+Training - [Epoch 48]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 48]:  11%|█▏        | 29/257 [00:08<01:04,  3.54it/s]Training - [Epoch 48]:  23%|██▎       | 59/257 [00:16<00:55,  3.59it/s]Training - [Epoch 48]:  35%|███▍      | 89/257 [00:24<00:46,  3.61it/s]Training - [Epoch 48]:  46%|████▌     | 118/257 [00:32<00:38,  3.61it/s]Training - [Epoch 48]:  58%|█████▊    | 148/257 [00:40<00:30,  3.62it/s]Training - [Epoch 48]:  69%|██████▉   | 177/257 [00:49<00:22,  3.62it/s]Training - [Epoch 48]:  80%|████████  | 206/257 [00:57<00:14,  3.62it/s]Training - [Epoch 48]:  91%|█████████▏| 235/257 [01:05<00:06,  3.62it/s]Training - [Epoch 48]: 100%|██████████| 257/257 [01:11<00:00,  3.62it/s]
+INFO:root:[Epoch 48] Train Loss: 1.2641514994291017
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  59%|█████▉    | 83/140 [00:08<00:05, 10.33it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.39it/s]
+INFO:root:[Epoch 48] Val Results: OrderedDict([('recall@5', 0.04963111877441406), ('recall@10', 0.0791415125131607), ('ndcg@5', 0.031405914574861526), ('ndcg@10', 0.04085645452141762)])
+INFO:root:[Epoch 48] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 49]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 49]:  11%|█▏        | 29/257 [00:08<01:04,  3.54it/s]Training - [Epoch 49]:  23%|██▎       | 58/257 [00:16<00:55,  3.59it/s]Training - [Epoch 49]:  34%|███▍      | 87/257 [00:24<00:47,  3.59it/s]Training - [Epoch 49]:  46%|████▌     | 117/257 [00:32<00:38,  3.61it/s]Training - [Epoch 49]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 49]:  68%|██████▊   | 175/257 [00:48<00:22,  3.62it/s]Training - [Epoch 49]:  79%|███████▉  | 204/257 [00:56<00:14,  3.62it/s]Training - [Epoch 49]:  91%|█████████ | 233/257 [01:04<00:06,  3.61it/s]Training - [Epoch 49]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 49] Train Loss: 1.2586484437786651
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  59%|█████▉    | 83/140 [00:08<00:05, 10.35it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.25it/s]
+INFO:root:[Epoch 49] Val Results: OrderedDict([('recall@5', 0.05432595685124397), ('recall@10', 0.08249496668577194), ('ndcg@5', 0.0344160720705986), ('ndcg@10', 0.04340354725718498)])
+INFO:root:[Epoch 49] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 50]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 50]:  11%|█▏        | 29/257 [00:08<01:04,  3.53it/s]Training - [Epoch 50]:  23%|██▎       | 58/257 [00:16<00:55,  3.58it/s]Training - [Epoch 50]:  34%|███▍      | 87/257 [00:24<00:47,  3.59it/s]Training - [Epoch 50]:  45%|████▌     | 116/257 [00:32<00:39,  3.59it/s]Training - [Epoch 50]:  57%|█████▋    | 146/257 [00:40<00:30,  3.62it/s]Training - [Epoch 50]:  68%|██████▊   | 175/257 [00:48<00:22,  3.61it/s]Training - [Epoch 50]:  79%|███████▉  | 204/257 [00:56<00:14,  3.61it/s]Training - [Epoch 50]:  91%|█████████ | 233/257 [01:04<00:06,  3.60it/s]Training - [Epoch 50]: 100%|██████████| 257/257 [01:11<00:00,  3.60it/s]
+INFO:root:[Epoch 50] Train Loss: 1.2546101483853411
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  56%|█████▋    | 79/140 [00:08<00:06,  9.81it/s]Eval - val: 100%|██████████| 140/140 [00:14<00:00,  9.87it/s]
+INFO:root:[Epoch 50] Val Results: OrderedDict([('recall@5', 0.052537448704242706), ('recall@10', 0.08115358650684357), ('ndcg@5', 0.03304819017648697), ('ndcg@10', 0.042342446744441986)])
+Training - [Epoch 51]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 51]:  11%|█         | 28/257 [00:08<01:05,  3.48it/s]Training - [Epoch 51]:  23%|██▎       | 58/257 [00:16<00:55,  3.57it/s]Training - [Epoch 51]:  34%|███▍      | 87/257 [00:24<00:47,  3.59it/s]Training - [Epoch 51]:  45%|████▌     | 116/257 [00:32<00:39,  3.60it/s]Training - [Epoch 51]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 51]:  68%|██████▊   | 176/257 [00:48<00:22,  3.62it/s]Training - [Epoch 51]:  80%|███████▉  | 205/257 [00:56<00:14,  3.60it/s]Training - [Epoch 51]:  91%|█████████▏| 235/257 [01:05<00:06,  3.61it/s]Training - [Epoch 51]: 100%|██████████| 257/257 [01:11<00:00,  3.60it/s]
+INFO:root:[Epoch 51] Train Loss: 1.2492098372270162
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  59%|█████▊    | 82/140 [00:08<00:05, 10.14it/s]Eval - val: 100%|██████████| 140/140 [00:14<00:00,  9.95it/s]
+INFO:root:[Epoch 51] Val Results: OrderedDict([('recall@5', 0.051643192768096924), ('recall@10', 0.08249496668577194), ('ndcg@5', 0.03263642638921738), ('ndcg@10', 0.04258110746741295)])
+Training - [Epoch 52]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 52]:  11%|█▏        | 29/257 [00:08<01:04,  3.56it/s]Training - [Epoch 52]:  23%|██▎       | 58/257 [00:16<00:55,  3.59it/s]Training - [Epoch 52]:  34%|███▍      | 87/257 [00:24<00:47,  3.61it/s]Training - [Epoch 52]:  45%|████▌     | 116/257 [00:32<00:39,  3.60it/s]Training - [Epoch 52]:  56%|█████▋    | 145/257 [00:40<00:31,  3.61it/s]Training - [Epoch 52]:  68%|██████▊   | 175/257 [00:48<00:22,  3.61it/s]Training - [Epoch 52]:  80%|███████▉  | 205/257 [00:56<00:14,  3.63it/s]Training - [Epoch 52]:  91%|█████████▏| 235/257 [01:05<00:06,  3.61it/s]Training - [Epoch 52]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 52] Train Loss: 1.2455684104318285
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  58%|█████▊    | 81/140 [00:08<00:05, 10.12it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.14it/s]
+INFO:root:[Epoch 52] Val Results: OrderedDict([('recall@5', 0.05499664694070816), ('recall@10', 0.08070646226406097), ('ndcg@5', 0.035549912601709366), ('ndcg@10', 0.04367278143763542)])
+INFO:root:[Epoch 52] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 53]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 53]:  11%|█▏        | 29/257 [00:08<01:04,  3.55it/s]Training - [Epoch 53]:  23%|██▎       | 59/257 [00:16<00:54,  3.60it/s]Training - [Epoch 53]:  34%|███▍      | 88/257 [00:24<00:47,  3.59it/s]Training - [Epoch 53]:  46%|████▌     | 117/257 [00:32<00:38,  3.60it/s]Training - [Epoch 53]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 53]:  68%|██████▊   | 175/257 [00:48<00:22,  3.61it/s]Training - [Epoch 53]:  79%|███████▉  | 204/257 [00:56<00:14,  3.61it/s]Training - [Epoch 53]:  91%|█████████ | 233/257 [01:04<00:06,  3.61it/s]Training - [Epoch 53]: 100%|██████████| 257/257 [01:11<00:00,  3.60it/s]
+INFO:root:[Epoch 53] Train Loss: 1.241562971809031
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  57%|█████▋    | 80/140 [00:08<00:06,  9.92it/s]Eval - val: 100%|██████████| 140/140 [00:15<00:00,  9.32it/s]
+INFO:root:[Epoch 53] Val Results: OrderedDict([('recall@5', 0.052761010825634), ('recall@10', 0.08160071820020676), ('ndcg@5', 0.03351663425564766), ('ndcg@10', 0.042734675109386444)])
+Training - [Epoch 54]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 54]:  11%|█▏        | 29/257 [00:08<01:04,  3.55it/s]Training - [Epoch 54]:  23%|██▎       | 58/257 [00:16<00:55,  3.59it/s]Training - [Epoch 54]:  34%|███▍      | 87/257 [00:24<00:47,  3.59it/s]Training - [Epoch 54]:  45%|████▌     | 116/257 [00:32<00:39,  3.60it/s]Training - [Epoch 54]:  56%|█████▋    | 145/257 [00:40<00:31,  3.60it/s]Training - [Epoch 54]:  68%|██████▊   | 174/257 [00:48<00:23,  3.60it/s]Training - [Epoch 54]:  79%|███████▉  | 203/257 [00:56<00:14,  3.60it/s]Training - [Epoch 54]:  90%|█████████ | 232/257 [01:04<00:06,  3.61it/s]Training - [Epoch 54]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 54] Train Loss: 1.2365575824730126
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  56%|█████▌    | 78/140 [00:08<00:06,  9.67it/s]Eval - val: 100%|██████████| 140/140 [00:14<00:00,  9.70it/s]
+INFO:root:[Epoch 54] Val Results: OrderedDict([('recall@5', 0.05432595685124397), ('recall@10', 0.08249496668577194), ('ndcg@5', 0.0350014753639698), ('ndcg@10', 0.04404941946268082)])
+INFO:root:[Epoch 54] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 55]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 55]:  11%|█▏        | 29/257 [00:08<01:04,  3.53it/s]Training - [Epoch 55]:  23%|██▎       | 58/257 [00:16<00:55,  3.57it/s]Training - [Epoch 55]:  34%|███▍      | 87/257 [00:24<00:47,  3.58it/s]Training - [Epoch 55]:  45%|████▌     | 116/257 [00:32<00:39,  3.59it/s]Training - [Epoch 55]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 55]:  68%|██████▊   | 175/257 [00:48<00:22,  3.61it/s]Training - [Epoch 55]:  79%|███████▉  | 204/257 [00:56<00:14,  3.60it/s]Training - [Epoch 55]:  91%|█████████ | 233/257 [01:04<00:06,  3.61it/s]Training - [Epoch 55]: 100%|██████████| 257/257 [01:11<00:00,  3.60it/s]
+INFO:root:[Epoch 55] Train Loss: 1.2319945444856637
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  56%|█████▋    | 79/140 [00:08<00:06,  9.79it/s]Eval - val: 100%|██████████| 140/140 [00:14<00:00,  9.80it/s]
+INFO:root:[Epoch 55] Val Results: OrderedDict([('recall@5', 0.052537448704242706), ('recall@10', 0.0845070406794548), ('ndcg@5', 0.03397781774401665), ('ndcg@10', 0.04421408101916313)])
+INFO:root:[Epoch 55] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Training - [Epoch 56]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 56]:  11%|█         | 28/257 [00:08<01:05,  3.49it/s]Training - [Epoch 56]:  23%|██▎       | 58/257 [00:16<00:55,  3.58it/s]Training - [Epoch 56]:  34%|███▍      | 87/257 [00:24<00:47,  3.59it/s]Training - [Epoch 56]:  45%|████▌     | 116/257 [00:32<00:39,  3.60it/s]Training - [Epoch 56]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 56]:  68%|██████▊   | 175/257 [00:48<00:22,  3.60it/s]Training - [Epoch 56]:  79%|███████▉  | 204/257 [00:56<00:14,  3.61it/s]Training - [Epoch 56]:  91%|█████████ | 233/257 [01:04<00:06,  3.60it/s]Training - [Epoch 56]: 100%|██████████| 257/257 [01:11<00:00,  3.60it/s]
+INFO:root:[Epoch 56] Train Loss: 1.2273187391488933
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  56%|█████▋    | 79/140 [00:08<00:06,  9.85it/s]Eval - val: 100%|██████████| 140/140 [00:14<00:00,  9.92it/s]
+INFO:root:[Epoch 56] Val Results: OrderedDict([('recall@5', 0.04650123044848442), ('recall@10', 0.08204784244298935), ('ndcg@5', 0.030280666425824165), ('ndcg@10', 0.04173227772116661)])
+Training - [Epoch 57]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 57]:  11%|█▏        | 29/257 [00:08<01:04,  3.56it/s]Training - [Epoch 57]:  23%|██▎       | 59/257 [00:16<00:54,  3.62it/s]Training - [Epoch 57]:  34%|███▍      | 88/257 [00:24<00:46,  3.60it/s]Training - [Epoch 57]:  46%|████▌     | 117/257 [00:32<00:38,  3.60it/s]Training - [Epoch 57]:  57%|█████▋    | 147/257 [00:40<00:30,  3.62it/s]Training - [Epoch 57]:  68%|██████▊   | 176/257 [00:48<00:22,  3.60it/s]Training - [Epoch 57]:  80%|████████  | 206/257 [00:57<00:14,  3.61it/s]Training - [Epoch 57]:  91%|█████████▏| 235/257 [01:05<00:06,  3.60it/s]Training - [Epoch 57]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 57] Train Loss: 1.2229506760719686
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  58%|█████▊    | 81/140 [00:08<00:05, 10.07it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.17it/s]
+INFO:root:[Epoch 57] Val Results: OrderedDict([('recall@5', 0.050078246742486954), ('recall@10', 0.08115358650684357), ('ndcg@5', 0.03142353147268295), ('ndcg@10', 0.04133028909564018)])
+Training - [Epoch 58]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 58]:  11%|█▏        | 29/257 [00:08<01:03,  3.56it/s]Training - [Epoch 58]:  23%|██▎       | 58/257 [00:16<00:55,  3.57it/s]Training - [Epoch 58]:  34%|███▍      | 87/257 [00:24<00:47,  3.60it/s]Training - [Epoch 58]:  45%|████▌     | 116/257 [00:32<00:39,  3.60it/s]Training - [Epoch 58]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 58]:  68%|██████▊   | 175/257 [00:48<00:22,  3.61it/s]Training - [Epoch 58]:  79%|███████▉  | 204/257 [00:56<00:14,  3.61it/s]Training - [Epoch 58]:  91%|█████████ | 234/257 [01:04<00:06,  3.62it/s]Training - [Epoch 58]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 58] Train Loss: 1.2190047734442389
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  59%|█████▊    | 82/140 [00:08<00:05, 10.19it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.31it/s]
+INFO:root:[Epoch 58] Val Results: OrderedDict([('recall@5', 0.054773081094026566), ('recall@10', 0.08204784244298935), ('ndcg@5', 0.03531385958194733), ('ndcg@10', 0.04397962614893913)])
+Training - [Epoch 59]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 59]:  11%|█         | 28/257 [00:08<01:05,  3.50it/s]Training - [Epoch 59]:  23%|██▎       | 58/257 [00:16<00:55,  3.57it/s]Training - [Epoch 59]:  34%|███▍      | 88/257 [00:24<00:46,  3.60it/s]Training - [Epoch 59]:  46%|████▌     | 117/257 [00:32<00:38,  3.60it/s]Training - [Epoch 59]:  57%|█████▋    | 146/257 [00:40<00:30,  3.60it/s]Training - [Epoch 59]:  68%|██████▊   | 175/257 [00:48<00:22,  3.60it/s]Training - [Epoch 59]:  80%|███████▉  | 205/257 [00:56<00:14,  3.61it/s]Training - [Epoch 59]:  91%|█████████▏| 235/257 [01:05<00:06,  3.62it/s]Training - [Epoch 59]: 100%|██████████| 257/257 [01:11<00:00,  3.60it/s]
+INFO:root:[Epoch 59] Train Loss: 1.2149341959897646
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  61%|██████    | 85/140 [00:08<00:05, 10.52it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.40it/s]
+INFO:root:[Epoch 59] Val Results: OrderedDict([('recall@5', 0.05343170091509819), ('recall@10', 0.08093002438545227), ('ndcg@5', 0.03461197018623352), ('ndcg@10', 0.0434337817132473)])
+Training - [Epoch 60]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 60]:  11%|█▏        | 29/257 [00:08<01:03,  3.58it/s]Training - [Epoch 60]:  23%|██▎       | 58/257 [00:16<00:55,  3.57it/s]Training - [Epoch 60]:  34%|███▍      | 87/257 [00:24<00:47,  3.59it/s]Training - [Epoch 60]:  46%|████▌     | 117/257 [00:32<00:38,  3.61it/s]Training - [Epoch 60]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 60]:  68%|██████▊   | 176/257 [00:48<00:22,  3.62it/s]Training - [Epoch 60]:  80%|████████  | 206/257 [00:57<00:14,  3.62it/s]Training - [Epoch 60]:  91%|█████████▏| 235/257 [01:05<00:06,  3.62it/s]Training - [Epoch 60]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 60] Train Loss: 1.210727251457333
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  60%|██████    | 84/140 [00:08<00:05, 10.46it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.43it/s]
+INFO:root:[Epoch 60] Val Results: OrderedDict([('recall@5', 0.05432595685124397), ('recall@10', 0.08115358650684357), ('ndcg@5', 0.03467565402388573), ('ndcg@10', 0.04331400245428085)])
+Training - [Epoch 61]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 61]:  11%|█▏        | 29/257 [00:08<01:03,  3.56it/s]Training - [Epoch 61]:  23%|██▎       | 58/257 [00:16<00:55,  3.58it/s]Training - [Epoch 61]:  34%|███▍      | 87/257 [00:24<00:47,  3.60it/s]Training - [Epoch 61]:  45%|████▌     | 116/257 [00:32<00:39,  3.61it/s]Training - [Epoch 61]:  56%|█████▋    | 145/257 [00:40<00:31,  3.61it/s]Training - [Epoch 61]:  68%|██████▊   | 175/257 [00:48<00:22,  3.62it/s]Training - [Epoch 61]:  79%|███████▉  | 204/257 [00:56<00:14,  3.62it/s]Training - [Epoch 61]:  91%|█████████ | 233/257 [01:04<00:06,  3.62it/s]Training - [Epoch 61]: 100%|██████████| 257/257 [01:11<00:00,  3.61it/s]
+INFO:root:[Epoch 61] Train Loss: 1.2051570127910214
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  54%|█████▍    | 76/140 [00:08<00:06,  9.39it/s]Eval - val: 100%|██████████| 140/140 [00:14<00:00,  9.81it/s]
+INFO:root:[Epoch 61] Val Results: OrderedDict([('recall@5', 0.052090320736169815), ('recall@10', 0.08271853625774384), ('ndcg@5', 0.033661022782325745), ('ndcg@10', 0.043513402342796326)])
+Training - [Epoch 62]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 62]:  11%|█▏        | 29/257 [00:08<01:03,  3.56it/s]Training - [Epoch 62]:  23%|██▎       | 59/257 [00:16<00:54,  3.61it/s]Training - [Epoch 62]:  35%|███▍      | 89/257 [00:24<00:46,  3.62it/s]Training - [Epoch 62]:  46%|████▌     | 118/257 [00:32<00:38,  3.61it/s]Training - [Epoch 62]:  57%|█████▋    | 147/257 [00:40<00:30,  3.61it/s]Training - [Epoch 62]:  69%|██████▉   | 177/257 [00:48<00:22,  3.62it/s]Training - [Epoch 62]:  80%|████████  | 206/257 [00:57<00:14,  3.61it/s]Training - [Epoch 62]:  91%|█████████▏| 235/257 [01:05<00:06,  3.61it/s]Training - [Epoch 62]: 100%|██████████| 257/257 [01:11<00:00,  3.62it/s]
+INFO:root:[Epoch 62] Train Loss: 1.2024899011456085
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  54%|█████▎    | 75/140 [00:08<00:06,  9.37it/s]Eval - val: 100%|██████████| 140/140 [00:14<00:00,  9.48it/s]
+INFO:root:[Epoch 62] Val Results: OrderedDict([('recall@5', 0.05074893683195114), ('recall@10', 0.08316566050052643), ('ndcg@5', 0.03324224054813385), ('ndcg@10', 0.04373648017644882)])
+Training - [Epoch 63]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 63]:  11%|█▏        | 29/257 [00:08<01:04,  3.51it/s]Training - [Epoch 63]:  23%|██▎       | 58/257 [00:16<00:55,  3.57it/s]Training - [Epoch 63]:  34%|███▍      | 87/257 [00:24<00:47,  3.59it/s]Training - [Epoch 63]:  46%|████▌     | 117/257 [00:32<00:38,  3.61it/s]Training - [Epoch 63]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 63]:  68%|██████▊   | 175/257 [00:48<00:22,  3.61it/s]Training - [Epoch 63]:  79%|███████▉  | 204/257 [00:56<00:14,  3.61it/s]Training - [Epoch 63]:  91%|█████████ | 233/257 [01:04<00:06,  3.61it/s]Training - [Epoch 63]: 100%|██████████| 257/257 [01:11<00:00,  3.60it/s]
+INFO:root:[Epoch 63] Train Loss: 1.1977128500140595
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  59%|█████▉    | 83/140 [00:08<00:05, 10.26it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.36it/s]
+INFO:root:[Epoch 63] Val Results: OrderedDict([('recall@5', 0.05186675488948822), ('recall@10', 0.08316566050052643), ('ndcg@5', 0.034068673849105835), ('ndcg@10', 0.044125594198703766)])
+Training - [Epoch 64]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 64]:  11%|█▏        | 29/257 [00:08<01:04,  3.56it/s]Training - [Epoch 64]:  23%|██▎       | 58/257 [00:16<00:55,  3.60it/s]Training - [Epoch 64]:  34%|███▍      | 88/257 [00:24<00:46,  3.62it/s]Training - [Epoch 64]:  46%|████▌     | 117/257 [00:32<00:38,  3.61it/s]Training - [Epoch 64]:  57%|█████▋    | 146/257 [00:40<00:30,  3.62it/s]Training - [Epoch 64]:  68%|██████▊   | 176/257 [00:48<00:22,  3.62it/s]Training - [Epoch 64]:  80%|███████▉  | 205/257 [00:56<00:14,  3.62it/s]Training - [Epoch 64]:  91%|█████████▏| 235/257 [01:04<00:06,  3.63it/s]Training - [Epoch 64]: 100%|██████████| 257/257 [01:11<00:00,  3.62it/s]
+INFO:root:[Epoch 64] Train Loss: 1.194135708103848
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  58%|█████▊    | 81/140 [00:08<00:05, 10.12it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.14it/s]
+INFO:root:[Epoch 64] Val Results: OrderedDict([('recall@5', 0.051643192768096924), ('recall@10', 0.08093002438545227), ('ndcg@5', 0.03323176130652428), ('ndcg@10', 0.04263385757803917)])
+Training - [Epoch 65]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 65]:  11%|█▏        | 29/257 [00:08<01:03,  3.57it/s]Training - [Epoch 65]:  23%|██▎       | 59/257 [00:16<00:54,  3.63it/s]Training - [Epoch 65]:  35%|███▍      | 89/257 [00:24<00:46,  3.60it/s]Training - [Epoch 65]:  46%|████▌     | 118/257 [00:32<00:38,  3.59it/s]Training - [Epoch 65]:  57%|█████▋    | 147/257 [00:40<00:30,  3.59it/s]Training - [Epoch 65]:  68%|██████▊   | 176/257 [00:48<00:22,  3.60it/s]Training - [Epoch 65]:  80%|███████▉  | 205/257 [00:56<00:14,  3.61it/s]Training - [Epoch 65]:  91%|█████████ | 234/257 [01:04<00:06,  3.61it/s]Training - [Epoch 65]: 100%|██████████| 257/257 [01:11<00:00,  3.60it/s]
+INFO:root:[Epoch 65] Train Loss: 1.190630458672223
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  59%|█████▊    | 82/140 [00:08<00:05, 10.16it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.24it/s]
+INFO:root:[Epoch 65] Val Results: OrderedDict([('recall@5', 0.05454951897263527), ('recall@10', 0.08070646226406097), ('ndcg@5', 0.03363018110394478), ('ndcg@10', 0.042124032974243164)])
+Training - [Epoch 66]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 66]:  11%|█         | 28/257 [00:08<01:06,  3.46it/s]Training - [Epoch 66]:  22%|██▏       | 57/257 [00:16<00:56,  3.55it/s]Training - [Epoch 66]:  33%|███▎      | 86/257 [00:24<00:47,  3.58it/s]Training - [Epoch 66]:  45%|████▍     | 115/257 [00:32<00:39,  3.58it/s]Training - [Epoch 66]:  56%|█████▌    | 144/257 [00:40<00:31,  3.59it/s]Training - [Epoch 66]:  68%|██████▊   | 174/257 [00:48<00:23,  3.60it/s]Training - [Epoch 66]:  79%|███████▉  | 203/257 [00:56<00:15,  3.60it/s]Training - [Epoch 66]:  90%|█████████ | 232/257 [01:04<00:06,  3.60it/s]Training - [Epoch 66]: 100%|██████████| 257/257 [01:11<00:00,  3.59it/s]
+INFO:root:[Epoch 66] Train Loss: 1.1861559630368006
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  56%|█████▌    | 78/140 [00:08<00:06,  9.63it/s]Eval - val: 100%|██████████| 140/140 [00:14<00:00,  9.65it/s]
+INFO:root:[Epoch 66] Val Results: OrderedDict([('recall@5', 0.052761010825634), ('recall@10', 0.08070646226406097), ('ndcg@5', 0.033184897154569626), ('ndcg@10', 0.04211128503084183)])
+Training - [Epoch 67]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 67]:  11%|█▏        | 29/257 [00:08<01:04,  3.54it/s]Training - [Epoch 67]:  23%|██▎       | 58/257 [00:16<00:55,  3.58it/s]Training - [Epoch 67]:  34%|███▍      | 87/257 [00:24<00:47,  3.59it/s]Training - [Epoch 67]:  45%|████▌     | 116/257 [00:32<00:39,  3.59it/s]Training - [Epoch 67]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 67]:  68%|██████▊   | 176/257 [00:48<00:22,  3.62it/s]Training - [Epoch 67]:  80%|███████▉  | 205/257 [00:56<00:14,  3.61it/s]Training - [Epoch 67]:  91%|█████████ | 234/257 [01:05<00:06,  3.60it/s]Training - [Epoch 67]: 100%|██████████| 257/257 [01:11<00:00,  3.60it/s]
+INFO:root:[Epoch 67] Train Loss: 1.1806138939430741
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  55%|█████▌    | 77/140 [00:08<00:06,  9.61it/s]Eval - val: 100%|██████████| 140/140 [00:14<00:00,  9.73it/s]
+INFO:root:[Epoch 67] Val Results: OrderedDict([('recall@5', 0.050525374710559845), ('recall@10', 0.07712944597005844), ('ndcg@5', 0.03308993950486183), ('ndcg@10', 0.04160255938768387)])
+Training - [Epoch 68]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 68]:  11%|█▏        | 29/257 [00:08<01:03,  3.57it/s]Training - [Epoch 68]:  23%|██▎       | 58/257 [00:16<00:55,  3.57it/s]Training - [Epoch 68]:  34%|███▍      | 88/257 [00:24<00:46,  3.60it/s]Training - [Epoch 68]:  46%|████▌     | 117/257 [00:32<00:38,  3.59it/s]Training - [Epoch 68]:  57%|█████▋    | 147/257 [00:40<00:30,  3.62it/s]Training - [Epoch 68]:  68%|██████▊   | 176/257 [00:48<00:22,  3.60it/s]Training - [Epoch 68]:  80%|███████▉  | 205/257 [00:57<00:14,  3.60it/s]Training - [Epoch 68]:  91%|█████████ | 234/257 [01:05<00:06,  3.60it/s]Training - [Epoch 68]: 100%|██████████| 257/257 [01:11<00:00,  3.60it/s]
+INFO:root:[Epoch 68] Train Loss: 1.1778371797925304
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  57%|█████▋    | 80/140 [00:08<00:06,  9.91it/s]Eval - val: 100%|██████████| 140/140 [00:14<00:00,  9.63it/s]
+INFO:root:[Epoch 68] Val Results: OrderedDict([('recall@5', 0.05410239100456238), ('recall@10', 0.0791415125131607), ('ndcg@5', 0.03443252667784691), ('ndcg@10', 0.0425235889852047)])
+Training - [Epoch 69]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 69]:  11%|█▏        | 29/257 [00:08<01:04,  3.55it/s]Training - [Epoch 69]:  23%|██▎       | 59/257 [00:16<00:54,  3.60it/s]Training - [Epoch 69]:  34%|███▍      | 88/257 [00:24<00:47,  3.59it/s]Training - [Epoch 69]:  46%|████▌     | 118/257 [00:32<00:38,  3.61it/s]Training - [Epoch 69]:  57%|█████▋    | 147/257 [00:40<00:30,  3.59it/s]Training - [Epoch 69]:  68%|██████▊   | 176/257 [00:48<00:22,  3.59it/s]Training - [Epoch 69]:  80%|███████▉  | 205/257 [00:57<00:14,  3.59it/s]Training - [Epoch 69]:  91%|█████████ | 234/257 [01:05<00:06,  3.60it/s]Training - [Epoch 69]: 100%|██████████| 257/257 [01:11<00:00,  3.60it/s]
+INFO:root:[Epoch 69] Train Loss: 1.1743075253898532
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  53%|█████▎    | 74/140 [00:08<00:07,  9.14it/s]Eval - val: 100%|██████████| 140/140 [00:14<00:00,  9.49it/s]
+INFO:root:[Epoch 69] Val Results: OrderedDict([('recall@5', 0.04963111877441406), ('recall@10', 0.08048290014266968), ('ndcg@5', 0.031719136983156204), ('ndcg@10', 0.04159790650010109)])
+Training - [Epoch 70]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 70]:  11%|█         | 28/257 [00:08<01:05,  3.48it/s]Training - [Epoch 70]:  23%|██▎       | 58/257 [00:16<00:55,  3.57it/s]Training - [Epoch 70]:  34%|███▍      | 87/257 [00:24<00:47,  3.58it/s]Training - [Epoch 70]:  45%|████▌     | 116/257 [00:32<00:39,  3.59it/s]Training - [Epoch 70]:  56%|█████▋    | 145/257 [00:40<00:31,  3.60it/s]Training - [Epoch 70]:  68%|██████▊   | 174/257 [00:48<00:23,  3.61it/s]Training - [Epoch 70]:  79%|███████▉  | 203/257 [00:56<00:14,  3.61it/s]Training - [Epoch 70]:  90%|█████████ | 232/257 [01:04<00:06,  3.60it/s]Training - [Epoch 70]: 100%|██████████| 257/257 [01:11<00:00,  3.59it/s]
+INFO:root:[Epoch 70] Train Loss: 1.16955821245097
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  53%|█████▎    | 74/140 [00:08<00:07,  9.21it/s]Eval - val: 100%|██████████| 140/140 [00:15<00:00,  9.31it/s]
+INFO:root:[Epoch 70] Val Results: OrderedDict([('recall@5', 0.05231388285756111), ('recall@10', 0.08048290014266968), ('ndcg@5', 0.032842934131622314), ('ndcg@10', 0.041801732033491135)])
+Training - [Epoch 71]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 71]:  11%|█▏        | 29/257 [00:08<01:04,  3.54it/s]Training - [Epoch 71]:  23%|██▎       | 58/257 [00:16<00:55,  3.58it/s]Training - [Epoch 71]:  34%|███▍      | 87/257 [00:24<00:47,  3.59it/s]Training - [Epoch 71]:  46%|████▌     | 117/257 [00:32<00:38,  3.61it/s]Training - [Epoch 71]:  57%|█████▋    | 146/257 [00:40<00:30,  3.60it/s]Training - [Epoch 71]:  68%|██████▊   | 175/257 [00:48<00:22,  3.59it/s]Training - [Epoch 71]:  80%|███████▉  | 205/257 [00:56<00:14,  3.62it/s]Training - [Epoch 71]:  91%|█████████ | 234/257 [01:05<00:06,  3.60it/s]Training - [Epoch 71]: 100%|██████████| 257/257 [01:11<00:00,  3.60it/s]
+INFO:root:[Epoch 71] Train Loss: 1.1656722465841687
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  59%|█████▉    | 83/140 [00:08<00:05, 10.30it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.39it/s]
+INFO:root:[Epoch 71] Val Results: OrderedDict([('recall@5', 0.05454951897263527), ('recall@10', 0.08048290014266968), ('ndcg@5', 0.03431223705410957), ('ndcg@10', 0.042650140821933746)])
+Training - [Epoch 72]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 72]:  11%|█         | 28/257 [00:08<01:06,  3.47it/s]Training - [Epoch 72]:  22%|██▏       | 57/257 [00:16<00:56,  3.54it/s]Training - [Epoch 72]:  33%|███▎      | 86/257 [00:24<00:47,  3.57it/s]Training - [Epoch 72]:  45%|████▍     | 115/257 [00:32<00:39,  3.59it/s]Training - [Epoch 72]:  56%|█████▌    | 144/257 [00:40<00:31,  3.60it/s]Training - [Epoch 72]:  67%|██████▋   | 173/257 [00:48<00:23,  3.60it/s]Training - [Epoch 72]:  79%|███████▉  | 203/257 [00:56<00:14,  3.61it/s]Training - [Epoch 72]:  90%|█████████ | 232/257 [01:04<00:06,  3.60it/s]Training - [Epoch 72]: 100%|██████████| 257/257 [01:11<00:00,  3.59it/s]
+INFO:root:[Epoch 72] Train Loss: 1.1618843834687764
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  58%|█████▊    | 81/140 [00:08<00:05, 10.11it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.15it/s]
+INFO:root:[Epoch 72] Val Results: OrderedDict([('recall@5', 0.05186675488948822), ('recall@10', 0.08316566050052643), ('ndcg@5', 0.03324592858552933), ('ndcg@10', 0.043397776782512665)])
+Training - [Epoch 73]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 73]:  11%|█▏        | 29/257 [00:08<01:04,  3.53it/s]Training - [Epoch 73]:  23%|██▎       | 58/257 [00:16<00:55,  3.58it/s]Training - [Epoch 73]:  34%|███▍      | 87/257 [00:24<00:47,  3.59it/s]Training - [Epoch 73]:  46%|████▌     | 117/257 [00:32<00:38,  3.60it/s]Training - [Epoch 73]:  57%|█████▋    | 146/257 [00:40<00:30,  3.61it/s]Training - [Epoch 73]:  68%|██████▊   | 175/257 [00:48<00:22,  3.61it/s]Training - [Epoch 73]:  79%|███████▉  | 204/257 [00:56<00:14,  3.61it/s]Training - [Epoch 73]:  91%|█████████ | 233/257 [01:04<00:06,  3.61it/s]Training - [Epoch 73]: 100%|██████████| 257/257 [01:11<00:00,  3.60it/s]
+INFO:root:[Epoch 73] Train Loss: 1.1570961229532146
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  59%|█████▊    | 82/140 [00:08<00:05, 10.20it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.34it/s]
+INFO:root:[Epoch 73] Val Results: OrderedDict([('recall@5', 0.05343170091509819), ('recall@10', 0.08182428032159805), ('ndcg@5', 0.03360553830862045), ('ndcg@10', 0.04277591034770012)])
+Training - [Epoch 74]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 74]:  11%|█         | 28/257 [00:08<01:05,  3.50it/s]Training - [Epoch 74]:  22%|██▏       | 57/257 [00:16<00:56,  3.56it/s]Training - [Epoch 74]:  34%|███▍      | 87/257 [00:24<00:47,  3.59it/s]Training - [Epoch 74]:  45%|████▌     | 116/257 [00:32<00:39,  3.59it/s]Training - [Epoch 74]:  56%|█████▋    | 145/257 [00:40<00:31,  3.59it/s]Training - [Epoch 74]:  68%|██████▊   | 174/257 [00:48<00:23,  3.60it/s]Training - [Epoch 74]:  79%|███████▉  | 203/257 [00:56<00:14,  3.61it/s]Training - [Epoch 74]:  90%|█████████ | 232/257 [01:04<00:06,  3.61it/s]Training - [Epoch 74]: 100%|██████████| 257/257 [01:12<00:00,  3.57it/s]
+INFO:root:[Epoch 74] Train Loss: 1.1543111490368378
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  60%|██████    | 84/140 [00:08<00:05, 10.44it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.48it/s]
+INFO:root:[Epoch 74] Val Results: OrderedDict([('recall@5', 0.05119606480002403), ('recall@10', 0.07802369445562363), ('ndcg@5', 0.03237210959196091), ('ndcg@10', 0.04106244072318077)])
+Training - [Epoch 75]:   0%|          | 0/257 [00:00<?, ?it/s]Training - [Epoch 75]:  11%|█▏        | 29/257 [00:08<01:04,  3.52it/s]Training - [Epoch 75]:  23%|██▎       | 58/257 [00:16<00:55,  3.56it/s]Training - [Epoch 75]:  34%|███▍      | 87/257 [00:24<00:47,  3.58it/s]Training - [Epoch 75]:  46%|████▌     | 117/257 [00:32<00:38,  3.60it/s]Training - [Epoch 75]:  57%|█████▋    | 146/257 [00:40<00:30,  3.60it/s]Training - [Epoch 75]:  68%|██████▊   | 176/257 [00:48<00:22,  3.61it/s]Training - [Epoch 75]:  80%|███████▉  | 205/257 [00:56<00:14,  3.61it/s]Training - [Epoch 75]:  91%|█████████ | 234/257 [01:05<00:06,  3.61it/s]Training - [Epoch 75]: 100%|██████████| 257/257 [01:11<00:00,  3.60it/s]
+INFO:root:[Epoch 75] Train Loss: 1.1496848113805866
+Eval - val:   0%|          | 0/140 [00:00<?, ?it/s]Eval - val:  59%|█████▊    | 82/140 [00:08<00:05, 10.16it/s]Eval - val: 100%|██████████| 140/140 [00:13<00:00, 10.31it/s]
+INFO:root:[Epoch 75] Val Results: OrderedDict([('recall@5', 0.052090320736169815), ('recall@10', 0.0795886442065239), ('ndcg@5', 0.03348451107740402), ('ndcg@10', 0.042364008724689484)])
+INFO:root:Early stopping at epoch 75
+INFO:root:Best epoch: 55, Best val score: 0.04421408101916313
+INFO:root:Loaded best model checkpoint from /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Eval - test:   0%|          | 0/699 [00:00<?, ?it/s]Eval - test:  12%|█▏        | 84/699 [00:08<00:58, 10.48it/s]Eval - test:  24%|██▍       | 170/699 [00:16<00:49, 10.63it/s]Eval - test:  37%|███▋      | 256/699 [00:24<00:41, 10.67it/s]Eval - test:  49%|████▉     | 342/699 [00:32<00:33, 10.65it/s]Eval - test:  61%|██████    | 428/699 [00:41<00:26, 10.26it/s]Eval - test:  73%|███████▎  | 511/699 [00:49<00:18, 10.06it/s]Eval - test:  85%|████████▌ | 595/699 [00:57<00:10, 10.18it/s]Eval - test:  97%|█████████▋| 677/699 [01:05<00:02, 10.17it/s]Eval - test: 100%|██████████| 699/699 [01:08<00:00, 10.26it/s]
+INFO:root:Saved final test metrics JSON to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/metrics.json
+INFO:root:Test Results: OrderedDict([('recall@5', 0.04024504870176315), ('recall@10', 0.06287170946598053), ('ndcg@5', 0.026091651991009712), ('ndcg@10', 0.033370524644851685)])

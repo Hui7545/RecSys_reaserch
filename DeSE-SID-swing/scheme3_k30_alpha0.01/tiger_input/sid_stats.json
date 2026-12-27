@@ -1,0 +1,11 @@
+{
+  "n_items": 12101,
+  "sid_length": 5,
+  "codebook_sizes": [
+    6,
+    36,
+    216,
+    990,
+    287
+  ]
+}

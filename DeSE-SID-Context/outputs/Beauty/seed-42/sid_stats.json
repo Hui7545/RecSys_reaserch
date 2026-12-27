@@ -1,0 +1,65 @@
+{
+  "n_items": 12101,
+  "sid_length": 5,
+  "codebook_sizes": [
+    6,
+    36,
+    218,
+    1225,
+    39
+  ],
+  "level_stats": {
+    "level_1": {
+      "n_buckets": 6,
+      "mean_bucket_size": 2016.8333333333333,
+      "p95_bucket_size": 2904.0,
+      "max_bucket_size": 3125,
+      "gini": 0.14457482852656806,
+      "codebook_size": 6,
+      "used_codes": 6,
+      "utilization": 1.0
+    },
+    "level_2": {
+      "n_buckets": 36,
+      "mean_bucket_size": 336.1388888888889,
+      "p95_bucket_size": 586.5,
+      "max_bucket_size": 1360,
+      "gini": 0.32490198238896695,
+      "codebook_size": 36,
+      "used_codes": 36,
+      "utilization": 1.0
+    },
+    "level_3": {
+      "n_buckets": 218,
+      "mean_bucket_size": 55.50917431192661,
+      "p95_bucket_size": 116.59999999999991,
+      "max_bucket_size": 237,
+      "gini": 0.3612746387628894,
+      "codebook_size": 218,
+      "used_codes": 218,
+      "utilization": 1.0
+    },
+    "level_4": {
+      "n_buckets": 1225,
+      "mean_bucket_size": 9.878367346938775,
+      "p95_bucket_size": 19.0,
+      "max_bucket_size": 39,
+      "gini": 0.3166447030014386,
+      "codebook_size": 1225,
+      "used_codes": 1225,
+      "utilization": 1.0
+    }
+  },
+  "before_leaf": {
+    "num_unique_sids": 1225,
+    "num_colliding_items": 12058,
+    "collision_rate": 0.8987686968019172,
+    "max_collision_group_size": 39
+  },
+  "after_leaf": {
+    "num_unique_sids": 12101,
+    "num_colliding_items": 0,
+    "collision_rate": 0.0,
+    "max_collision_group_size": 1
+  }
+}

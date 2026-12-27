@@ -1,0 +1,89 @@
+{
+  "cache_key": {
+    "codebook_sha256": "aa744ca0fb345bbebcf6e716266e0f7c8db791d6acf84b376345a4bf8e231e59",
+    "protocol": {
+      "code_sha256": "ad73d7cec4da09c050185d86babf6fc0222a7b590d1f8202591d664974ecab09",
+      "torch_version": "2.8.0+cu126",
+      "numpy_version": "2.2.6",
+      "device": "cpu",
+      "hardware": "cpu",
+      "deterministic_algorithms": true,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "widths": [
+        6,
+        36,
+        216,
+        1222,
+        46
+      ],
+      "max_history": 20,
+      "train_examples": 131413,
+      "validation_queries": 22363,
+      "test_queries": 22363,
+      "items": 12101,
+      "epochs": 5,
+      "batch_size": 512,
+      "length_bins": [
+        4,
+        8,
+        12,
+        16,
+        20
+      ],
+      "hidden": 64,
+      "embedding_per_digit": 16,
+      "lr": 0.003,
+      "weight_decay": 0.01,
+      "grad_clip": 2.0,
+      "data_sha256": {
+        "items.json": "9dc382bb37fe5ca4801c8ddba77c9317a441ddec5be22bf06970fdef6b46afdf",
+        "Beauty.inter.json": "ee5a1dbca3c8fb7651322f5b04f7a3965da655d01f6e80d366e4d60ac116b08c"
+      },
+      "user_order_sha256": "134de0a3b1a38d16a4db635e36a393d9e71f646c785f9ffaeb8294945575fb35"
+    }
+  },
+  "codebook": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID-CFStudy/roles/outputs/Beauty/reverse/Beauty.sem_ids",
+  "seed": 42,
+  "trace": [
+    {
+      "epoch": 1,
+      "steps": 260,
+      "prefix_nats": 5.747798442840576,
+      "leaf_nats": 2.3575656414031982,
+      "seconds": 7.951320592314005
+    },
+    {
+      "epoch": 2,
+      "steps": 260,
+      "prefix_nats": 5.270575523376465,
+      "leaf_nats": 2.272634267807007,
+      "seconds": 7.932354900985956
+    },
+    {
+      "epoch": 3,
+      "steps": 260,
+      "prefix_nats": 5.13390588760376,
+      "leaf_nats": 2.223426580429077,
+      "seconds": 7.849055550992489
+    },
+    {
+      "epoch": 4,
+      "steps": 260,
+      "prefix_nats": 5.0445637702941895,
+      "leaf_nats": 2.1909677982330322,
+      "seconds": 7.742774419486523
+    },
+    {
+      "epoch": 5,
+      "steps": 260,
+      "prefix_nats": 4.974526405334473,
+      "leaf_nats": 2.168182134628296,
+      "seconds": 8.403893398121
+    }
+  ],
+  "training_steps": 1300
+}

@@ -1,0 +1,22 @@
+{
+  "best_epoch": 57,
+  "best_val_score": 0.052524108439683914,
+  "stop_epoch": 77,
+  "test_results": {
+    "recall@5": 0.04619237035512924,
+    "recall@10": 0.07414031773805618,
+    "ndcg@5": 0.029498165473341942,
+    "ndcg@10": 0.038512565195560455
+  },
+  "checkpoint": {
+    "path": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID-Context/outputs/Beauty/seed-42/tiger/seed-42/checkpoints/best.pth",
+    "size": 19686075,
+    "sha256": "3f450810d45ab235cc4d12a1955b933d4b008385ac8ea7739a27a5378bd67cc5"
+  },
+  "peak_gpu_memory_bytes": [
+    1799356416,
+    1799356416,
+    1799356416,
+    1799356416
+  ]
+}

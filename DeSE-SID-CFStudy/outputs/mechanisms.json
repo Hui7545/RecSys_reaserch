@@ -1,0 +1,4153 @@
+{
+  "source_dir": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID-Rank/outputs/Beauty/seed-42",
+  "common_decoding_metadata": {
+    "inputs": {
+      "Beauty.inter.json": "ee5a1dbca3c8fb7651322f5b04f7a3965da655d01f6e80d366e4d60ac116b08c",
+      "items.json": "9dc382bb37fe5ca4801c8ddba77c9317a441ddec5be22bf06970fdef6b46afdf",
+      "Beauty.emb-sentence-t5-base-td.npy": "17d8d4253acb28e039d753862048f825aa7ff1aaa37b20227def00c9b4727a2c",
+      "all_seqs.json": "63aae9eebdca932c8b379ca3aafe7a5e2e7303ea08a8032973c32b772d880c45",
+      "id_mapping.json": "4d88fede709699e3415962419728b07dc8600140ebc000484dd371c81f66a0be",
+      "Beauty.sem_ids": "5560e12f86adf89d8be63cd8a37f0fea367524dc3abed70bacf63699517974eb"
+    },
+    "checkpoint": "4ad70206d858c5b77d7dbd86095ed635e9ea66387f2c1a52f8c0354f1e6bd3f6",
+    "beam_size": 20,
+    "exclude_recent": 20,
+    "catalog_size": 12101
+  },
+  "prior_parameters": {
+    "max_lag": 16,
+    "decay": 0.5,
+    "reverse_weight": 0.35,
+    "recency": 0.6,
+    "smoothing": 50.0
+  },
+  "group_definitions": {
+    "all": "All 22,363 held-out users",
+    "seen_adjacent": "Most recent history item \u2192 target is a training adjacent forward pair",
+    "unseen_adjacent": "Most recent history item \u2192 target is absent from the training adjacent forward graph",
+    "same_timestamp": "Most recent history item and target share the original timestamp",
+    "strict_timestamp": "Target time is strictly after the most recent history time",
+    "seen_adjacent_same_timestamp": "Training adjacent support and equal timestamps",
+    "seen_adjacent_strict_timestamp": "Training adjacent support and increasing timestamps",
+    "unseen_adjacent_same_timestamp": "No training adjacent support and equal timestamps",
+    "unseen_adjacent_strict_timestamp": "No training adjacent support and increasing timestamps",
+    "direct_support": "At least one of the last 20 history items has a positive edge to the target in the flat CF graph",
+    "no_direct_support": "No recent history item has a positive edge to the target in the flat CF graph"
+  },
+  "unit": "fraction, with counts given as integers",
+  "interval": {
+    "method": "paired user percentile bootstrap",
+    "seed_per_comparison": 42,
+    "resamples": 10000,
+    "level": 0.95
+  },
+  "splits": {
+    "val": {
+      "groups": {
+        "all": {
+          "users": 22363,
+          "metrics": {
+            "catalog": {
+              "recall@5": 0.07101015069534498,
+              "ndcg@5": 0.04678006364587326,
+              "recall@10": 0.10870634530250861,
+              "ndcg@10": 0.058839944586198394,
+              "hits@10": 2431,
+              "hit_counts_by_rank": [
+                497,
+                349,
+                277,
+                241,
+                224,
+                190,
+                153,
+                164,
+                180,
+                156
+              ],
+              "rank1_direct_support": 0.8407637615704512,
+              "top10_direct_support": 0.7631623664088002
+            },
+            "flat": {
+              "recall@5": 0.09274247641193042,
+              "ndcg@5": 0.06629070511098677,
+              "recall@10": 0.1235522962035505,
+              "ndcg@10": 0.0762237324855896,
+              "hits@10": 2763,
+              "hit_counts_by_rank": [
+                870,
+                408,
+                316,
+                259,
+                221,
+                167,
+                149,
+                136,
+                131,
+                106
+              ],
+              "rank1_direct_support": 0.9999105665608371,
+              "top10_direct_support": 0.9949067656396726
+            },
+            "tree": {
+              "recall@5": 0.0920270088986272,
+              "ndcg@5": 0.06548439957527108,
+              "recall@10": 0.12601171578053033,
+              "ndcg@10": 0.07647389020944492,
+              "hits@10": 2818,
+              "hit_counts_by_rank": [
+                852,
+                413,
+                295,
+                267,
+                231,
+                196,
+                174,
+                141,
+                124,
+                125
+              ],
+              "rank1_direct_support": 0.9933372087823638,
+              "top10_direct_support": 0.9672897196261683
+            }
+          },
+          "comparisons": {
+            "flat_minus_catalog": {
+              "delta_ndcg@10": 0.017383787899391216,
+              "ci95": [
+                0.015192849450121577,
+                0.019524778685024665
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.017383787899391216,
+              "gained_hits": 977,
+              "lost_hits": 645,
+              "shared_hits": 1786,
+              "shared_higher_rank": 879,
+              "shared_lower_rank": 455,
+              "shared_same_rank": 452,
+              "delta_ndcg@10_from_gains": 0.021841238043057903,
+              "delta_ndcg@10_from_losses": -0.012227419731990605,
+              "delta_ndcg@10_from_shared_hits": 0.007769969588323919
+            },
+            "tree_minus_catalog": {
+              "delta_ndcg@10": 0.017633945623246532,
+              "ci95": [
+                0.015645243387549274,
+                0.019726489981697553
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.017633945623246532,
+              "gained_hits": 924,
+              "lost_hits": 537,
+              "shared_hits": 1894,
+              "shared_higher_rank": 896,
+              "shared_lower_rank": 496,
+              "shared_same_rank": 502,
+              "delta_ndcg@10_from_gains": 0.020103000659360035,
+              "delta_ndcg@10_from_losses": -0.009802206611617395,
+              "delta_ndcg@10_from_shared_hits": 0.007333151575503891
+            },
+            "tree_minus_flat": {
+              "delta_ndcg@10": 0.00025015772385531763,
+              "ci95": [
+                -0.0005119570326175123,
+                0.001009131003382657
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.00025015772385531763,
+              "gained_hits": 207,
+              "lost_hits": 152,
+              "shared_hits": 2611,
+              "shared_higher_rank": 359,
+              "shared_lower_rank": 580,
+              "shared_same_rank": 1672,
+              "delta_ndcg@10_from_gains": 0.0032962440102418528,
+              "delta_ndcg@10_from_losses": -0.0021086350173911035,
+              "delta_ndcg@10_from_shared_hits": -0.0009374512689954305
+            }
+          }
+        },
+        "seen_adjacent": {
+          "users": 2512,
+          "metrics": {
+            "catalog": {
+              "recall@5": 0.3495222929936306,
+              "ndcg@5": 0.2365959858283874,
+              "recall@10": 0.4880573248407643,
+              "ndcg@10": 0.28111106375328787,
+              "hits@10": 1226,
+              "hit_counts_by_rank": [
+                305,
+                185,
+                154,
+                116,
+                118,
+                79,
+                74,
+                69,
+                69,
+                57
+              ],
+              "rank1_direct_support": 0.9538216560509554,
+              "top10_direct_support": 0.9164410828025478
+            },
+            "flat": {
+              "recall@5": 0.5995222929936306,
+              "ndcg@5": 0.450147383562155,
+              "recall@10": 0.7157643312101911,
+              "ndcg@10": 0.4878616416894976,
+              "hits@10": 1798,
+              "hit_counts_by_rank": [
+                726,
+                299,
+                209,
+                146,
+                126,
+                83,
+                64,
+                48,
+                55,
+                42
+              ],
+              "rank1_direct_support": 1.0,
+              "top10_direct_support": 0.996656050955414
+            },
+            "tree": {
+              "recall@5": 0.572452229299363,
+              "ndcg@5": 0.43063880455763137,
+              "recall@10": 0.6950636942675159,
+              "ndcg@10": 0.4705265345119093,
+              "hits@10": 1746,
+              "hit_counts_by_rank": [
+                694,
+                296,
+                184,
+                157,
+                107,
+                90,
+                68,
+                61,
+                42,
+                47
+              ],
+              "rank1_direct_support": 1.0,
+              "top10_direct_support": 0.984156050955414
+            }
+          },
+          "comparisons": {
+            "flat_minus_catalog": {
+              "delta_ndcg@10": 0.20675057793620968,
+              "ci95": [
+                0.194067685725364,
+                0.21919126994007734
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.023223961533593823,
+              "gained_hits": 624,
+              "lost_hits": 52,
+              "shared_hits": 1174,
+              "shared_higher_rank": 663,
+              "shared_lower_rank": 178,
+              "shared_same_rank": 333,
+              "delta_ndcg@10_from_gains": 0.13685545943408095,
+              "delta_ndcg@10_from_losses": -0.00758538521534874,
+              "delta_ndcg@10_from_shared_hits": 0.07748050371747744
+            },
+            "tree_minus_catalog": {
+              "delta_ndcg@10": 0.18941547075862142,
+              "ci95": [
+                0.1772712310980427,
+                0.20180899607634312
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.021276736687638374,
+              "gained_hits": 573,
+              "lost_hits": 53,
+              "shared_hits": 1173,
+              "shared_higher_rank": 649,
+              "shared_lower_rank": 172,
+              "shared_same_rank": 352,
+              "delta_ndcg@10_from_gains": 0.1230817596640163,
+              "delta_ndcg@10_from_losses": -0.00786210942142227,
+              "delta_ndcg@10_from_shared_hits": 0.07419582051602738
+            },
+            "tree_minus_flat": {
+              "delta_ndcg@10": -0.017335107177588256,
+              "ci95": [
+                -0.021147682401545912,
+                -0.013612524245007704
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0019472248459554485,
+              "gained_hits": 15,
+              "lost_hits": 67,
+              "shared_hits": 1731,
+              "shared_higher_rank": 113,
+              "shared_lower_rank": 348,
+              "shared_same_rank": 1270,
+              "delta_ndcg@10_from_gains": 0.0023120150962935393,
+              "delta_ndcg@10_from_losses": -0.008234819925605435,
+              "delta_ndcg@10_from_shared_hits": -0.011412302348276358
+            }
+          }
+        },
+        "unseen_adjacent": {
+          "users": 19851,
+          "metrics": {
+            "catalog": {
+              "recall@5": 0.03576646012795325,
+              "ndcg@5": 0.02276023610456675,
+              "recall@10": 0.0607022316256108,
+              "ndcg@10": 0.03071314737962296,
+              "hits@10": 1205,
+              "hit_counts_by_rank": [
+                192,
+                164,
+                123,
+                125,
+                106,
+                111,
+                79,
+                95,
+                111,
+                99
+              ],
+              "rank1_direct_support": 0.8264571054354944,
+              "top10_direct_support": 0.7437660571255856
+            },
+            "flat": {
+              "recall@5": 0.028613168102362602,
+              "ndcg@5": 0.017716427932540614,
+              "recall@10": 0.04861216059644351,
+              "ndcg@10": 0.02413394215159047,
+              "hits@10": 965,
+              "hit_counts_by_rank": [
+                144,
+                109,
+                107,
+                113,
+                95,
+                84,
+                85,
+                88,
+                76,
+                64
+              ],
+              "rank1_direct_support": 0.9998992494080903,
+              "top10_direct_support": 0.9946854062767618
+            },
+            "tree": {
+              "recall@5": 0.031232683492015516,
+              "ndcg@5": 0.019276759390107145,
+              "recall@10": 0.05400231726361392,
+              "ndcg@10": 0.02660938754016929,
+              "hits@10": 1072,
+              "hit_counts_by_rank": [
+                158,
+                117,
+                111,
+                110,
+                124,
+                106,
+                106,
+                80,
+                82,
+                78
+              ],
+              "rank1_direct_support": 0.9924940809027253,
+              "top10_direct_support": 0.9651554077880208
+            }
+          },
+          "comparisons": {
+            "flat_minus_catalog": {
+              "delta_ndcg@10": -0.006579205228032491,
+              "ci95": [
+                -0.008124773841779148,
+                -0.004984144928736478
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.00584017363420261,
+              "gained_hits": 353,
+              "lost_hits": 593,
+              "shared_hits": 612,
+              "shared_higher_rank": 216,
+              "shared_lower_rank": 277,
+              "shared_same_rank": 119,
+              "delta_ndcg@10_from_gains": 0.007287022933781294,
+              "delta_ndcg@10_from_losses": -0.012814835514863227,
+              "delta_ndcg@10_from_shared_hits": -0.0010513926469505584
+            },
+            "tree_minus_catalog": {
+              "delta_ndcg@10": -0.00410375983945367,
+              "ci95": [
+                -0.005562233269210043,
+                -0.0026762693345658475
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0036427910643918437,
+              "gained_hits": 351,
+              "lost_hits": 484,
+              "shared_hits": 721,
+              "shared_higher_rank": 247,
+              "shared_lower_rank": 324,
+              "shared_same_rank": 150,
+              "delta_ndcg@10_from_gains": 0.007071785979006576,
+              "delta_ndcg@10_from_losses": -0.01004771183260224,
+              "delta_ndcg@10_from_shared_hits": -0.0011278339858580063
+            },
+            "tree_minus_flat": {
+              "delta_ndcg@10": 0.0024754453885788203,
+              "ci95": [
+                0.0017956543889184745,
+                0.003151857369350353
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.002197382569810766,
+              "gained_hits": 192,
+              "lost_hits": 85,
+              "shared_hits": 880,
+              "shared_higher_rank": 246,
+              "shared_lower_rank": 232,
+              "shared_same_rank": 402,
+              "delta_ndcg@10_from_gains": 0.0034207910371844828,
+              "delta_ndcg@10_from_losses": -0.0013334107722934058,
+              "delta_ndcg@10_from_shared_hits": 0.0003880651236877436
+            }
+          }
+        },
+        "same_timestamp": {
+          "users": 10662,
+          "metrics": {
+            "catalog": {
+              "recall@5": 0.09632339148377415,
+              "ndcg@5": 0.0639734075265299,
+              "recall@10": 0.14453198274244983,
+              "ndcg@10": 0.07939885657261474,
+              "hits@10": 1541,
+              "hit_counts_by_rank": [
+                330,
+                226,
+                185,
+                145,
+                141,
+                119,
+                92,
+                95,
+                110,
+                98
+              ],
+              "rank1_direct_support": 0.848996435940724,
+              "top10_direct_support": 0.7710091915212905
+            },
+            "flat": {
+              "recall@5": 0.13318326767960983,
+              "ndcg@5": 0.09771018251863035,
+              "recall@10": 0.17116863627837178,
+              "ndcg@10": 0.10995853031254176,
+              "hits@10": 1825,
+              "hit_counts_by_rank": [
+                644,
+                273,
+                212,
+                159,
+                132,
+                107,
+                77,
+                76,
+                77,
+                68
+              ],
+              "rank1_direct_support": 1.0,
+              "top10_direct_support": 0.9955824423185143
+            },
+            "tree": {
+              "recall@5": 0.13027574563871694,
+              "ndcg@5": 0.09519498693233001,
+              "recall@10": 0.17248171074845245,
+              "ndcg@10": 0.10887643768020644,
+              "hits@10": 1839,
+              "hit_counts_by_rank": [
+                626,
+                264,
+                196,
+                164,
+                139,
+                122,
+                99,
+                92,
+                66,
+                71
+              ],
+              "rank1_direct_support": 0.9942787469517914,
+              "top10_direct_support": 0.9689833051960233
+            }
+          },
+          "comparisons": {
+            "flat_minus_catalog": {
+              "delta_ndcg@10": 0.03055967373992703,
+              "ci95": [
+                0.026936238835481026,
+                0.034168617467270464
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.014569925386357017,
+              "gained_hits": 608,
+              "lost_hits": 324,
+              "shared_hits": 1217,
+              "shared_higher_rank": 635,
+              "shared_lower_rank": 271,
+              "shared_same_rank": 311,
+              "delta_ndcg@10_from_gains": 0.029619424447501597,
+              "delta_ndcg@10_from_losses": -0.012720078475599486,
+              "delta_ndcg@10_from_shared_hits": 0.013660327768024916
+            },
+            "tree_minus_catalog": {
+              "delta_ndcg@10": 0.029477581107591716,
+              "ci95": [
+                0.026066724343881346,
+                0.032964752659390154
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.014054016445429633,
+              "gained_hits": 563,
+              "lost_hits": 265,
+              "shared_hits": 1276,
+              "shared_higher_rank": 629,
+              "shared_lower_rank": 305,
+              "shared_same_rank": 342,
+              "delta_ndcg@10_from_gains": 0.026784346190611787,
+              "delta_ndcg@10_from_losses": -0.009966856237726241,
+              "delta_ndcg@10_from_shared_hits": 0.012660091154706161
+            },
+            "tree_minus_flat": {
+              "delta_ndcg@10": -0.0010820926323353184,
+              "ci95": [
+                -0.002290989918301788,
+                6.144027932627032e-05
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0005159089409273875,
+              "gained_hits": 109,
+              "lost_hits": 95,
+              "shared_hits": 1730,
+              "shared_higher_rank": 204,
+              "shared_lower_rank": 399,
+              "shared_same_rank": 1127,
+              "delta_ndcg@10_from_gains": 0.003547601947066366,
+              "delta_ndcg@10_from_losses": -0.0027355435638678634,
+              "delta_ndcg@10_from_shared_hits": -0.0018941510155338203
+            }
+          }
+        },
+        "strict_timestamp": {
+          "users": 11701,
+          "metrics": {
+            "catalog": {
+              "recall@5": 0.04794462011793864,
+              "ndcg@5": 0.031113416995539014,
+              "recall@10": 0.07606187505341423,
+              "ndcg@10": 0.04010657824151238,
+              "hits@10": 890,
+              "hit_counts_by_rank": [
+                167,
+                123,
+                92,
+                96,
+                83,
+                71,
+                61,
+                69,
+                70,
+                58
+              ],
+              "rank1_direct_support": 0.8332621143492009,
+              "top10_direct_support": 0.756012306640458
+            },
+            "flat": {
+              "recall@5": 0.05589265874711563,
+              "ndcg@5": 0.03766114625958125,
+              "recall@10": 0.08016408853944107,
+              "ndcg@10": 0.04548444401187249,
+              "hits@10": 938,
+              "hit_counts_by_rank": [
+                226,
+                135,
+                104,
+                100,
+                89,
+                60,
+                72,
+                60,
+                54,
+                38
+              ],
+              "rank1_direct_support": 0.9998290744380822,
+              "top10_direct_support": 0.994291086231946
+            },
+            "tree": {
+              "recall@5": 0.05717460046149902,
+              "ndcg@5": 0.0384119884650273,
+              "recall@10": 0.08366806255875567,
+              "ndcg@10": 0.04694855381655035,
+              "hits@10": 979,
+              "hit_counts_by_rank": [
+                226,
+                149,
+                99,
+                103,
+                92,
+                74,
+                75,
+                49,
+                58,
+                54
+              ],
+              "rank1_direct_support": 0.9924792752756175,
+              "top10_direct_support": 0.9657465173916759
+            }
+          },
+          "comparisons": {
+            "flat_minus_catalog": {
+              "delta_ndcg@10": 0.005377865770360117,
+              "ci95": [
+                0.002859382315361263,
+                0.007900139059390491
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.002813862513034196,
+              "gained_hits": 369,
+              "lost_hits": 321,
+              "shared_hits": 569,
+              "shared_higher_rank": 244,
+              "shared_lower_rank": 184,
+              "shared_same_rank": 141,
+              "delta_ndcg@10_from_gains": 0.014753722151751282,
+              "delta_ndcg@10_from_losses": -0.011778507030139662,
+              "delta_ndcg@10_from_shared_hits": 0.0024026506487484956
+            },
+            "tree_minus_catalog": {
+              "delta_ndcg@10": 0.006841975575037976,
+              "ci95": [
+                0.004542273647719654,
+                0.009205783344134062
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.003579929177816901,
+              "gained_hits": 361,
+              "lost_hits": 272,
+              "shared_hits": 618,
+              "shared_higher_rank": 267,
+              "shared_lower_rank": 191,
+              "shared_same_rank": 160,
+              "delta_ndcg@10_from_gains": 0.0140149307461726,
+              "delta_ndcg@10_from_losses": -0.009652177185621967,
+              "delta_ndcg@10_from_shared_hits": 0.0024792220144873437
+            },
+            "tree_minus_flat": {
+              "delta_ndcg@10": 0.0014641098046778592,
+              "ci95": [
+                0.0005296811886532232,
+                0.002400192104012913
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.0007660666647827049,
+              "gained_hits": 98,
+              "lost_hits": 57,
+              "shared_hits": 881,
+              "shared_higher_rank": 155,
+              "shared_lower_rank": 181,
+              "shared_same_rank": 545,
+              "delta_ndcg@10_from_gains": 0.003067205609898038,
+              "delta_ndcg@10_from_losses": -0.001537393335266908,
+              "delta_ndcg@10_from_shared_hits": -6.570246995327083e-05
+            }
+          }
+        },
+        "seen_adjacent_same_timestamp": {
+          "users": 1679,
+          "metrics": {
+            "catalog": {
+              "recall@5": 0.37403216200119116,
+              "ndcg@5": 0.2536756460467474,
+              "recall@10": 0.5181655747468732,
+              "ndcg@10": 0.30002745733706065,
+              "hits@10": 870,
+              "hit_counts_by_rank": [
+                221,
+                126,
+                116,
+                82,
+                83,
+                56,
+                53,
+                46,
+                46,
+                41
+              ],
+              "rank1_direct_support": 0.9440142942227516,
+              "top10_direct_support": 0.9038713519952353
+            },
+            "flat": {
+              "recall@5": 0.6587254318046456,
+              "ndcg@5": 0.5039806789545992,
+              "recall@10": 0.7724836212030971,
+              "ndcg@10": 0.540819590904746,
+              "hits@10": 1297,
+              "hit_counts_by_rank": [
+                562,
+                216,
+                147,
+                100,
+                81,
+                56,
+                36,
+                32,
+                37,
+                30
+              ],
+              "rank1_direct_support": 1.0,
+              "top10_direct_support": 0.9967242406194163
+            },
+            "tree": {
+              "recall@5": 0.6265634306134604,
+              "ndcg@5": 0.4814898857374431,
+              "recall@10": 0.7504466944609887,
+              "ndcg@10": 0.5218697826276725,
+              "hits@10": 1260,
+              "hit_counts_by_rank": [
+                541,
+                207,
+                128,
+                108,
+                68,
+                66,
+                40,
+                43,
+                28,
+                31
+              ],
+              "rank1_direct_support": 1.0,
+              "top10_direct_support": 0.9832042882668255
+            }
+          },
+          "comparisons": {
+            "flat_minus_catalog": {
+              "delta_ndcg@10": 0.24079213356768536,
+              "ci95": [
+                0.2249067333429793,
+                0.2562965440498564
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.018078522213484046,
+              "gained_hits": 444,
+              "lost_hits": 17,
+              "shared_hits": 853,
+              "shared_higher_rank": 505,
+              "shared_lower_rank": 104,
+              "shared_same_rank": 244,
+              "delta_ndcg@10_from_gains": 0.14882954422854527,
+              "delta_ndcg@10_from_losses": -0.003599990327113489,
+              "delta_ndcg@10_from_shared_hits": 0.09556257966625357
+            },
+            "tree_minus_catalog": {
+              "delta_ndcg@10": 0.22184232529061185,
+              "ci95": [
+                0.20615356854563507,
+                0.23733679488062878
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.01665578250516198,
+              "gained_hits": 406,
+              "lost_hits": 16,
+              "shared_hits": 854,
+              "shared_higher_rank": 491,
+              "shared_lower_rank": 112,
+              "shared_same_rank": 251,
+              "delta_ndcg@10_from_gains": 0.13393140438842002,
+              "delta_ndcg@10_from_losses": -0.0034943996657340486,
+              "delta_ndcg@10_from_shared_hits": 0.09140532056792589
+            },
+            "tree_minus_flat": {
+              "delta_ndcg@10": -0.018949808277073488,
+              "ci95": [
+                -0.023818500959977187,
+                -0.014042127658107395
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0014227397083220671,
+              "gained_hits": 11,
+              "lost_hits": 48,
+              "shared_hits": 1249,
+              "shared_higher_rank": 72,
+              "shared_lower_rank": 261,
+              "shared_same_rank": 916,
+              "delta_ndcg@10_from_gains": 0.0027232966566298933,
+              "delta_ndcg@10_from_losses": -0.008829558336638966,
+              "delta_ndcg@10_from_shared_hits": -0.012843546597064416
+            }
+          }
+        },
+        "seen_adjacent_strict_timestamp": {
+          "users": 833,
+          "metrics": {
+            "catalog": {
+              "recall@5": 0.30012004801920766,
+              "ndcg@5": 0.2021701160725334,
+              "recall@10": 0.42737094837935174,
+              "ndcg@10": 0.24298306276030537,
+              "hits@10": 356,
+              "hit_counts_by_rank": [
+                84,
+                59,
+                38,
+                34,
+                35,
+                23,
+                21,
+                23,
+                23,
+                16
+              ],
+              "rank1_direct_support": 0.9735894357743097,
+              "top10_direct_support": 0.9417767106842737
+            },
+            "flat": {
+              "recall@5": 0.4801920768307323,
+              "ndcg@5": 0.3416406573149598,
+              "recall@10": 0.6014405762304922,
+              "ndcg@10": 0.3811192686614037,
+              "hits@10": 501,
+              "hit_counts_by_rank": [
+                164,
+                83,
+                62,
+                46,
+                45,
+                27,
+                28,
+                16,
+                18,
+                12
+              ],
+              "rank1_direct_support": 1.0,
+              "top10_direct_support": 0.9965186074429772
+            },
+            "tree": {
+              "recall@5": 0.46338535414165666,
+              "ndcg@5": 0.32814304789388127,
+              "recall@10": 0.5834333733493398,
+              "ndcg@10": 0.36703876309970473,
+              "hits@10": 486,
+              "hit_counts_by_rank": [
+                153,
+                89,
+                56,
+                49,
+                39,
+                24,
+                28,
+                18,
+                14,
+                16
+              ],
+              "rank1_direct_support": 1.0,
+              "top10_direct_support": 0.9860744297719087
+            }
+          },
+          "comparisons": {
+            "flat_minus_catalog": {
+              "delta_ndcg@10": 0.13813620590109843,
+              "ci95": [
+                0.11778679633199676,
+                0.1592706211013531
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.005145439320109779,
+              "gained_hits": 180,
+              "lost_hits": 35,
+              "shared_hits": 321,
+              "shared_higher_rank": 158,
+              "shared_lower_rank": 74,
+              "shared_same_rank": 89,
+              "delta_ndcg@10_from_gains": 0.1127204193741703,
+              "delta_ndcg@10_from_losses": -0.01561837203089134,
+              "delta_ndcg@10_from_shared_hits": 0.04103415855781945
+            },
+            "tree_minus_catalog": {
+              "delta_ndcg@10": 0.12405570033939937,
+              "ci95": [
+                0.10428993250630256,
+                0.14401084510309697
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.004620954182476398,
+              "gained_hits": 167,
+              "lost_hits": 37,
+              "shared_hits": 319,
+              "shared_higher_rank": 158,
+              "shared_lower_rank": 60,
+              "shared_same_rank": 101,
+              "delta_ndcg@10_from_gains": 0.10121314802863354,
+              "delta_ndcg@10_from_losses": -0.016665692470402498,
+              "delta_ndcg@10_from_shared_hits": 0.039508244781168315
+            },
+            "tree_minus_flat": {
+              "delta_ndcg@10": -0.014080505561699048,
+              "ci95": [
+                -0.019619703609159544,
+                -0.008642141879047053
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0005244851376333814,
+              "gained_hits": 4,
+              "lost_hits": 19,
+              "shared_hits": 482,
+              "shared_higher_rank": 41,
+              "shared_lower_rank": 87,
+              "shared_same_rank": 354,
+              "delta_ndcg@10_from_gains": 0.0014830334158556773,
+              "delta_ndcg@10_from_losses": -0.007036061471673502,
+              "delta_ndcg@10_from_shared_hits": -0.008527477505881224
+            }
+          }
+        },
+        "unseen_adjacent_same_timestamp": {
+          "users": 8983,
+          "metrics": {
+            "catalog": {
+              "recall@5": 0.04441723255037293,
+              "ndcg@5": 0.028516426732202265,
+              "recall@10": 0.07469664922631637,
+              "ndcg@10": 0.038161472549069736,
+              "hits@10": 671,
+              "hit_counts_by_rank": [
+                109,
+                100,
+                69,
+                63,
+                58,
+                63,
+                39,
+                49,
+                64,
+                57
+              ],
+              "rank1_direct_support": 0.8312367805855505,
+              "top10_direct_support": 0.7461761104308138
+            },
+            "flat": {
+              "recall@5": 0.0349549148391406,
+              "ndcg@5": 0.02177473071900978,
+              "recall@10": 0.05877769119447846,
+              "ndcg@10": 0.02942689046679859,
+              "hits@10": 528,
+              "hit_counts_by_rank": [
+                82,
+                57,
+                65,
+                59,
+                51,
+                51,
+                41,
+                44,
+                40,
+                38
+              ],
+              "rank1_direct_support": 1.0,
+              "top10_direct_support": 0.9953690303907381
+            },
+            "tree": {
+              "recall@5": 0.03751530669041523,
+              "ndcg@5": 0.022993146222791448,
+              "recall@10": 0.06445508182121786,
+              "ndcg@10": 0.0316844276427139,
+              "hits@10": 579,
+              "hit_counts_by_rank": [
+                85,
+                57,
+                68,
+                56,
+                71,
+                56,
+                59,
+                49,
+                38,
+                40
+              ],
+              "rank1_direct_support": 0.9932093955248803,
+              "top10_direct_support": 0.9663252810864967
+            }
+          },
+          "comparisons": {
+            "flat_minus_catalog": {
+              "delta_ndcg@10": -0.008734582082271146,
+              "ci95": [
+                -0.011183981219319418,
+                -0.006263129401695123
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0035085968271270267,
+              "gained_hits": 164,
+              "lost_hits": 307,
+              "shared_hits": 364,
+              "shared_higher_rank": 130,
+              "shared_lower_rank": 167,
+              "shared_same_rank": 67,
+              "delta_ndcg@10_from_gains": 0.007338027240291055,
+              "delta_ndcg@10_from_losses": -0.014424701430214648,
+              "delta_ndcg@10_from_shared_hits": -0.0016479078923475542
+            },
+            "tree_minus_catalog": {
+              "delta_ndcg@10": -0.006477044906355836,
+              "ci95": [
+                -0.008719481033502438,
+                -0.004299353102153063
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.002601766059732347,
+              "gained_hits": 157,
+              "lost_hits": 249,
+              "shared_hits": 422,
+              "shared_higher_rank": 138,
+              "shared_lower_rank": 193,
+              "shared_same_rank": 91,
+              "delta_ndcg@10_from_gains": 0.006757638997678473,
+              "delta_ndcg@10_from_losses": -0.011176614067446255,
+              "delta_ndcg@10_from_shared_hits": -0.002058069836588054
+            },
+            "tree_minus_flat": {
+              "delta_ndcg@10": 0.0022575371759153097,
+              "ci95": [
+                0.0012179782057478124,
+                0.0033101997294162364
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.00090683076739468,
+              "gained_hits": 98,
+              "lost_hits": 47,
+              "shared_hits": 481,
+              "shared_higher_rank": 132,
+              "shared_lower_rank": 138,
+              "shared_same_rank": 211,
+              "delta_ndcg@10_from_gains": 0.0037016716991138815,
+              "delta_ndcg@10_from_losses": -0.0015965197629680891,
+              "delta_ndcg@10_from_shared_hits": 0.0001523852397695161
+            }
+          }
+        },
+        "unseen_adjacent_strict_timestamp": {
+          "users": 10868,
+          "metrics": {
+            "catalog": {
+              "recall@5": 0.028616120721383878,
+              "ndcg@5": 0.018002427822633574,
+              "recall@10": 0.04913507545086492,
+              "ndcg@10": 0.024556696791001288,
+              "hits@10": 534,
+              "hit_counts_by_rank": [
+                83,
+                64,
+                54,
+                62,
+                48,
+                48,
+                40,
+                46,
+                47,
+                42
+              ],
+              "rank1_direct_support": 0.8225064409274936,
+              "top10_direct_support": 0.741774015458226
+            },
+            "flat": {
+              "recall@5": 0.023371365476628634,
+              "ndcg@5": 0.014362017375782007,
+              "recall@10": 0.04020979020979021,
+              "ndcg@10": 0.01975902913028807,
+              "hits@10": 437,
+              "hit_counts_by_rank": [
+                62,
+                52,
+                42,
+                54,
+                44,
+                33,
+                44,
+                44,
+                36,
+                26
+              ],
+              "rank1_direct_support": 0.999815973500184,
+              "top10_direct_support": 0.9941203533308797
+            },
+            "tree": {
+              "recall@5": 0.02603974972396025,
+              "ndcg@5": 0.016204961182709,
+              "recall@10": 0.04536253220463747,
+              "ndcg@10": 0.02241458764679809,
+              "hits@10": 493,
+              "hit_counts_by_rank": [
+                73,
+                60,
+                43,
+                54,
+                53,
+                50,
+                47,
+                31,
+                44,
+                38
+              ],
+              "rank1_direct_support": 0.9919028340080972,
+              "top10_direct_support": 0.9641884431358115
+            }
+          },
+          "comparisons": {
+            "flat_minus_catalog": {
+              "delta_ndcg@10": -0.004797667660713219,
+              "ci95": [
+                -0.006790947781964984,
+                -0.002835651384156058
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0023315768070755827,
+              "gained_hits": 189,
+              "lost_hits": 286,
+              "shared_hits": 248,
+              "shared_higher_rank": 86,
+              "shared_lower_rank": 110,
+              "shared_same_rank": 52,
+              "delta_ndcg@10_from_gains": 0.007244865067993917,
+              "delta_ndcg@10_from_losses": -0.011484192754686392,
+              "delta_ndcg@10_from_shared_hits": -0.0005583399740207454
+            },
+            "tree_minus_catalog": {
+              "delta_ndcg@10": -0.0021421091442031946,
+              "ci95": [
+                -0.003997777260301067,
+                -0.00027570820890484134
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0010410250046594964,
+              "gained_hits": 194,
+              "lost_hits": 235,
+              "shared_hits": 299,
+              "shared_higher_rank": 109,
+              "shared_lower_rank": 131,
+              "shared_same_rank": 59,
+              "delta_ndcg@10_from_gains": 0.007331445744673705,
+              "delta_ndcg@10_from_losses": -0.009114612018873513,
+              "delta_ndcg@10_from_shared_hits": -0.00035894287000338596
+            },
+            "tree_minus_flat": {
+              "delta_ndcg@10": 0.0026555585165100246,
+              "ci95": [
+                0.0017863811410774766,
+                0.0035434179845668136
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.0012905518024160867,
+              "gained_hits": 94,
+              "lost_hits": 38,
+              "shared_hits": 399,
+              "shared_higher_rank": 114,
+              "shared_lower_rank": 94,
+              "shared_same_rank": 191,
+              "delta_ndcg@10_from_gains": 0.0031886277149437954,
+              "delta_ndcg@10_from_losses": -0.0011159367142118202,
+              "delta_ndcg@10_from_shared_hits": 0.0005828675157780489
+            }
+          }
+        },
+        "direct_support": {
+          "users": 10266,
+          "metrics": {
+            "catalog": {
+              "recall@5": 0.14825638028443405,
+              "ndcg@5": 0.09823837620674818,
+              "recall@10": 0.22248197934930838,
+              "ndcg@10": 0.12198647534609645,
+              "hits@10": 2284,
+              "hit_counts_by_rank": [
+                487,
+                332,
+                266,
+                228,
+                209,
+                169,
+                141,
+                153,
+                159,
+                140
+              ],
+              "rank1_direct_support": 0.9163257354373661,
+              "top10_direct_support": 0.866325735437366
+            },
+            "flat": {
+              "recall@5": 0.20202610559127215,
+              "ndcg@5": 0.14440473781385127,
+              "recall@10": 0.2691408533021625,
+              "ndcg@10": 0.16604240498492503,
+              "hits@10": 2763,
+              "hit_counts_by_rank": [
+                870,
+                408,
+                316,
+                259,
+                221,
+                167,
+                149,
+                136,
+                131,
+                106
+              ],
+              "rank1_direct_support": 1.0,
+              "top10_direct_support": 0.9978472628092734
+            },
+            "tree": {
+              "recall@5": 0.19959088252483928,
+              "ndcg@5": 0.14225054644966803,
+              "recall@10": 0.2705045782193649,
+              "ndcg@10": 0.1652000709577769,
+              "hits@10": 2777,
+              "hit_counts_by_rank": [
+                852,
+                412,
+                293,
+                264,
+                228,
+                191,
+                166,
+                135,
+                119,
+                117
+              ],
+              "rank1_direct_support": 0.9977595947788818,
+              "top10_direct_support": 0.9818721994934736
+            }
+          },
+          "comparisons": {
+            "flat_minus_catalog": {
+              "delta_ndcg@10": 0.04405592963882857,
+              "ci95": [
+                0.03954027231939702,
+                0.04859175546934215
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.020224396264911418,
+              "gained_hits": 977,
+              "lost_hits": 498,
+              "shared_hits": 1786,
+              "shared_higher_rank": 879,
+              "shared_lower_rank": 455,
+              "shared_same_rank": 452,
+              "delta_ndcg@10_from_gains": 0.047577986202698604,
+              "delta_ndcg@10_from_losses": -0.020447814395906642,
+              "delta_ndcg@10_from_shared_hits": 0.016925757832036606
+            },
+            "tree_minus_catalog": {
+              "delta_ndcg@10": 0.043213595611680415,
+              "ci95": [
+                0.03897894897869141,
+                0.047549132796682984
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.01983771285379918,
+              "gained_hits": 913,
+              "lost_hits": 420,
+              "shared_hits": 1864,
+              "shared_higher_rank": 890,
+              "shared_lower_rank": 474,
+              "shared_same_rank": 500,
+              "delta_ndcg@10_from_gains": 0.043439843700877244,
+              "delta_ndcg@10_from_losses": -0.016558043868049956,
+              "delta_ndcg@10_from_shared_hits": 0.01633179577885312
+            },
+            "tree_minus_flat": {
+              "delta_ndcg@10": -0.0008423340271481541,
+              "ci95": [
+                -0.002390555944409006,
+                0.0007306712244262153
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0003866834111122367,
+              "gained_hits": 166,
+              "lost_hits": 152,
+              "shared_hits": 2611,
+              "shared_higher_rank": 359,
+              "shared_lower_rank": 580,
+              "shared_same_rank": 1672,
+              "delta_ndcg@10_from_gains": 0.00579312551137338,
+              "delta_ndcg@10_from_losses": -0.004593357188185978,
+              "delta_ndcg@10_from_shared_hits": -0.0020421023503355553
+            }
+          }
+        },
+        "no_direct_support": {
+          "users": 12097,
+          "metrics": {
+            "catalog": {
+              "recall@5": 0.005455898156567744,
+              "ndcg@5": 0.003110473106901464,
+              "recall@10": 0.012151773166900885,
+              "ndcg@10": 0.005251262699688213,
+              "hits@10": 147,
+              "hit_counts_by_rank": [
+                10,
+                17,
+                11,
+                13,
+                15,
+                21,
+                12,
+                11,
+                21,
+                16
+              ],
+              "rank1_direct_support": 0.7766388360750599,
+              "top10_direct_support": 0.6756137885426139
+            },
+            "flat": {
+              "recall@5": 0.0,
+              "ndcg@5": 0.0,
+              "recall@10": 0.0,
+              "ndcg@10": 0.0,
+              "hits@10": 0,
+              "hit_counts_by_rank": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "rank1_direct_support": 0.9998346697528313,
+              "top10_direct_support": 0.9924113416549558
+            },
+            "tree": {
+              "recall@5": 0.0007439861122592378,
+              "ndcg@5": 0.00033756450768746476,
+              "recall@10": 0.00338927006695875,
+              "ndcg@10": 0.001177290096823958,
+              "hits@10": 41,
+              "hit_counts_by_rank": [
+                0,
+                1,
+                2,
+                3,
+                3,
+                5,
+                8,
+                6,
+                5,
+                8
+              ],
+              "rank1_direct_support": 0.9895841944283706,
+              "top10_direct_support": 0.9549144415970902
+            }
+          },
+          "comparisons": {
+            "flat_minus_catalog": {
+              "delta_ndcg@10": -0.005251262699688213,
+              "ci95": [
+                -0.0061947994773840455,
+                -0.004347944047955291
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0028406083655202036,
+              "gained_hits": 0,
+              "lost_hits": 147,
+              "shared_hits": 0,
+              "shared_higher_rank": 0,
+              "shared_lower_rank": 0,
+              "shared_same_rank": 0,
+              "delta_ndcg@10_from_gains": 0.0,
+              "delta_ndcg@10_from_losses": -0.005251262699688212,
+              "delta_ndcg@10_from_shared_hits": 0.0
+            },
+            "tree_minus_catalog": {
+              "delta_ndcg@10": -0.0040739726028642545,
+              "ci95": [
+                -0.004936204766610598,
+                -0.0032482757949320305
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0022037672305526487,
+              "gained_hits": 11,
+              "lost_hits": 117,
+              "shared_hits": 30,
+              "shared_higher_rank": 6,
+              "shared_lower_rank": 22,
+              "shared_same_rank": 2,
+              "delta_ndcg@10_from_gains": 0.0002984184766522861,
+              "delta_ndcg@10_from_losses": -0.004068931810051991,
+              "delta_ndcg@10_from_shared_hits": -0.0003034592694645485
+            },
+            "tree_minus_flat": {
+              "delta_ndcg@10": 0.001177290096823958,
+              "ci95": [
+                0.0008214191512069626,
+                0.001562616271286257
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.0006368411349675545,
+              "gained_hits": 41,
+              "lost_hits": 0,
+              "shared_hits": 0,
+              "shared_higher_rank": 0,
+              "shared_lower_rank": 0,
+              "shared_same_rank": 0,
+              "delta_ndcg@10_from_gains": 0.001177290096823958,
+              "delta_ndcg@10_from_losses": 0.0,
+              "delta_ndcg@10_from_shared_hits": 0.0
+            }
+          }
+        }
+      },
+      "oracle_bounds": {
+        "catalog_or_flat": {
+          "ndcg@10": 0.09361985872556226,
+          "hits@10": 3408
+        },
+        "catalog_or_flat_or_tree": {
+          "ndcg@10": 0.09605962923997353,
+          "hits@10": 3485
+        }
+      }
+    },
+    "test": {
+      "groups": {
+        "all": {
+          "users": 22363,
+          "metrics": {
+            "catalog": {
+              "recall@5": 0.05361534677816036,
+              "ndcg@5": 0.03514548769648282,
+              "recall@10": 0.08335196529982561,
+              "ndcg@10": 0.044679501436526145,
+              "hits@10": 1864,
+              "hit_counts_by_rank": [
+                373,
+                256,
+                194,
+                205,
+                171,
+                138,
+                155,
+                134,
+                110,
+                128
+              ],
+              "rank1_direct_support": 0.8578008317309842,
+              "top10_direct_support": 0.7895586459777311
+            },
+            "flat": {
+              "recall@5": 0.07212806868488128,
+              "ndcg@5": 0.05177855885770051,
+              "recall@10": 0.10083620265617314,
+              "ndcg@10": 0.06102242016889921,
+              "hits@10": 2255,
+              "hit_counts_by_rank": [
+                687,
+                324,
+                215,
+                212,
+                175,
+                151,
+                140,
+                119,
+                139,
+                93
+              ],
+              "rank1_direct_support": 1.0,
+              "top10_direct_support": 0.9949514823592541
+            },
+            "tree": {
+              "recall@5": 0.07159146804990386,
+              "ndcg@5": 0.05032710645218159,
+              "recall@10": 0.10173053704780217,
+              "ndcg@10": 0.06003709947599949,
+              "hits@10": 2275,
+              "hit_counts_by_rank": [
+                628,
+                345,
+                249,
+                198,
+                181,
+                152,
+                151,
+                152,
+                118,
+                101
+              ],
+              "rank1_direct_support": 0.9952600277243662,
+              "top10_direct_support": 0.9804766802307383
+            },
+            "native": {
+              "recall@5": 0.04350936815275232,
+              "ndcg@5": 0.02806883445489753,
+              "recall@10": 0.07315655323525466,
+              "ndcg@10": 0.03757039080466716,
+              "hits@10": 1636,
+              "hit_counts_by_rank": [
+                279,
+                214,
+                187,
+                156,
+                137,
+                146,
+                132,
+                143,
+                118,
+                124
+              ]
+            },
+            "gbdt_without_tree_features": {
+              "recall@5": 0.08236819746903368,
+              "ndcg@5": 0.059225161070420716,
+              "recall@10": 0.1117470822340473,
+              "ndcg@10": 0.06866222077218863,
+              "hits@10": 2499,
+              "hit_counts_by_rank": [
+                781,
+                367,
+                292,
+                237,
+                165,
+                149,
+                134,
+                139,
+                127,
+                108
+              ]
+            },
+            "gbdt": {
+              "recall@5": 0.08424629969145464,
+              "ndcg@5": 0.060799965204128614,
+              "recall@10": 0.11380405133479408,
+              "ndcg@10": 0.07035875300633097,
+              "hits@10": 2545,
+              "hit_counts_by_rank": [
+                804,
+                393,
+                289,
+                211,
+                187,
+                164,
+                149,
+                140,
+                116,
+                92
+              ]
+            },
+            "gbdt_t5": {
+              "recall@5": 0.08406743281312883,
+              "ndcg@5": 0.06037354533327351,
+              "recall@10": 0.11514555292223762,
+              "ndcg@10": 0.07040831153441132,
+              "hits@10": 2575,
+              "hit_counts_by_rank": [
+                784,
+                416,
+                276,
+                214,
+                190,
+                172,
+                159,
+                127,
+                131,
+                106
+              ]
+            }
+          },
+          "comparisons": {
+            "catalog_minus_native": {
+              "delta_ndcg@10": 0.007109110631858985,
+              "ci95": [
+                0.006526581425359895,
+                0.0077007203634554535
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.007109110631858985,
+              "gained_hits": 228,
+              "lost_hits": 0,
+              "shared_hits": 1636,
+              "shared_higher_rank": 803,
+              "shared_lower_rank": 0,
+              "shared_same_rank": 833,
+              "delta_ndcg@10_from_gains": 0.0032023609296283058,
+              "delta_ndcg@10_from_losses": 0.0,
+              "delta_ndcg@10_from_shared_hits": 0.003906749702230681
+            },
+            "flat_minus_catalog": {
+              "delta_ndcg@10": 0.01634291873237306,
+              "ci95": [
+                0.014212131431258027,
+                0.018508350167849023
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.01634291873237306,
+              "gained_hits": 948,
+              "lost_hits": 557,
+              "shared_hits": 1307,
+              "shared_higher_rank": 611,
+              "shared_lower_rank": 370,
+              "shared_same_rank": 326,
+              "delta_ndcg@10_from_gains": 0.021999085790752562,
+              "delta_ndcg@10_from_losses": -0.010986869595835775,
+              "delta_ndcg@10_from_shared_hits": 0.005330702537456273
+            },
+            "tree_minus_catalog": {
+              "delta_ndcg@10": 0.015357598039473343,
+              "ci95": [
+                0.013392619307229025,
+                0.017339905056311878
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.015357598039473343,
+              "gained_hits": 896,
+              "lost_hits": 485,
+              "shared_hits": 1379,
+              "shared_higher_rank": 621,
+              "shared_lower_rank": 414,
+              "shared_same_rank": 344,
+              "delta_ndcg@10_from_gains": 0.020468081207846194,
+              "delta_ndcg@10_from_losses": -0.009123266053257249,
+              "delta_ndcg@10_from_shared_hits": 0.004012782884884395
+            },
+            "tree_minus_flat": {
+              "delta_ndcg@10": -0.0009853206928997188,
+              "ci95": [
+                -0.001677824144763841,
+                -0.00025658098196066535
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0009853206928997188,
+              "gained_hits": 174,
+              "lost_hits": 154,
+              "shared_hits": 2101,
+              "shared_higher_rank": 288,
+              "shared_lower_rank": 538,
+              "shared_same_rank": 1275,
+              "delta_ndcg@10_from_gains": 0.0027826946937883194,
+              "delta_ndcg@10_from_losses": -0.002181840033273961,
+              "delta_ndcg@10_from_shared_hits": -0.0015861753534140769
+            },
+            "gbdt_minus_gbdt_without_tree_features": {
+              "delta_ndcg@10": 0.0016965322341423623,
+              "ci95": [
+                0.0006781157377183397,
+                0.0026954522038741815
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.0016965322341423623,
+              "gained_hits": 282,
+              "lost_hits": 236,
+              "shared_hits": 2263,
+              "shared_higher_rank": 620,
+              "shared_lower_rank": 545,
+              "shared_same_rank": 1098,
+              "delta_ndcg@10_from_gains": 0.00446964787843076,
+              "delta_ndcg@10_from_losses": -0.0036720454520695386,
+              "delta_ndcg@10_from_shared_hits": 0.0008989298077811403
+            },
+            "gbdt_t5_minus_gbdt": {
+              "delta_ndcg@10": 4.955852808033399e-05,
+              "ci95": [
+                -0.000753789332575577,
+                0.0008668585685290569
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 4.955852808033399e-05,
+              "gained_hits": 190,
+              "lost_hits": 160,
+              "shared_hits": 2385,
+              "shared_higher_rank": 581,
+              "shared_lower_rank": 510,
+              "shared_same_rank": 1294,
+              "delta_ndcg@10_from_gains": 0.002711440633698634,
+              "delta_ndcg@10_from_losses": -0.0024511258507457626,
+              "delta_ndcg@10_from_shared_hits": -0.00021075625487253729
+            }
+          }
+        },
+        "seen_adjacent": {
+          "users": 1925,
+          "metrics": {
+            "catalog": {
+              "recall@5": 0.3002597402597403,
+              "ndcg@5": 0.20229983895376732,
+              "recall@10": 0.42753246753246754,
+              "ndcg@10": 0.2433264486669725,
+              "hits@10": 823,
+              "hit_counts_by_rank": [
+                196,
+                130,
+                87,
+                93,
+                72,
+                52,
+                67,
+                48,
+                36,
+                42
+              ],
+              "rank1_direct_support": 0.9412987012987013,
+              "top10_direct_support": 0.9047272727272727
+            },
+            "flat": {
+              "recall@5": 0.5911688311688311,
+              "ndcg@5": 0.45025229425658136,
+              "recall@10": 0.7246753246753247,
+              "ndcg@10": 0.4934687221921752,
+              "hits@10": 1395,
+              "hit_counts_by_rank": [
+                576,
+                222,
+                125,
+                114,
+                101,
+                68,
+                53,
+                50,
+                56,
+                30
+              ],
+              "rank1_direct_support": 1.0,
+              "top10_direct_support": 0.9966753246753247
+            },
+            "tree": {
+              "recall@5": 0.5563636363636364,
+              "ndcg@5": 0.4205635551991908,
+              "recall@10": 0.694025974025974,
+              "ndcg@10": 0.46499285875598084,
+              "hits@10": 1336,
+              "hit_counts_by_rank": [
+                517,
+                240,
+                138,
+                93,
+                83,
+                57,
+                64,
+                64,
+                48,
+                32
+              ],
+              "rank1_direct_support": 0.987012987012987,
+              "top10_direct_support": 0.9825974025974026
+            },
+            "native": {
+              "recall@5": 0.24571428571428572,
+              "ndcg@5": 0.16243219730815486,
+              "recall@10": 0.3812987012987013,
+              "ndcg@10": 0.2059550365071228,
+              "hits@10": 734,
+              "hit_counts_by_rank": [
+                144,
+                115,
+                90,
+                72,
+                52,
+                64,
+                50,
+                51,
+                40,
+                56
+              ]
+            },
+            "gbdt_without_tree_features": {
+              "recall@5": 0.6192207792207792,
+              "ndcg@5": 0.48365507067386243,
+              "recall@10": 0.7277922077922078,
+              "ndcg@10": 0.5188040186398527,
+              "hits@10": 1401,
+              "hit_counts_by_rank": [
+                637,
+                236,
+                151,
+                106,
+                62,
+                56,
+                46,
+                40,
+                33,
+                34
+              ]
+            },
+            "gbdt": {
+              "recall@5": 0.6218181818181818,
+              "ndcg@5": 0.49061122503253185,
+              "recall@10": 0.7355844155844156,
+              "ndcg@10": 0.5274871511436914,
+              "hits@10": 1416,
+              "hit_counts_by_rank": [
+                659,
+                235,
+                141,
+                91,
+                71,
+                53,
+                52,
+                54,
+                33,
+                27
+              ]
+            },
+            "gbdt_t5": {
+              "recall@5": 0.6057142857142858,
+              "ndcg@5": 0.47327515546311855,
+              "recall@10": 0.7220779220779221,
+              "ndcg@10": 0.5108827921205629,
+              "hits@10": 1390,
+              "hit_counts_by_rank": [
+                622,
+                242,
+                139,
+                87,
+                76,
+                55,
+                56,
+                39,
+                37,
+                37
+              ]
+            }
+          },
+          "comparisons": {
+            "catalog_minus_native": {
+              "delta_ndcg@10": 0.03737141215984977,
+              "ci95": [
+                0.03303558903327953,
+                0.04185208297609654
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.0032169193939860846,
+              "gained_hits": 89,
+              "lost_hits": 0,
+              "shared_hits": 734,
+              "shared_higher_rank": 343,
+              "shared_lower_rank": 0,
+              "shared_same_rank": 391,
+              "delta_ndcg@10_from_gains": 0.015321287181089618,
+              "delta_ndcg@10_from_losses": 0.0,
+              "delta_ndcg@10_from_shared_hits": 0.02205012497876015
+            },
+            "flat_minus_catalog": {
+              "delta_ndcg@10": 0.25014227352520274,
+              "ci95": [
+                0.2347497906128733,
+                0.2655287860611903
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.021532168158834467,
+              "gained_hits": 602,
+              "lost_hits": 30,
+              "shared_hits": 793,
+              "shared_higher_rank": 437,
+              "shared_lower_rank": 126,
+              "shared_same_rank": 230,
+              "delta_ndcg@10_from_gains": 0.1814863636106409,
+              "delta_ndcg@10_from_losses": -0.0055532226067690335,
+              "delta_ndcg@10_from_shared_hits": 0.07420913252133081
+            },
+            "tree_minus_catalog": {
+              "delta_ndcg@10": 0.22166641008900828,
+              "ci95": [
+                0.20643413282986325,
+                0.2368513389830023
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.019080974798611143,
+              "gained_hits": 548,
+              "lost_hits": 35,
+              "shared_hits": 788,
+              "shared_higher_rank": 430,
+              "shared_lower_rank": 130,
+              "shared_same_rank": 228,
+              "delta_ndcg@10_from_gains": 0.1637351532164377,
+              "delta_ndcg@10_from_losses": -0.006635208293977711,
+              "delta_ndcg@10_from_shared_hits": 0.0645664651665483
+            },
+            "tree_minus_flat": {
+              "delta_ndcg@10": -0.028475863436194397,
+              "ci95": [
+                -0.03361885433906313,
+                -0.023458970945457236
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.002451193360223325,
+              "gained_hits": 15,
+              "lost_hits": 74,
+              "shared_hits": 1321,
+              "shared_higher_rank": 94,
+              "shared_lower_rank": 314,
+              "shared_same_rank": 913,
+              "delta_ndcg@10_from_gains": 0.0026129158349923087,
+              "delta_ndcg@10_from_losses": -0.01227865491104562,
+              "delta_ndcg@10_from_shared_hits": -0.018810124360141085
+            },
+            "gbdt_minus_gbdt_without_tree_features": {
+              "delta_ndcg@10": 0.008683132503838672,
+              "ci95": [
+                0.0014631232339187782,
+                0.0161104823152109
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.000747441312430776,
+              "gained_hits": 77,
+              "lost_hits": 62,
+              "shared_hits": 1339,
+              "shared_higher_rank": 268,
+              "shared_lower_rank": 262,
+              "shared_same_rank": 809,
+              "delta_ndcg@10_from_gains": 0.013863204030028727,
+              "delta_ndcg@10_from_losses": -0.011262298856362507,
+              "delta_ndcg@10_from_shared_hits": 0.006082227330172453
+            },
+            "gbdt_t5_minus_gbdt": {
+              "delta_ndcg@10": -0.016604359023128526,
+              "ci95": [
+                -0.022821072919502503,
+                -0.010383101747063021
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.001429297997563941,
+              "gained_hits": 41,
+              "lost_hits": 67,
+              "shared_hits": 1349,
+              "shared_higher_rank": 197,
+              "shared_lower_rank": 263,
+              "shared_same_rank": 889,
+              "delta_ndcg@10_from_gains": 0.006712506103451103,
+              "delta_ndcg@10_from_losses": -0.011720571939951569,
+              "delta_ndcg@10_from_shared_hits": -0.011596293186628059
+            }
+          }
+        },
+        "unseen_adjacent": {
+          "users": 20438,
+          "metrics": {
+            "catalog": {
+              "recall@5": 0.0303845777473334,
+              "ndcg@5": 0.01940167097418746,
+              "recall@10": 0.05093453371171348,
+              "ndcg@10": 0.02596948218715688,
+              "hits@10": 1041,
+              "hit_counts_by_rank": [
+                177,
+                126,
+                107,
+                112,
+                99,
+                86,
+                88,
+                86,
+                74,
+                86
+              ],
+              "rank1_direct_support": 0.8499363929934436,
+              "top10_direct_support": 0.7787112241902339
+            },
+            "flat": {
+              "recall@5": 0.023241021626382228,
+              "ndcg@5": 0.014247394328742403,
+              "recall@10": 0.0420784812603973,
+              "ndcg@10": 0.020291471377686457,
+              "hits@10": 860,
+              "hit_counts_by_rank": [
+                111,
+                102,
+                90,
+                98,
+                74,
+                83,
+                87,
+                69,
+                83,
+                63
+              ],
+              "rank1_direct_support": 1.0,
+              "top10_direct_support": 0.9947891183090322
+            },
+            "tree": {
+              "recall@5": 0.025932087288384382,
+              "ndcg@5": 0.015455535660617203,
+              "recall@10": 0.04594383012036403,
+              "ndcg@10": 0.021895410631006636,
+              "hits@10": 939,
+              "hit_counts_by_rank": [
+                111,
+                105,
+                111,
+                105,
+                98,
+                95,
+                87,
+                88,
+                70,
+                69
+              ],
+              "rank1_direct_support": 0.9960367942068695,
+              "top10_direct_support": 0.9802769351208533
+            },
+            "native": {
+              "recall@5": 0.02446423329092866,
+              "ndcg@5": 0.015413512334703757,
+              "recall@10": 0.04413347685683531,
+              "ndcg@10": 0.021710695972627477,
+              "hits@10": 902,
+              "hit_counts_by_rank": [
+                135,
+                99,
+                97,
+                84,
+                85,
+                82,
+                82,
+                92,
+                78,
+                68
+              ]
+            },
+            "gbdt_without_tree_features": {
+              "recall@5": 0.03180350327820726,
+              "ndcg@5": 0.019249254622303223,
+              "recall@10": 0.053723456306879344,
+              "ndcg@10": 0.02626458103761316,
+              "hits@10": 1098,
+              "hit_counts_by_rank": [
+                144,
+                131,
+                141,
+                131,
+                103,
+                93,
+                88,
+                99,
+                94,
+                74
+              ]
+            },
+            "gbdt": {
+              "recall@5": 0.03361385654173598,
+              "ndcg@5": 0.020317203917815062,
+              "recall@10": 0.05524023877091692,
+              "ndcg@10": 0.027303064268958507,
+              "hits@10": 1129,
+              "hit_counts_by_rank": [
+                145,
+                158,
+                148,
+                120,
+                116,
+                111,
+                97,
+                86,
+                83,
+                65
+              ]
+            },
+            "gbdt_t5": {
+              "recall@5": 0.03493492513944613,
+              "ndcg@5": 0.021483458265069588,
+              "recall@10": 0.05798023289950093,
+              "ndcg@10": 0.0289212102951344,
+              "hits@10": 1185,
+              "hit_counts_by_rank": [
+                162,
+                174,
+                137,
+                127,
+                114,
+                117,
+                103,
+                88,
+                94,
+                69
+              ]
+            }
+          },
+          "comparisons": {
+            "catalog_minus_native": {
+              "delta_ndcg@10": 0.004258786214529392,
+              "ci95": [
+                0.003795648382632758,
+                0.004733806549535547
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.0038921912378729025,
+              "gained_hits": 139,
+              "lost_hits": 0,
+              "shared_hits": 902,
+              "shared_higher_rank": 460,
+              "shared_lower_rank": 0,
+              "shared_same_rank": 442,
+              "delta_ndcg@10_from_gains": 0.002060912009280765,
+              "delta_ndcg@10_from_losses": 0.0,
+              "delta_ndcg@10_from_shared_hits": 0.0021978742052486265
+            },
+            "flat_minus_catalog": {
+              "delta_ndcg@10": -0.005678010809470418,
+              "ci95": [
+                -0.007168149979557963,
+                -0.004220978003428182
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.005189249426461404,
+              "gained_hits": 346,
+              "lost_hits": 527,
+              "shared_hits": 514,
+              "shared_higher_rank": 174,
+              "shared_lower_rank": 244,
+              "shared_same_rank": 96,
+              "delta_ndcg@10_from_gains": 0.006977410000397095,
+              "delta_ndcg@10_from_losses": -0.011498650124945935,
+              "delta_ndcg@10_from_shared_hits": -0.0011567706849215775
+            },
+            "tree_minus_catalog": {
+              "delta_ndcg@10": -0.00407407155615024,
+              "ci95": [
+                -0.005523095452692243,
+                -0.0026393998774000543
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0037233767591377987,
+              "gained_hits": 348,
+              "lost_hits": 450,
+              "shared_hits": 591,
+              "shared_higher_rank": 191,
+              "shared_lower_rank": 284,
+              "shared_same_rank": 116,
+              "delta_ndcg@10_from_gains": 0.006974142778619333,
+              "delta_ndcg@10_from_losses": -0.009357609491294881,
+              "delta_ndcg@10_from_shared_hits": -0.001690604843474693
+            },
+            "tree_minus_flat": {
+              "delta_ndcg@10": 0.0016039392533201784,
+              "ci95": [
+                0.0010090572521686185,
+                0.002209447850498187
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.001465872667323606,
+              "gained_hits": 159,
+              "lost_hits": 80,
+              "shared_hits": 780,
+              "shared_higher_rank": 194,
+              "shared_lower_rank": 224,
+              "shared_same_rank": 362,
+              "delta_ndcg@10_from_gains": 0.0027986857057847145,
+              "delta_ndcg@10_from_losses": -0.0012308483198132287,
+              "delta_ndcg@10_from_shared_hits": 3.6101867348693185e-05
+            },
+            "gbdt_minus_gbdt_without_tree_features": {
+              "delta_ndcg@10": 0.0010384832313453476,
+              "ci95": [
+                0.00018328354082943176,
+                0.001890453317286014
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.0009490909217115867,
+              "gained_hits": 205,
+              "lost_hits": 174,
+              "shared_hits": 924,
+              "shared_higher_rank": 352,
+              "shared_lower_rank": 283,
+              "shared_same_rank": 289,
+              "delta_ndcg@10_from_gains": 0.0035848942043028575,
+              "delta_ndcg@10_from_losses": -0.0029571399914929673,
+              "delta_ndcg@10_from_shared_hits": 0.0004107290185354571
+            },
+            "gbdt_t5_minus_gbdt": {
+              "delta_ndcg@10": 0.001618146026175894,
+              "ci95": [
+                0.0009415062953148383,
+                0.0022759156088134726
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.001478856525644275,
+              "gained_hits": 149,
+              "lost_hits": 93,
+              "shared_hits": 1036,
+              "shared_higher_rank": 384,
+              "shared_lower_rank": 247,
+              "shared_same_rank": 405,
+              "delta_ndcg@10_from_gains": 0.0023345910873010657,
+              "delta_ndcg@10_from_losses": -0.0015780617680702963,
+              "delta_ndcg@10_from_shared_hits": 0.000861616706945125
+            }
+          }
+        },
+        "same_timestamp": {
+          "users": 9719,
+          "metrics": {
+            "catalog": {
+              "recall@5": 0.07346434818396955,
+              "ndcg@5": 0.048623836936959194,
+              "recall@10": 0.11215145591110197,
+              "ndcg@10": 0.061005826935214245,
+              "hits@10": 1090,
+              "hit_counts_by_rank": [
+                233,
+                143,
+                114,
+                130,
+                94,
+                75,
+                87,
+                78,
+                59,
+                77
+              ],
+              "rank1_direct_support": 0.8632575367836197,
+              "top10_direct_support": 0.7956065438831156
+            },
+            "flat": {
+              "recall@5": 0.10772713242103098,
+              "ndcg@5": 0.08050797960434133,
+              "recall@10": 0.14271015536577839,
+              "ndcg@10": 0.09179708072880087,
+              "hits@10": 1387,
+              "hit_counts_by_rank": [
+                505,
+                201,
+                119,
+                120,
+                102,
+                82,
+                75,
+                64,
+                77,
+                42
+              ],
+              "rank1_direct_support": 1.0,
+              "top10_direct_support": 0.9953698940220187
+            },
+            "tree": {
+              "recall@5": 0.10464039510237678,
+              "ndcg@5": 0.07641144229266848,
+              "recall@10": 0.1425043728778681,
+              "ndcg@10": 0.08857662169642637,
+              "hits@10": 1385,
+              "hit_counts_by_rank": [
+                446,
+                225,
+                145,
+                101,
+                100,
+                78,
+                82,
+                82,
+                69,
+                57
+              ],
+              "rank1_direct_support": 0.9946496553143328,
+              "top10_direct_support": 0.9806873135096204
+            },
+            "native": {
+              "recall@5": 0.05864800905442947,
+              "ndcg@5": 0.038543923790342806,
+              "recall@10": 0.09712933429365161,
+              "ndcg@10": 0.05085304613443983,
+              "hits@10": 944,
+              "hit_counts_by_rank": [
+                174,
+                125,
+                113,
+                94,
+                64,
+                82,
+                69,
+                85,
+                60,
+                78
+              ]
+            },
+            "gbdt_without_tree_features": {
+              "recall@5": 0.12305792777034674,
+              "ndcg@5": 0.09255721992326724,
+              "recall@10": 0.15690914703158762,
+              "ndcg@10": 0.1033991067302005,
+              "hits@10": 1525,
+              "hit_counts_by_rank": [
+                584,
+                216,
+                181,
+                128,
+                87,
+                67,
+                69,
+                73,
+                66,
+                54
+              ]
+            },
+            "gbdt": {
+              "recall@5": 0.12521864389340467,
+              "ndcg@5": 0.09487613974034133,
+              "recall@10": 0.16164214425352402,
+              "ndcg@10": 0.10666266969541552,
+              "hits@10": 1571,
+              "hit_counts_by_rank": [
+                603,
+                237,
+                164,
+                118,
+                95,
+                92,
+                71,
+                81,
+                64,
+                46
+              ]
+            },
+            "gbdt_t5": {
+              "recall@5": 0.12377816647803272,
+              "ndcg@5": 0.09276498647247491,
+              "recall@10": 0.1610247967897932,
+              "ndcg@10": 0.10480976757220904,
+              "hits@10": 1565,
+              "hit_counts_by_rank": [
+                577,
+                245,
+                153,
+                121,
+                107,
+                93,
+                83,
+                64,
+                68,
+                54
+              ]
+            }
+          },
+          "comparisons": {
+            "catalog_minus_native": {
+              "delta_ndcg@10": 0.01015278080077441,
+              "ci95": [
+                0.009145776924905378,
+                0.011272509174566318
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.004412416786778451,
+              "gained_hits": 146,
+              "lost_hits": 0,
+              "shared_hits": 944,
+              "shared_higher_rank": 477,
+              "shared_lower_rank": 0,
+              "shared_same_rank": 467,
+              "delta_ndcg@10_from_gains": 0.0047802168411572275,
+              "delta_ndcg@10_from_losses": 0.0,
+              "delta_ndcg@10_from_shared_hits": 0.0053725639596171855
+            },
+            "flat_minus_catalog": {
+              "delta_ndcg@10": 0.030791253793586635,
+              "ci95": [
+                0.026929969113752054,
+                0.0346165701352702
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.013381934249423981,
+              "gained_hits": 575,
+              "lost_hits": 278,
+              "shared_hits": 812,
+              "shared_higher_rank": 387,
+              "shared_lower_rank": 205,
+              "shared_same_rank": 220,
+              "delta_ndcg@10_from_gains": 0.03274633899791849,
+              "delta_ndcg@10_from_losses": -0.01217024734408759,
+              "delta_ndcg@10_from_shared_hits": 0.010215162139755728
+            },
+            "tree_minus_catalog": {
+              "delta_ndcg@10": 0.027570794761212134,
+              "ci95": [
+                0.023994242957738485,
+                0.031134724530855216
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.011982316964817812,
+              "gained_hits": 544,
+              "lost_hits": 249,
+              "shared_hits": 841,
+              "shared_higher_rank": 391,
+              "shared_lower_rank": 224,
+              "shared_same_rank": 226,
+              "delta_ndcg@10_from_gains": 0.029851945410177515,
+              "delta_ndcg@10_from_losses": -0.01035426152957981,
+              "delta_ndcg@10_from_shared_hits": 0.008073110880614425
+            },
+            "tree_minus_flat": {
+              "delta_ndcg@10": -0.0032204590323744973,
+              "ci95": [
+                -0.004453164223126706,
+                -0.001985123443569495
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0013996172846061682,
+              "gained_hits": 80,
+              "lost_hits": 82,
+              "shared_hits": 1305,
+              "shared_higher_rank": 140,
+              "shared_lower_rank": 345,
+              "shared_same_rank": 820,
+              "delta_ndcg@10_from_gains": 0.002953829395545364,
+              "delta_ndcg@10_from_losses": -0.002705267906199201,
+              "delta_ndcg@10_from_shared_hits": -0.0034690205217206608
+            },
+            "gbdt_minus_gbdt_without_tree_features": {
+              "delta_ndcg@10": 0.0032635629652150422,
+              "ci95": [
+                0.0015744758881431706,
+                0.0049558194561096286
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.0014183503313028214,
+              "gained_hits": 146,
+              "lost_hits": 100,
+              "shared_hits": 1425,
+              "shared_higher_rank": 345,
+              "shared_lower_rank": 296,
+              "shared_same_rank": 784,
+              "delta_ndcg@10_from_gains": 0.005170564023006624,
+              "delta_ndcg@10_from_losses": -0.00350157114929554,
+              "delta_ndcg@10_from_shared_hits": 0.001594570091503958
+            },
+            "gbdt_t5_minus_gbdt": {
+              "delta_ndcg@10": -0.0018529021232065025,
+              "ci95": [
+                -0.0032313842928665833,
+                -0.0004971900547055737
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0008052745935448732,
+              "gained_hits": 89,
+              "lost_hits": 95,
+              "shared_hits": 1476,
+              "shared_higher_rank": 291,
+              "shared_lower_rank": 285,
+              "shared_same_rank": 900,
+              "delta_ndcg@10_from_gains": 0.00288595243960517,
+              "delta_ndcg@10_from_losses": -0.003438071995911502,
+              "delta_ndcg@10_from_shared_hits": -0.0013007825669001706
+            }
+          }
+        },
+        "strict_timestamp": {
+          "users": 12644,
+          "metrics": {
+            "catalog": {
+              "recall@5": 0.03835811452072129,
+              "ndcg@5": 0.02478515265470886,
+              "recall@10": 0.061214805441316036,
+              "ndcg@10": 0.032130026782797146,
+              "hits@10": 774,
+              "hit_counts_by_rank": [
+                140,
+                113,
+                80,
+                75,
+                77,
+                63,
+                68,
+                56,
+                51,
+                51
+              ],
+              "rank1_direct_support": 0.853606453653907,
+              "top10_direct_support": 0.7849098386586523
+            },
+            "flat": {
+              "recall@5": 0.04476431509016134,
+              "ndcg@5": 0.029695259250250152,
+              "recall@10": 0.06864916165770325,
+              "ndcg@10": 0.037367016342445214,
+              "hits@10": 868,
+              "hit_counts_by_rank": [
+                182,
+                123,
+                96,
+                92,
+                73,
+                69,
+                65,
+                55,
+                62,
+                51
+              ],
+              "rank1_direct_support": 1.0,
+              "top10_direct_support": 0.9946298639670991
+            },
+            "tree": {
+              "recall@5": 0.046187915216703575,
+              "ndcg@5": 0.030276990979728875,
+              "recall@10": 0.07038911736792154,
+              "ndcg@10": 0.03809976821529648,
+              "hits@10": 890,
+              "hit_counts_by_rank": [
+                182,
+                120,
+                104,
+                97,
+                81,
+                74,
+                69,
+                70,
+                49,
+                44
+              ],
+              "rank1_direct_support": 0.9957291996203733,
+              "top10_direct_support": 0.9803147738057577
+            },
+            "native": {
+              "recall@5": 0.03187282505536223,
+              "ndcg@5": 0.020017000126267927,
+              "recall@10": 0.054729515975956974,
+              "ndcg@10": 0.027360478818740194,
+              "hits@10": 692,
+              "hit_counts_by_rank": [
+                105,
+                89,
+                74,
+                62,
+                73,
+                64,
+                63,
+                58,
+                58,
+                46
+              ]
+            },
+            "gbdt_without_tree_features": {
+              "recall@5": 0.05109142676368238,
+              "ndcg@5": 0.033603974737708334,
+              "recall@10": 0.07703258462511864,
+              "ndcg@10": 0.04196119304157194,
+              "hits@10": 974,
+              "hit_counts_by_rank": [
+                197,
+                151,
+                111,
+                109,
+                78,
+                82,
+                65,
+                66,
+                61,
+                54
+              ]
+            },
+            "gbdt": {
+              "recall@5": 0.052752293577981654,
+              "ndcg@5": 0.03460680320496289,
+              "recall@10": 0.07703258462511864,
+              "ndcg@10": 0.04245320363103735,
+              "hits@10": 974,
+              "hit_counts_by_rank": [
+                201,
+                156,
+                125,
+                93,
+                92,
+                72,
+                78,
+                59,
+                52,
+                46
+              ]
+            },
+            "gbdt_t5": {
+              "recall@5": 0.05354318253717178,
+              "ndcg@5": 0.03547537889607812,
+              "recall@10": 0.0798797848782031,
+              "ndcg@10": 0.04396511703651856,
+              "hits@10": 1010,
+              "hit_counts_by_rank": [
+                207,
+                171,
+                123,
+                93,
+                83,
+                79,
+                76,
+                63,
+                63,
+                52
+              ]
+            }
+          },
+          "comparisons": {
+            "catalog_minus_native": {
+              "delta_ndcg@10": 0.004769547964056945,
+              "ci95": [
+                0.004151241628281596,
+                0.0054143925142162985
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.0026966938450805355,
+              "gained_hits": 82,
+              "lost_hits": 0,
+              "shared_hits": 692,
+              "shared_higher_rank": 326,
+              "shared_lower_rank": 0,
+              "shared_same_rank": 366,
+              "delta_ndcg@10_from_gains": 0.0019895183478385566,
+              "delta_ndcg@10_from_losses": 0.0,
+              "delta_ndcg@10_from_shared_hits": 0.0027800296162183886
+            },
+            "flat_minus_catalog": {
+              "delta_ndcg@10": 0.005236989559648077,
+              "ci95": [
+                0.002966731498969334,
+                0.007499390361904171
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.0029609844829490807,
+              "gained_hits": 373,
+              "lost_hits": 279,
+              "shared_hits": 495,
+              "shared_higher_rank": 224,
+              "shared_lower_rank": 165,
+              "shared_same_rank": 106,
+              "delta_ndcg@10_from_gains": 0.013738048625263344,
+              "delta_ndcg@10_from_losses": -0.010077248563309722,
+              "delta_ndcg@10_from_shared_hits": 0.0015761894976944542
+            },
+            "tree_minus_catalog": {
+              "delta_ndcg@10": 0.005969741432499337,
+              "ci95": [
+                0.0037857247805706262,
+                0.008147260265750154
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.00337528107465553,
+              "gained_hits": 352,
+              "lost_hits": 236,
+              "shared_hits": 538,
+              "shared_higher_rank": 230,
+              "shared_lower_rank": 190,
+              "shared_same_rank": 118,
+              "delta_ndcg@10_from_gains": 0.01325503342372265,
+              "delta_ndcg@10_from_losses": -0.008177042940762866,
+              "delta_ndcg@10_from_shared_hits": 0.0008917509495395555
+            },
+            "tree_minus_flat": {
+              "delta_ndcg@10": 0.00073275187285126,
+              "ci95": [
+                -9.654771670016121e-05,
+                0.001538999484744978
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.00041429659170644955,
+              "gained_hits": 94,
+              "lost_hits": 72,
+              "shared_hits": 796,
+              "shared_higher_rank": 148,
+              "shared_lower_rank": 193,
+              "shared_same_rank": 455,
+              "delta_ndcg@10_from_gains": 0.0026511494417813027,
+              "delta_ndcg@10_from_losses": -0.0017794993580951882,
+              "delta_ndcg@10_from_shared_hits": -0.00013889821083485433
+            },
+            "gbdt_minus_gbdt_without_tree_features": {
+              "delta_ndcg@10": 0.0004920105894654111,
+              "ci95": [
+                -0.000751450104081333,
+                0.0017555649460156057
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.00027818190283954115,
+              "gained_hits": 136,
+              "lost_hits": 136,
+              "shared_hits": 838,
+              "shared_higher_rank": 275,
+              "shared_lower_rank": 249,
+              "shared_same_rank": 314,
+              "delta_ndcg@10_from_gains": 0.003930878184573373,
+              "delta_ndcg@10_from_losses": -0.0038030830785058317,
+              "delta_ndcg@10_from_shared_hits": 0.0003642154833978703
+            },
+            "gbdt_t5_minus_gbdt": {
+              "delta_ndcg@10": 0.0015119134054812175,
+              "ci95": [
+                0.0005364263189175576,
+                0.0025195930528907405
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.0008548331216252075,
+              "gained_hits": 101,
+              "lost_hits": 65,
+              "shared_hits": 909,
+              "shared_higher_rank": 290,
+              "shared_lower_rank": 225,
+              "shared_same_rank": 394,
+              "delta_ndcg@10_from_gains": 0.0025772995199999926,
+              "delta_ndcg@10_from_losses": -0.001692494912366624,
+              "delta_ndcg@10_from_shared_hits": 0.0006271087978478492
+            }
+          }
+        },
+        "seen_adjacent_same_timestamp": {
+          "users": 1231,
+          "metrics": {
+            "catalog": {
+              "recall@5": 0.3330625507717303,
+              "ndcg@5": 0.2274139918370501,
+              "recall@10": 0.46303818034118605,
+              "ndcg@10": 0.2690860195497156,
+              "hits@10": 570,
+              "hit_counts_by_rank": [
+                147,
+                87,
+                61,
+                70,
+                45,
+                33,
+                37,
+                33,
+                27,
+                30
+              ],
+              "rank1_direct_support": 0.9244516653127539,
+              "top10_direct_support": 0.8887083671811535
+            },
+            "flat": {
+              "recall@5": 0.6628757108042242,
+              "ndcg@5": 0.5175283336573855,
+              "recall@10": 0.7831031681559708,
+              "ndcg@10": 0.5565425209413724,
+              "hits@10": 964,
+              "hit_counts_by_rank": [
+                444,
+                152,
+                78,
+                74,
+                68,
+                40,
+                31,
+                30,
+                33,
+                14
+              ],
+              "rank1_direct_support": 1.0,
+              "top10_direct_support": 0.9959382615759546
+            },
+            "tree": {
+              "recall@5": 0.619821283509342,
+              "ndcg@5": 0.47943718578465705,
+              "recall@10": 0.7514216084484159,
+              "ndcg@10": 0.521899901725566,
+              "hits@10": 925,
+              "hit_counts_by_rank": [
+                392,
+                175,
+                82,
+                61,
+                53,
+                34,
+                41,
+                36,
+                33,
+                18
+              ],
+              "rank1_direct_support": 0.9796913078797725,
+              "top10_direct_support": 0.9779853777416735
+            },
+            "native": {
+              "recall@5": 0.27051177904142976,
+              "ndcg@5": 0.18169839824701695,
+              "recall@10": 0.4021121039805037,
+              "ndcg@10": 0.22387291847634055,
+              "hits@10": 495,
+              "hit_counts_by_rank": [
+                106,
+                83,
+                67,
+                46,
+                31,
+                42,
+                28,
+                29,
+                22,
+                41
+              ]
+            },
+            "gbdt_without_tree_features": {
+              "recall@5": 0.6896831844029244,
+              "ndcg@5": 0.5577020384904243,
+              "recall@10": 0.7798537774167343,
+              "ndcg@10": 0.5866427382261273,
+              "hits@10": 960,
+              "hit_counts_by_rank": [
+                502,
+                149,
+                101,
+                57,
+                40,
+                25,
+                22,
+                25,
+                19,
+                20
+              ]
+            },
+            "gbdt": {
+              "recall@5": 0.6961819658813972,
+              "ndcg@5": 0.5698564761042674,
+              "recall@10": 0.7961007311129163,
+              "ndcg@10": 0.6024076190970172,
+              "hits@10": 980,
+              "hit_counts_by_rank": [
+                523,
+                152,
+                86,
+                56,
+                40,
+                32,
+                28,
+                35,
+                17,
+                11
+              ]
+            },
+            "gbdt_t5": {
+              "recall@5": 0.6807473598700243,
+              "ndcg@5": 0.5503548905413679,
+              "recall@10": 0.7757920389926889,
+              "ndcg@10": 0.5813552234773769,
+              "hits@10": 955,
+              "hit_counts_by_rank": [
+                494,
+                158,
+                83,
+                56,
+                47,
+                32,
+                33,
+                20,
+                17,
+                15
+              ]
+            }
+          },
+          "comparisons": {
+            "catalog_minus_native": {
+              "delta_ndcg@10": 0.04521310107337506,
+              "ci95": [
+                0.03925558838214001,
+                0.05137281336486773
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.002488813102952408,
+              "gained_hits": 75,
+              "lost_hits": 0,
+              "shared_hits": 495,
+              "shared_higher_rank": 235,
+              "shared_lower_rank": 0,
+              "shared_same_rank": 260,
+              "delta_ndcg@10_from_gains": 0.020344484320557004,
+              "delta_ndcg@10_from_losses": 0.0,
+              "delta_ndcg@10_from_shared_hits": 0.02486861675281806
+            },
+            "flat_minus_catalog": {
+              "delta_ndcg@10": 0.28745650139165674,
+              "ci95": [
+                0.2673352849186626,
+                0.30772936573598775
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.015823411582217478,
+              "gained_hits": 409,
+              "lost_hits": 15,
+              "shared_hits": 555,
+              "shared_higher_rank": 309,
+              "shared_lower_rank": 80,
+              "shared_same_rank": 166,
+              "delta_ndcg@10_from_gains": 0.20313569595591516,
+              "delta_ndcg@10_from_losses": -0.00435738179596577,
+              "delta_ndcg@10_from_shared_hits": 0.08867818723170733
+            },
+            "tree_minus_catalog": {
+              "delta_ndcg@10": 0.2528138821758504,
+              "ci95": [
+                0.2336398667411684,
+                0.27238485369819937
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.013916464202408971,
+              "gained_hits": 376,
+              "lost_hits": 21,
+              "shared_hits": 549,
+              "shared_higher_rank": 302,
+              "shared_lower_rank": 84,
+              "shared_same_rank": 163,
+              "delta_ndcg@10_from_gains": 0.18208654107148942,
+              "delta_ndcg@10_from_losses": -0.006240702511070065,
+              "delta_ndcg@10_from_shared_hits": 0.07696804361543105
+            },
+            "tree_minus_flat": {
+              "delta_ndcg@10": -0.03464261921580633,
+              "ci95": [
+                -0.04154665219802661,
+                -0.027841250700733965
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0019069473798085047,
+              "gained_hits": 9,
+              "lost_hits": 48,
+              "shared_hits": 916,
+              "shared_higher_rank": 50,
+              "shared_lower_rank": 226,
+              "shared_same_rank": 640,
+              "delta_ndcg@10_from_gains": 0.0026361849190031194,
+              "delta_ndcg@10_from_losses": -0.012717126833474146,
+              "delta_ndcg@10_from_shared_hits": -0.024561677301335294
+            },
+            "gbdt_minus_gbdt_without_tree_features": {
+              "delta_ndcg@10": 0.0157648808708899,
+              "ci95": [
+                0.006544065611267398,
+                0.024718934859630236
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.000867798075037583,
+              "gained_hits": 49,
+              "lost_hits": 29,
+              "shared_hits": 931,
+              "shared_higher_rank": 170,
+              "shared_lower_rank": 148,
+              "shared_same_rank": 613,
+              "delta_ndcg@10_from_gains": 0.013390895646268771,
+              "delta_ndcg@10_from_losses": -0.008439388462416143,
+              "delta_ndcg@10_from_shared_hits": 0.01081337368703727
+            },
+            "gbdt_t5_minus_gbdt": {
+              "delta_ndcg@10": -0.021052395619640275,
+              "ci95": [
+                -0.028614273310064577,
+                -0.013802446157013133
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0011588561019441569,
+              "gained_hits": 18,
+              "lost_hits": 43,
+              "shared_hits": 937,
+              "shared_higher_rank": 108,
+              "shared_lower_rank": 154,
+              "shared_same_rank": 675,
+              "delta_ndcg@10_from_gains": 0.004519525107175628,
+              "delta_ndcg@10_from_losses": -0.01174241561179361,
+              "delta_ndcg@10_from_shared_hits": -0.013829505115022294
+            }
+          }
+        },
+        "seen_adjacent_strict_timestamp": {
+          "users": 694,
+          "metrics": {
+            "catalog": {
+              "recall@5": 0.2420749279538905,
+              "ndcg@5": 0.15775297699509128,
+              "recall@10": 0.3645533141210375,
+              "ndcg@10": 0.1976347602568043,
+              "hits@10": 253,
+              "hit_counts_by_rank": [
+                49,
+                43,
+                26,
+                23,
+                27,
+                19,
+                30,
+                15,
+                9,
+                12
+              ],
+              "rank1_direct_support": 0.9711815561959655,
+              "top10_direct_support": 0.9331412103746398
+            },
+            "flat": {
+              "recall@5": 0.46397694524495675,
+              "ndcg@5": 0.33091972292748933,
+              "recall@10": 0.6210374639769453,
+              "ndcg@10": 0.3815899811831526,
+              "hits@10": 431,
+              "hit_counts_by_rank": [
+                132,
+                70,
+                47,
+                40,
+                33,
+                28,
+                22,
+                20,
+                23,
+                16
+              ],
+              "rank1_direct_support": 1.0,
+              "top10_direct_support": 0.9979827089337175
+            },
+            "tree": {
+              "recall@5": 0.4438040345821326,
+              "ndcg@5": 0.31613496838260746,
+              "recall@10": 0.5922190201729106,
+              "ndcg@10": 0.3640525563128117,
+              "hits@10": 411,
+              "hit_counts_by_rank": [
+                125,
+                65,
+                56,
+                32,
+                30,
+                23,
+                23,
+                28,
+                15,
+                14
+              ],
+              "rank1_direct_support": 1.0,
+              "top10_direct_support": 0.9907780979827089
+            },
+            "native": {
+              "recall@5": 0.2017291066282421,
+              "ndcg@5": 0.12825828757366028,
+              "recall@10": 0.34438040345821325,
+              "ndcg@10": 0.17417274154443238,
+              "hits@10": 239,
+              "hit_counts_by_rank": [
+                38,
+                32,
+                23,
+                26,
+                21,
+                22,
+                22,
+                22,
+                18,
+                15
+              ]
+            },
+            "gbdt_without_tree_features": {
+              "recall@5": 0.4942363112391931,
+              "ndcg@5": 0.35231239433065276,
+              "recall@10": 0.6354466858789626,
+              "ndcg@10": 0.398473379143161,
+              "hits@10": 441,
+              "hit_counts_by_rank": [
+                135,
+                87,
+                50,
+                49,
+                22,
+                31,
+                24,
+                15,
+                14,
+                14
+              ]
+            },
+            "gbdt": {
+              "recall@5": 0.4899135446685879,
+              "ndcg@5": 0.35004796268482785,
+              "recall@10": 0.6282420749279539,
+              "ndcg@10": 0.39459508190659615,
+              "hits@10": 436,
+              "hit_counts_by_rank": [
+                136,
+                83,
+                55,
+                35,
+                31,
+                21,
+                24,
+                19,
+                16,
+                16
+              ]
+            },
+            "gbdt_t5": {
+              "recall@5": 0.47262247838616717,
+              "ndcg@5": 0.3365530317148117,
+              "recall@10": 0.6268011527377522,
+              "ndcg@10": 0.3858805399588365,
+              "hits@10": 435,
+              "hit_counts_by_rank": [
+                128,
+                84,
+                56,
+                31,
+                29,
+                23,
+                23,
+                19,
+                20,
+                22
+              ]
+            }
+          },
+          "comparisons": {
+            "catalog_minus_native": {
+              "delta_ndcg@10": 0.023462018712371916,
+              "ci95": [
+                0.01778577417463339,
+                0.029668632252571773
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.0007281062910336766,
+              "gained_hits": 14,
+              "lost_hits": 0,
+              "shared_hits": 239,
+              "shared_higher_rank": 108,
+              "shared_lower_rank": 0,
+              "shared_same_rank": 131,
+              "delta_ndcg@10_from_gains": 0.0064112645893254295,
+              "delta_ndcg@10_from_losses": 0.0,
+              "delta_ndcg@10_from_shared_hits": 0.017050754123046484
+            },
+            "flat_minus_catalog": {
+              "delta_ndcg@10": 0.18395522092634836,
+              "ci95": [
+                0.16131930969743555,
+                0.2078275746929102
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.00570875657661699,
+              "gained_hits": 193,
+              "lost_hits": 15,
+              "shared_hits": 238,
+              "shared_higher_rank": 128,
+              "shared_lower_rank": 46,
+              "shared_same_rank": 64,
+              "delta_ndcg@10_from_gains": 0.14308531445065156,
+              "delta_ndcg@10_from_losses": -0.007674375399418621,
+              "delta_ndcg@10_from_shared_hits": 0.04854428187511539
+            },
+            "tree_minus_catalog": {
+              "delta_ndcg@10": 0.16641779605600737,
+              "ci95": [
+                0.14370041347453208,
+                0.18953454650030835
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.00516451059620217,
+              "gained_hits": 172,
+              "lost_hits": 14,
+              "shared_hits": 239,
+              "shared_higher_rank": 128,
+              "shared_lower_rank": 46,
+              "shared_same_rank": 65,
+              "delta_ndcg@10_from_gains": 0.13118391625740503,
+              "delta_ndcg@10_from_losses": -0.00733497287432254,
+              "delta_ndcg@10_from_shared_hits": 0.04256885267292491
+            },
+            "tree_minus_flat": {
+              "delta_ndcg@10": -0.017537424870340965,
+              "ci95": [
+                -0.024668148041620645,
+                -0.010442610536379002
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0005442459804148205,
+              "gained_hits": 6,
+              "lost_hits": 26,
+              "shared_hits": 405,
+              "shared_higher_rank": 44,
+              "shared_lower_rank": 88,
+              "shared_same_rank": 273,
+              "delta_ndcg@10_from_gains": 0.0025716417104716927,
+              "delta_ndcg@10_from_losses": -0.011500904282069374,
+              "delta_ndcg@10_from_shared_hits": -0.008608162298743283
+            },
+            "gbdt_minus_gbdt_without_tree_features": {
+              "delta_ndcg@10": -0.0038782972365648803,
+              "ci95": [
+                -0.01623916219934477,
+                0.00851838797398143
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.00012035676260680709,
+              "gained_hits": 28,
+              "lost_hits": 33,
+              "shared_hits": 408,
+              "shared_higher_rank": 98,
+              "shared_lower_rank": 114,
+              "shared_same_rank": 196,
+              "delta_ndcg@10_from_gains": 0.014700972935516485,
+              "delta_ndcg@10_from_losses": -0.016269507350523855,
+              "delta_ndcg@10_from_shared_hits": -0.002309762821557509
+            },
+            "gbdt_t5_minus_gbdt": {
+              "delta_ndcg@10": -0.008714541947759703,
+              "ci95": [
+                -0.02005794064842789,
+                0.0022621723422965416
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.00027044189561978424,
+              "gained_hits": 23,
+              "lost_hits": 24,
+              "shared_hits": 412,
+              "shared_higher_rank": 89,
+              "shared_lower_rank": 109,
+              "shared_same_rank": 214,
+              "delta_ndcg@10_from_gains": 0.010602361444106879,
+              "delta_ndcg@10_from_losses": -0.011681826176208701,
+              "delta_ndcg@10_from_shared_hits": -0.007635077215657883
+            }
+          }
+        },
+        "unseen_adjacent_same_timestamp": {
+          "users": 8488,
+          "metrics": {
+            "catalog": {
+              "recall@5": 0.03581526861451461,
+              "ndcg@5": 0.022694209146901245,
+              "recall@10": 0.061262959472196045,
+              "ndcg@10": 0.030828315494539026,
+              "hits@10": 520,
+              "hit_counts_by_rank": [
+                86,
+                56,
+                53,
+                60,
+                49,
+                42,
+                50,
+                45,
+                32,
+                47
+              ],
+              "rank1_direct_support": 0.8543826578699341,
+              "top10_direct_support": 0.7821041470311028
+            },
+            "flat": {
+              "recall@5": 0.027214891611687088,
+              "ndcg@5": 0.017127671423462765,
+              "recall@10": 0.049835061262959474,
+              "ndcg@10": 0.024395851122100177,
+              "hits@10": 423,
+              "hit_counts_by_rank": [
+                61,
+                49,
+                41,
+                46,
+                34,
+                42,
+                44,
+                34,
+                44,
+                28
+              ],
+              "rank1_direct_support": 1.0,
+              "top10_direct_support": 0.9952874646559849
+            },
+            "tree": {
+              "recall@5": 0.02992459943449576,
+              "ndcg@5": 0.01796131384796561,
+              "recall@10": 0.05419415645617342,
+              "ndcg@10": 0.025732493784565998,
+              "hits@10": 460,
+              "hit_counts_by_rank": [
+                54,
+                50,
+                63,
+                40,
+                47,
+                44,
+                41,
+                46,
+                36,
+                39
+              ],
+              "rank1_direct_support": 0.9968190386427899,
+              "top10_direct_support": 0.9810791705937795
+            },
+            "native": {
+              "recall@5": 0.02792177191328935,
+              "ndcg@5": 0.01778247727100188,
+              "recall@10": 0.05289820923656927,
+              "ndcg@10": 0.02576027247128245,
+              "hits@10": 449,
+              "hit_counts_by_rank": [
+                68,
+                42,
+                46,
+                48,
+                33,
+                40,
+                41,
+                56,
+                38,
+                37
+              ]
+            },
+            "gbdt_without_tree_features": {
+              "recall@5": 0.04088124410933082,
+              "ndcg@5": 0.02509806916264397,
+              "recall@10": 0.066564561734213,
+              "ndcg@10": 0.03331511634713193,
+              "hits@10": 565,
+              "hit_counts_by_rank": [
+                82,
+                67,
+                80,
+                71,
+                47,
+                42,
+                47,
+                48,
+                47,
+                34
+              ]
+            },
+            "gbdt": {
+              "recall@5": 0.04241281809613572,
+              "ndcg@5": 0.025990560797835068,
+              "recall@10": 0.06962770970782281,
+              "ndcg@10": 0.03476563473860927,
+              "hits@10": 591,
+              "hit_counts_by_rank": [
+                80,
+                85,
+                78,
+                62,
+                55,
+                60,
+                43,
+                46,
+                47,
+                35
+              ]
+            },
+            "gbdt_t5": {
+              "recall@5": 0.043001885014137604,
+              "ndcg@5": 0.0264015119309095,
+              "recall@10": 0.07186616399622997,
+              "ndcg@10": 0.0356972020421358,
+              "hits@10": 610,
+              "hit_counts_by_rank": [
+                83,
+                87,
+                70,
+                65,
+                60,
+                61,
+                50,
+                44,
+                51,
+                39
+              ]
+            }
+          },
+          "comparisons": {
+            "catalog_minus_native": {
+              "delta_ndcg@10": 0.005068043023256574,
+              "ci95": [
+                0.0043160167893675026,
+                0.00585181183739001
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.0019236036838260432,
+              "gained_hits": 71,
+              "lost_hits": 0,
+              "shared_hits": 449,
+              "shared_higher_rank": 242,
+              "shared_lower_rank": 0,
+              "shared_same_rank": 207,
+              "delta_ndcg@10_from_gains": 0.002522957973680657,
+              "delta_ndcg@10_from_losses": 0.0,
+              "delta_ndcg@10_from_shared_hits": 0.002545085049575918
+            },
+            "flat_minus_catalog": {
+              "delta_ndcg@10": -0.006432464372438849,
+              "ci95": [
+                -0.008867251961467858,
+                -0.004027862431632035
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.002441477332793496,
+              "gained_hits": 166,
+              "lost_hits": 263,
+              "shared_hits": 257,
+              "shared_higher_rank": 78,
+              "shared_lower_rank": 125,
+              "shared_same_rank": 54,
+              "delta_ndcg@10_from_gains": 0.008035064443807525,
+              "delta_ndcg@10_from_losses": -0.013303333758995454,
+              "delta_ndcg@10_from_shared_hits": -0.0011641950572509187
+            },
+            "tree_minus_catalog": {
+              "delta_ndcg@10": -0.005095821709973031,
+              "ci95": [
+                -0.007350559461670727,
+                -0.002815478478617837
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0019341472375911592,
+              "gained_hits": 168,
+              "lost_hits": 228,
+              "shared_hits": 292,
+              "shared_higher_rank": 89,
+              "shared_lower_rank": 140,
+              "shared_same_rank": 63,
+              "delta_ndcg@10_from_gains": 0.007773624573811481,
+              "delta_ndcg@10_from_losses": -0.010950843899017309,
+              "delta_ndcg@10_from_shared_hits": -0.0019186023847672044
+            },
+            "tree_minus_flat": {
+              "delta_ndcg@10": 0.0013366426624658158,
+              "ci95": [
+                0.000378478196456051,
+                0.002305375656109949
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.0005073300952023362,
+              "gained_hits": 71,
+              "lost_hits": 34,
+              "shared_hits": 389,
+              "shared_higher_rank": 90,
+              "shared_lower_rank": 119,
+              "shared_same_rank": 180,
+              "delta_ndcg@10_from_gains": 0.002999896826108925,
+              "delta_ndcg@10_from_losses": -0.001253265274310009,
+              "delta_ndcg@10_from_shared_hits": -0.00040998888933309964
+            },
+            "gbdt_minus_gbdt_without_tree_features": {
+              "delta_ndcg@10": 0.0014505183914773243,
+              "ci95": [
+                6.921311505160608e-05,
+                0.002860507281808261
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.0005505522562652385,
+              "gained_hits": 97,
+              "lost_hits": 71,
+              "shared_hits": 494,
+              "shared_higher_rank": 175,
+              "shared_lower_rank": 148,
+              "shared_same_rank": 171,
+              "delta_ndcg@10_from_gains": 0.003978383506013728,
+              "delta_ndcg@10_from_losses": -0.0027854480210613903,
+              "delta_ndcg@10_from_shared_hits": 0.00025758290652498666
+            },
+            "gbdt_t5_minus_gbdt": {
+              "delta_ndcg@10": 0.0009315673035265289,
+              "ci95": [
+                -0.00017503802048462905,
+                0.0020476046547011997
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.0003535815083992835,
+              "gained_hits": 71,
+              "lost_hits": 52,
+              "shared_hits": 539,
+              "shared_higher_rank": 183,
+              "shared_lower_rank": 131,
+              "shared_same_rank": 225,
+              "delta_ndcg@10_from_gains": 0.002649038213193856,
+              "delta_ndcg@10_from_losses": -0.0022337073645318046,
+              "delta_ndcg@10_from_shared_hits": 0.0005162364548644779
+            }
+          }
+        },
+        "unseen_adjacent_strict_timestamp": {
+          "users": 11950,
+          "metrics": {
+            "catalog": {
+              "recall@5": 0.026527196652719666,
+              "ndcg@5": 0.017063004529836445,
+              "recall@10": 0.043598326359832636,
+              "ndcg@10": 0.022518287449662337,
+              "hits@10": 521,
+              "hit_counts_by_rank": [
+                91,
+                70,
+                54,
+                52,
+                50,
+                44,
+                38,
+                41,
+                42,
+                39
+              ],
+              "rank1_direct_support": 0.8467782426778243,
+              "top10_direct_support": 0.7763012552301255
+            },
+            "flat": {
+              "recall@5": 0.020418410041841004,
+              "ndcg@5": 0.012201553995689151,
+              "recall@10": 0.036569037656903766,
+              "ndcg@10": 0.017376159639562298,
+              "hits@10": 437,
+              "hit_counts_by_rank": [
+                50,
+                53,
+                49,
+                52,
+                40,
+                41,
+                43,
+                35,
+                39,
+                35
+              ],
+              "rank1_direct_support": 1.0,
+              "top10_direct_support": 0.9944351464435146
+            },
+            "tree": {
+              "recall@5": 0.02309623430962343,
+              "ndcg@5": 0.01367569923767049,
+              "recall@10": 0.0400836820083682,
+              "ndcg@10": 0.019169957760093507,
+              "hits@10": 479,
+              "hit_counts_by_rank": [
+                57,
+                55,
+                48,
+                65,
+                51,
+                51,
+                46,
+                42,
+                34,
+                30
+              ],
+              "rank1_direct_support": 0.9954811715481171,
+              "top10_direct_support": 0.9797071129707113
+            },
+            "native": {
+              "recall@5": 0.02200836820083682,
+              "ndcg@5": 0.013730853390829405,
+              "recall@10": 0.03790794979079498,
+              "ndcg@10": 0.018834310590151882,
+              "hits@10": 453,
+              "hit_counts_by_rank": [
+                67,
+                57,
+                51,
+                36,
+                52,
+                42,
+                41,
+                36,
+                40,
+                31
+              ]
+            },
+            "gbdt_without_tree_features": {
+              "recall@5": 0.025355648535564854,
+              "ndcg@5": 0.015094883256745706,
+              "recall@10": 0.044602510460251044,
+              "ndcg@10": 0.02125663595751312,
+              "hits@10": 533,
+              "hit_counts_by_rank": [
+                62,
+                64,
+                61,
+                60,
+                56,
+                51,
+                41,
+                51,
+                47,
+                40
+              ]
+            },
+            "gbdt": {
+              "recall@5": 0.027364016736401674,
+              "ndcg@5": 0.01628745888035818,
+              "recall@10": 0.04502092050209205,
+              "ndcg@10": 0.022002453545410753,
+              "hits@10": 538,
+              "hit_counts_by_rank": [
+                65,
+                73,
+                70,
+                58,
+                61,
+                51,
+                54,
+                40,
+                36,
+                30
+              ]
+            },
+            "gbdt_t5": {
+              "recall@5": 0.029205020920502093,
+              "ndcg@5": 0.017990199728195183,
+              "recall@10": 0.04811715481171548,
+              "ndcg@10": 0.024108271554670147,
+              "hits@10": 575,
+              "hit_counts_by_rank": [
+                79,
+                87,
+                67,
+                62,
+                54,
+                56,
+                53,
+                44,
+                43,
+                30
+              ]
+            }
+          },
+          "comparisons": {
+            "catalog_minus_native": {
+              "delta_ndcg@10": 0.0036839768595104527,
+              "ci95": [
+                0.0031321676772305238,
+                0.004265152548659811
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.001968587554046859,
+              "gained_hits": 68,
+              "lost_hits": 0,
+              "shared_hits": 453,
+              "shared_higher_rank": 218,
+              "shared_lower_rank": 0,
+              "shared_same_rank": 235,
+              "delta_ndcg@10_from_gains": 0.0017327240472869343,
+              "delta_ndcg@10_from_losses": 0.0,
+              "delta_ndcg@10_from_shared_hits": 0.0019512528122235186
+            },
+            "flat_minus_catalog": {
+              "delta_ndcg@10": -0.005142127810100039,
+              "ci95": [
+                -0.0070212050019551305,
+                -0.003318214709055706
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0027477720936679097,
+              "gained_hits": 180,
+              "lost_hits": 264,
+              "shared_hits": 257,
+              "shared_higher_rank": 96,
+              "shared_lower_rank": 119,
+              "shared_same_rank": 42,
+              "delta_ndcg@10_from_gains": 0.006226165572307745,
+              "delta_ndcg@10_from_losses": -0.010216796176342394,
+              "delta_ndcg@10_from_shared_hits": -0.0011514972060653896
+            },
+            "tree_minus_catalog": {
+              "delta_ndcg@10": -0.003348329689568829,
+              "ci95": [
+                -0.0051064427745848556,
+                -0.0015322202315934898
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0017892295215466397,
+              "gained_hits": 180,
+              "lost_hits": 222,
+              "shared_hits": 299,
+              "shared_higher_rank": 102,
+              "shared_lower_rank": 144,
+              "shared_same_rank": 53,
+              "delta_ndcg@10_from_gains": 0.0064062765461849434,
+              "delta_ndcg@10_from_losses": -0.008225946424119316,
+              "delta_ndcg@10_from_shared_hits": -0.0015286598116344555
+            },
+            "tree_minus_flat": {
+              "delta_ndcg@10": 0.0017937981205312103,
+              "ci95": [
+                0.0010317840715229553,
+                0.0025691965932567165
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.0009585425721212701,
+              "gained_hits": 88,
+              "lost_hits": 46,
+              "shared_hits": 391,
+              "shared_higher_rank": 104,
+              "shared_lower_rank": 105,
+              "shared_same_rank": 182,
+              "delta_ndcg@10_from_gains": 0.002655766878227233,
+              "delta_ndcg@10_from_losses": -0.0012149257164853068,
+              "delta_ndcg@10_from_shared_hits": 0.0003529569587892838
+            },
+            "gbdt_minus_gbdt_without_tree_features": {
+              "delta_ndcg@10": 0.0007458175878976305,
+              "ci95": [
+                -0.0003791859016345301,
+                0.001846117778858658
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.0003985386654463482,
+              "gained_hits": 108,
+              "lost_hits": 103,
+              "shared_hits": 430,
+              "shared_higher_rank": 177,
+              "shared_lower_rank": 135,
+              "shared_same_rank": 118,
+              "delta_ndcg@10_from_gains": 0.0033054015521755045,
+              "delta_ndcg@10_from_losses": -0.0030790915768505595,
+              "delta_ndcg@10_from_shared_hits": 0.0005195076125726848
+            },
+            "gbdt_t5_minus_gbdt": {
+              "delta_ndcg@10": 0.002105818009259393,
+              "ci95": [
+                0.0012885400923516237,
+                0.002932074981156644
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.0011252750172449915,
+              "gained_hits": 78,
+              "lost_hits": 41,
+              "shared_hits": 497,
+              "shared_higher_rank": 201,
+              "shared_lower_rank": 116,
+              "shared_same_rank": 180,
+              "delta_ndcg@10_from_gains": 0.0021112415304326134,
+              "delta_ndcg@10_from_losses": -0.0011123613644916115,
+              "delta_ndcg@10_from_shared_hits": 0.0011069378433183911
+            }
+          }
+        },
+        "direct_support": {
+          "users": 9908,
+          "metrics": {
+            "catalog": {
+              "recall@5": 0.11536132418247881,
+              "ndcg@5": 0.07587165433727688,
+              "recall@10": 0.17783609204683085,
+              "ndcg@10": 0.0959340119111344,
+              "hits@10": 1762,
+              "hit_counts_by_rank": [
+                359,
+                247,
+                181,
+                198,
+                158,
+                135,
+                144,
+                123,
+                97,
+                120
+              ],
+              "rank1_direct_support": 0.922486879289463,
+              "top10_direct_support": 0.8745660072668551
+            },
+            "flat": {
+              "recall@5": 0.1626968106580541,
+              "ndcg@5": 0.1168241052863023,
+              "recall@10": 0.22749293500201856,
+              "ndcg@10": 0.1376881010980036,
+              "hits@10": 2254,
+              "hit_counts_by_rank": [
+                687,
+                324,
+                215,
+                211,
+                175,
+                151,
+                140,
+                119,
+                139,
+                93
+              ],
+              "rank1_direct_support": 1.0,
+              "top10_direct_support": 0.9976180863948324
+            },
+            "tree": {
+              "recall@5": 0.16027452563584982,
+              "ndcg@5": 0.11295996686870977,
+              "recall@10": 0.22739200645942673,
+              "ndcg@10": 0.13459097314891005,
+              "hits@10": 2253,
+              "hit_counts_by_rank": [
+                628,
+                342,
+                245,
+                197,
+                176,
+                150,
+                151,
+                150,
+                115,
+                99
+              ],
+              "rank1_direct_support": 0.9957610012111425,
+              "top10_direct_support": 0.9879693177230521
+            },
+            "native": {
+              "recall@5": 0.09426725878078321,
+              "ndcg@5": 0.06100378322556162,
+              "recall@10": 0.15613645538958418,
+              "ndcg@10": 0.08086151531725094,
+              "hits@10": 1547,
+              "hit_counts_by_rank": [
+                271,
+                207,
+                175,
+                151,
+                130,
+                138,
+                126,
+                134,
+                98,
+                117
+              ]
+            },
+            "gbdt_without_tree_features": {
+              "recall@5": 0.1826806620912394,
+              "ndcg@5": 0.1317722200652405,
+              "recall@10": 0.2470730722648365,
+              "ndcg@10": 0.1524597961566709,
+              "hits@10": 2448,
+              "hit_counts_by_rank": [
+                776,
+                357,
+                285,
+                233,
+                159,
+                146,
+                129,
+                135,
+                123,
+                105
+              ]
+            },
+            "gbdt": {
+              "recall@5": 0.18661687525232135,
+              "ndcg@5": 0.13521831336592063,
+              "recall@10": 0.2509083568833266,
+              "ndcg@10": 0.15602703494925071,
+              "hits@10": 2486,
+              "hit_counts_by_rank": [
+                799,
+                384,
+                281,
+                206,
+                179,
+                161,
+                142,
+                136,
+                113,
+                85
+              ]
+            },
+            "gbdt_t5": {
+              "recall@5": 0.1869196608800969,
+              "ndcg@5": 0.13462010888152928,
+              "recall@10": 0.2538352846184901,
+              "ndcg@10": 0.15622158165692532,
+              "hits@10": 2515,
+              "hit_counts_by_rank": [
+                780,
+                408,
+                268,
+                210,
+                186,
+                164,
+                152,
+                119,
+                125,
+                103
+              ]
+            }
+          },
+          "comparisons": {
+            "catalog_minus_native": {
+              "delta_ndcg@10": 0.015072496593883484,
+              "ci95": [
+                0.013845162755505762,
+                0.016314034517223745
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.006677918716281248,
+              "gained_hits": 215,
+              "lost_hits": 0,
+              "shared_hits": 1547,
+              "shared_higher_rank": 755,
+              "shared_lower_rank": 0,
+              "shared_same_rank": 792,
+              "delta_ndcg@10_from_gains": 0.00683996051977664,
+              "delta_ndcg@10_from_losses": 0.0,
+              "delta_ndcg@10_from_shared_hits": 0.008232536074106843
+            },
+            "flat_minus_catalog": {
+              "delta_ndcg@10": 0.04175408918686919,
+              "ci95": [
+                0.0371728717586992,
+                0.04636366921445533
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.01849928523290703,
+              "gained_hits": 947,
+              "lost_hits": 455,
+              "shared_hits": 1307,
+              "shared_higher_rank": 611,
+              "shared_lower_rank": 370,
+              "shared_same_rank": 326,
+              "delta_ndcg@10_from_gains": 0.0496098989685634,
+              "delta_ndcg@10_from_losses": -0.019887551893637553,
+              "delta_ndcg@10_from_shared_hits": 0.01203174211194334
+            },
+            "tree_minus_catalog": {
+              "delta_ndcg@10": 0.03865696123777565,
+              "ci95": [
+                0.034235120557987726,
+                0.042985785088696535
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.017127092605816803,
+              "gained_hits": 890,
+              "lost_hits": 399,
+              "shared_hits": 1363,
+              "shared_higher_rank": 621,
+              "shared_lower_rank": 403,
+              "shared_same_rank": 339,
+              "delta_ndcg@10_from_gains": 0.045983156618565155,
+              "delta_ndcg@10_from_losses": -0.016831135183709295,
+              "delta_ndcg@10_from_shared_hits": 0.009504939802919794
+            },
+            "tree_minus_flat": {
+              "delta_ndcg@10": -0.0030971279490935315,
+              "ci95": [
+                -0.0046744077085949295,
+                -0.0015053161890789346
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0013721926270902254,
+              "gained_hits": 153,
+              "lost_hits": 154,
+              "shared_hits": 2100,
+              "shared_higher_rank": 287,
+              "shared_lower_rank": 538,
+              "shared_same_rank": 1275,
+              "delta_ndcg@10_from_gains": 0.005427738955226478,
+              "delta_ndcg@10_from_losses": -0.004924554770297294,
+              "delta_ndcg@10_from_shared_hits": -0.0036003121340227157
+            },
+            "gbdt_minus_gbdt_without_tree_features": {
+              "delta_ndcg@10": 0.0035672387925797734,
+              "ci95": [
+                0.0012481151641367478,
+                0.00583127145494376
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.0015804767677360103,
+              "gained_hits": 268,
+              "lost_hits": 230,
+              "shared_hits": 2218,
+              "shared_higher_rank": 605,
+              "shared_lower_rank": 533,
+              "shared_same_rank": 1080,
+              "delta_ndcg@10_from_gains": 0.009598016655964573,
+              "delta_ndcg@10_from_losses": -0.008076070478036271,
+              "delta_ndcg@10_from_shared_hits": 0.0020452926146514705
+            },
+            "gbdt_t5_minus_gbdt": {
+              "delta_ndcg@10": 0.00019454670767461767,
+              "ci95": [
+                -0.0016270912463113387,
+                0.002003123637863162
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 8.619455259312757e-05,
+              "gained_hits": 186,
+              "lost_hits": 157,
+              "shared_hits": 2329,
+              "shared_higher_rank": 564,
+              "shared_lower_rank": 490,
+              "shared_same_rank": 1275,
+              "delta_ndcg@10_from_gains": 0.005992798719953834,
+              "delta_ndcg@10_from_losses": -0.00544361806135726,
+              "delta_ndcg@10_from_shared_hits": -0.0003546339509219561
+            }
+          }
+        },
+        "no_direct_support": {
+          "users": 12455,
+          "metrics": {
+            "catalog": {
+              "recall@5": 0.004496186270574067,
+              "ndcg@5": 0.0027476668151510167,
+              "recall@10": 0.00818948213568848,
+              "ndcg@10": 0.003906342883140467,
+              "hits@10": 102,
+              "hit_counts_by_rank": [
+                14,
+                9,
+                13,
+                7,
+                13,
+                3,
+                11,
+                11,
+                13,
+                8
+              ],
+              "rank1_direct_support": 0.8063428342031312,
+              "top10_direct_support": 0.7219349658771578
+            },
+            "flat": {
+              "recall@5": 8.028904054596547e-05,
+              "ndcg@5": 3.457860763335151e-05,
+              "recall@10": 8.028904054596547e-05,
+              "ndcg@10": 3.457860763335151e-05,
+              "hits@10": 1,
+              "hit_counts_by_rank": [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "rank1_direct_support": 1.0,
+              "top10_direct_support": 0.9928301886792453
+            },
+            "tree": {
+              "recall@5": 0.0010437575270975511,
+              "ndcg@5": 0.0005024271260506201,
+              "recall@10": 0.0017663588920112405,
+              "ndcg@10": 0.0007292086408972859,
+              "hits@10": 22,
+              "hit_counts_by_rank": [
+                0,
+                3,
+                4,
+                1,
+                5,
+                2,
+                0,
+                2,
+                3,
+                2
+              ],
+              "rank1_direct_support": 0.9948615014050582,
+              "top10_direct_support": 0.9745162585307106
+            },
+            "native": {
+              "recall@5": 0.0031312725812926534,
+              "ndcg@5": 0.00186895710285098,
+              "recall@10": 0.007145724608590928,
+              "ndcg@10": 0.0031321361542713394,
+              "hits@10": 89,
+              "hit_counts_by_rank": [
+                8,
+                7,
+                12,
+                5,
+                7,
+                8,
+                6,
+                9,
+                20,
+                7
+              ]
+            },
+            "gbdt_without_tree_features": {
+              "recall@5": 0.002569249297470895,
+              "ndcg@5": 0.0015136989651879083,
+              "recall@10": 0.00409474106784424,
+              "ndcg@10": 0.0020009299725538845,
+              "hits@10": 51,
+              "hit_counts_by_rank": [
+                5,
+                10,
+                7,
+                4,
+                6,
+                3,
+                5,
+                4,
+                4,
+                3
+              ]
+            },
+            "gbdt": {
+              "recall@5": 0.0028101164191087916,
+              "ndcg@5": 0.001599885429978837,
+              "recall@10": 0.004737053392211963,
+              "ndcg@10": 0.0022093080050906377,
+              "hits@10": 59,
+              "hit_counts_by_rank": [
+                5,
+                9,
+                8,
+                5,
+                8,
+                3,
+                7,
+                4,
+                3,
+                7
+              ]
+            },
+            "gbdt_t5": {
+              "recall@5": 0.0022480931352870334,
+              "ndcg@5": 0.0013101208743318664,
+              "recall@10": 0.004817342432757929,
+              "ndcg@10": 0.0021435278833580322,
+              "hits@10": 60,
+              "hit_counts_by_rank": [
+                4,
+                8,
+                8,
+                4,
+                4,
+                8,
+                7,
+                8,
+                6,
+                3
+              ]
+            }
+          },
+          "comparisons": {
+            "catalog_minus_native": {
+              "delta_ndcg@10": 0.0007742067288691274,
+              "ci95": [
+                0.00052755004053434,
+                0.0010514460934360112
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.0004311919155777392,
+              "gained_hits": 13,
+              "lost_hits": 0,
+              "shared_hits": 89,
+              "shared_higher_rank": 48,
+              "shared_lower_rank": 0,
+              "shared_same_rank": 41,
+              "delta_ndcg@10_from_gains": 0.0003086365828447089,
+              "delta_ndcg@10_from_losses": 0.0,
+              "delta_ndcg@10_from_shared_hits": 0.0004655701460244187
+            },
+            "flat_minus_catalog": {
+              "delta_ndcg@10": -0.0038717642755071156,
+              "ci95": [
+                -0.004740184439824636,
+                -0.0030431840079173786
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.002156366500533968,
+              "gained_hits": 1,
+              "lost_hits": 102,
+              "shared_hits": 0,
+              "shared_higher_rank": 0,
+              "shared_lower_rank": 0,
+              "shared_same_rank": 0,
+              "delta_ndcg@10_from_gains": 3.457860763335151e-05,
+              "delta_ndcg@10_from_losses": -0.003906342883140467,
+              "delta_ndcg@10_from_shared_hits": 0.0
+            },
+            "tree_minus_catalog": {
+              "delta_ndcg@10": -0.003177134242243181,
+              "ci95": [
+                -0.003962158284929182,
+                -0.002430195976696338
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -0.0017694945663434612,
+              "gained_hits": 6,
+              "lost_hits": 86,
+              "shared_hits": 16,
+              "shared_higher_rank": 0,
+              "shared_lower_rank": 11,
+              "shared_same_rank": 5,
+              "delta_ndcg@10_from_gains": 0.00017074141102536527,
+              "delta_ndcg@10_from_losses": -0.0029916267642553307,
+              "delta_ndcg@10_from_shared_hits": -0.0003562488890132157
+            },
+            "tree_minus_flat": {
+              "delta_ndcg@10": 0.0006946300332639344,
+              "ci95": [
+                0.0004188949817793801,
+                0.0010208228460675706
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.00038687193419050675,
+              "gained_hits": 21,
+              "lost_hits": 0,
+              "shared_hits": 1,
+              "shared_higher_rank": 1,
+              "shared_lower_rank": 0,
+              "shared_same_rank": 0,
+              "delta_ndcg@10_from_gains": 0.0006785518963311313,
+              "delta_ndcg@10_from_losses": 0.0,
+              "delta_ndcg@10_from_shared_hits": 1.607813693280325e-05
+            },
+            "gbdt_minus_gbdt_without_tree_features": {
+              "delta_ndcg@10": 0.0002083780325367528,
+              "ci95": [
+                -8.435570723119836e-05,
+                0.000504154868568986
+              ],
+              "contribution_to_all_user_delta_ndcg@10": 0.00011605546640635229,
+              "gained_hits": 14,
+              "lost_hits": 6,
+              "shared_hits": 45,
+              "shared_higher_rank": 15,
+              "shared_lower_rank": 12,
+              "shared_same_rank": 18,
+              "delta_ndcg@10_from_gains": 0.00039001095769169807,
+              "delta_ndcg@10_from_losses": -0.00016862674815316882,
+              "delta_ndcg@10_from_shared_hits": -1.3006177001776534e-05
+            },
+            "gbdt_t5_minus_gbdt": {
+              "delta_ndcg@10": -6.57801217326053e-05,
+              "ci95": [
+                -0.00025308929649965677,
+                0.0001212816771982706
+              ],
+              "contribution_to_all_user_delta_ndcg@10": -3.663602451279341e-05,
+              "gained_hits": 4,
+              "lost_hits": 3,
+              "shared_hits": 56,
+              "shared_higher_rank": 17,
+              "shared_lower_rank": 20,
+              "shared_same_rank": 19,
+              "delta_ndcg@10_from_gains": 0.0001011077618707319,
+              "delta_ndcg@10_from_losses": -7.058688464871594e-05,
+              "delta_ndcg@10_from_shared_hits": -9.630099895462126e-05
+            }
+          }
+        }
+      },
+      "oracle_bounds": {
+        "catalog_or_flat": {
+          "ndcg@10": 0.07622542483995083,
+          "hits@10": 2812
+        },
+        "catalog_or_flat_or_tree": {
+          "ndcg@10": 0.07846424525255588,
+          "hits@10": 2895
+        }
+      },
+      "native_top10_postfilter": {
+        "invalid_count": 276,
+        "users_with_invalid": 188,
+        "recent_history_count": 31594,
+        "users_with_recent_history": 17363,
+        "rank1_recent_history_count": 5480,
+        "target_in_recent_history": 0,
+        "drop_invalid": {
+          "ndcg@10": 0.0375759579689897,
+          "hits@10": 1636
+        },
+        "drop_history": {
+          "ndcg@10": 0.041460682183053765,
+          "hits@10": 1636
+        },
+        "drop_both": {
+          "ndcg@10": 0.04147714050689784,
+          "hits@10": 1636
+        }
+      }
+    }
+  }
+}

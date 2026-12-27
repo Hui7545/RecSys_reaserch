@@ -1,0 +1,163 @@
+{
+  "initial_sha256": "87e3413fa583151e7e52ddcd7564a938aa180cb5c3a6280e256013fbd305bb9c",
+  "reverse_sha256": "aa744ca0fb345bbebcf6e716266e0f7c8db791d6acf84b376345a4bf8e231e59",
+  "entropy_bits": 9.395084244373864,
+  "graph_seed": 42,
+  "source_sha256": "2065e82b8a38e9749c5f3fbc5ecd0c9400a5c606f854af31911a31bf3faefe5e",
+  "split": {
+    "users": 22363,
+    "items": 12101,
+    "interactions": 198502,
+    "train_interactions": 153776,
+    "validation_targets": 22363,
+    "test_targets": 22363,
+    "train_catalog_size": 12068,
+    "train_adjacent_pairs": 131413,
+    "undirected_edges": 111649,
+    "undirected_weight": 131413,
+    "holdout_per_user": 2
+  },
+  "dataset": "Amazon Reviews 2014 Beauty 5-core",
+  "encoder": "sentence-transformers/sentence-t5-base",
+  "settings": {
+    "seed": 42,
+    "rank": 4,
+    "sweeps": 4,
+    "lbfgs_maxiter": 35,
+    "bucket_prior_mass": 50.0,
+    "same_day_weight": 0.5,
+    "ridge": 0.0003,
+    "strong_reverse_min_events": 2
+  },
+  "data_sha256": {
+    "items.json": "9dc382bb37fe5ca4801c8ddba77c9317a441ddec5be22bf06970fdef6b46afdf",
+    "Beauty.inter.json": "ee5a1dbca3c8fb7651322f5b04f7a3965da655d01f6e80d366e4d60ac116b08c",
+    "all_seqs.json": "63aae9eebdca932c8b379ca3aafe7a5e2e7303ea08a8032973c32b772d880c45",
+    "id_mapping.json": "4d88fede709699e3415962419728b07dc8600140ebc000484dd371c81f66a0be"
+  },
+  "method": "source_blind",
+  "rank": 0,
+  "cross": {
+    "events": 108450,
+    "same_day": 43894,
+    "later_day": 64556,
+    "unique_edges": 100924,
+    "weighted_overlap_rewired": 0.09918153127637191,
+    "event_endpoint_pair_unchanged_rewired": 0.04464730290456431
+  },
+  "protection": {
+    "cold_items": 33,
+    "locked_items_including_cold": 2220,
+    "strong_reverse_edges": 1382,
+    "strong_reverse_events": 6606,
+    "locked_reverse_edges": 1372,
+    "locked_reverse_events": 6576,
+    "initial_reverse_rule_events": 10937
+  },
+  "trace": [
+    {
+      "sweep": 1,
+      "fit": {
+        "before": 6.815047533575,
+        "after": 6.776104220844095,
+        "iterations": 35,
+        "converged": false,
+        "status": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+      },
+      "before_assignment": {
+        "bucket_nll_nats": 4.411304538383108,
+        "leaf_nll_nats": 2.3640933756279447,
+        "objective_nats": 6.7761042208440845
+      },
+      "after_assignment": {
+        "bucket_nll_nats": 4.411304538383108,
+        "leaf_nll_nats": 2.2951941231379163,
+        "objective_nats": 6.7072049683540556
+      },
+      "moved_item_assignments": 8467,
+      "assignment_gain_nats": 0.06889925249002846
+    },
+    {
+      "sweep": 2,
+      "fit": {
+        "before": 6.707204968354066,
+        "after": 6.668314857579395,
+        "iterations": 35,
+        "converged": false,
+        "status": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+      },
+      "before_assignment": {
+        "bucket_nll_nats": 4.411304538383108,
+        "leaf_nll_nats": 2.254541871462424,
+        "objective_nats": 6.668314857579382
+      },
+      "after_assignment": {
+        "bucket_nll_nats": 4.411304538383108,
+        "leaf_nll_nats": 2.254400549455786,
+        "objective_nats": 6.668173535572745
+      },
+      "moved_item_assignments": 940,
+      "assignment_gain_nats": 0.0001413220066379977
+    },
+    {
+      "sweep": 3,
+      "fit": {
+        "before": 6.668173535572757,
+        "after": 6.668021534439476,
+        "iterations": 35,
+        "converged": false,
+        "status": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+      },
+      "before_assignment": {
+        "bucket_nll_nats": 4.411304538383108,
+        "leaf_nll_nats": 2.2542966727086555,
+        "objective_nats": 6.668021534439465
+      },
+      "after_assignment": {
+        "bucket_nll_nats": 4.411304538383108,
+        "leaf_nll_nats": 2.2542779603564465,
+        "objective_nats": 6.6680028220872565
+      },
+      "moved_item_assignments": 732,
+      "assignment_gain_nats": 1.871235220905716e-05
+    },
+    {
+      "sweep": 4,
+      "fit": {
+        "before": 6.668002822087267,
+        "after": 6.667934748300483,
+        "iterations": 34,
+        "converged": true,
+        "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+      },
+      "before_assignment": {
+        "bucket_nll_nats": 4.411304538383108,
+        "leaf_nll_nats": 2.2542224045432935,
+        "objective_nats": 6.667934748300472
+      },
+      "after_assignment": {
+        "bucket_nll_nats": 4.411304538383108,
+        "leaf_nll_nats": 2.2542188436130512,
+        "objective_nats": 6.66793118737023
+      },
+      "moved_item_assignments": 473,
+      "assignment_gain_nats": 3.5609302421868134e-06
+    }
+  ],
+  "final_fit": {
+    "before": 6.6679311873702405,
+    "after": 6.667920237243822,
+    "iterations": 32,
+    "converged": true,
+    "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  "final_objective": {
+    "bucket_nll_nats": 4.411304538383108,
+    "leaf_nll_nats": 2.2542282241584095,
+    "objective_nats": 6.667920237243813
+  },
+  "changed_items": 11166,
+  "changed_from_reverse": 8502,
+  "locked_items": 2220,
+  "reverse_rule_events": 7439
+}

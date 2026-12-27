@@ -1,0 +1,208 @@
+{
+  "dataset": "Amazon Reviews 2014 Beauty 5-core",
+  "encoder": "sentence-transformers/sentence-t5-base",
+  "split": {
+    "users": 22363,
+    "items": 12101,
+    "interactions": 198502,
+    "train_interactions": 153776,
+    "validation_targets": 22363,
+    "test_targets": 22363,
+    "train_catalog_size": 12068,
+    "train_adjacent_pairs": 131413,
+    "undirected_edges": 111649,
+    "undirected_weight": 131413,
+    "holdout_per_user": 2
+  },
+  "embedding_shape": [
+    12101,
+    768
+  ],
+  "seed": 42,
+  "prior": {
+    "smoothing": 50.0,
+    "recency": 0.6,
+    "max_lag": 16,
+    "decay": 0.5,
+    "reverse_weight": 0.35
+  },
+  "top_k": 20,
+  "max_history": 20,
+  "rounds": 5,
+  "trials": 8,
+  "crossfit": [
+    {
+      "fold": 0,
+      "queries": 43368,
+      "fit_users": 14908,
+      "mean_top20_direct_mass": 0.1416041217366325,
+      "teacher_target_coverage": 0.18887197933960523,
+      "shuffled_target_coverage": 0.00666389964951116
+    },
+    {
+      "fold": 1,
+      "queries": 43347,
+      "fit_users": 14909,
+      "mean_top20_direct_mass": 0.14115371670691082,
+      "teacher_target_coverage": 0.18707176967264172,
+      "shuffled_target_coverage": 0.007428426419360048
+    },
+    {
+      "fold": 2,
+      "queries": 44698,
+      "fit_users": 14909,
+      "mean_top20_direct_mass": 0.14093023131341378,
+      "teacher_target_coverage": 0.1903664593494116,
+      "shuffled_target_coverage": 0.00774083851626471
+    }
+  ],
+  "leaf_order": "catalog_index",
+  "initial_sha256": "0fd628bf5c2998f81dc9a12527c8a5fd171d2488928b44abf1cd9d65525ec52f",
+  "data_sha256": "ee5a1dbca3c8fb7651322f5b04f7a3965da655d01f6e80d366e4d60ac116b08c",
+  "method": "window",
+  "mix": 0.25,
+  "history": [
+    {
+      "entropy_bits": 9.71428118023943
+    },
+    {
+      "epoch": 1,
+      "moves": [
+        {
+          "depth": 4,
+          "swaps": 2917,
+          "gain_bits": 0.03452845356628172
+        },
+        {
+          "depth": 3,
+          "swaps": 369,
+          "gain_bits": 0.01956365902100905
+        },
+        {
+          "depth": 2,
+          "swaps": 45,
+          "gain_bits": 0.016607445448777677
+        },
+        {
+          "depth": 1,
+          "swaps": 13,
+          "gain_bits": 0.041476283734918656
+        }
+      ],
+      "entropy_bits": 9.602105338468526
+    },
+    {
+      "epoch": 2,
+      "moves": [
+        {
+          "depth": 4,
+          "swaps": 1715,
+          "gain_bits": 0.018200129089548222
+        },
+        {
+          "depth": 3,
+          "swaps": 198,
+          "gain_bits": 0.010920945812116625
+        },
+        {
+          "depth": 2,
+          "swaps": 36,
+          "gain_bits": 0.0198538391335967
+        },
+        {
+          "depth": 1,
+          "swaps": 7,
+          "gain_bits": 0.0207793473157315
+        }
+      ],
+      "entropy_bits": 9.532351077117482
+    },
+    {
+      "epoch": 3,
+      "moves": [
+        {
+          "depth": 4,
+          "swaps": 1128,
+          "gain_bits": 0.009083062239538062
+        },
+        {
+          "depth": 3,
+          "swaps": 169,
+          "gain_bits": 0.005687844865729888
+        },
+        {
+          "depth": 2,
+          "swaps": 18,
+          "gain_bits": 0.00301857320107814
+        },
+        {
+          "depth": 1,
+          "swaps": 4,
+          "gain_bits": 0.012346842895060911
+        }
+      ],
+      "entropy_bits": 9.502214753916078
+    },
+    {
+      "epoch": 4,
+      "moves": [
+        {
+          "depth": 4,
+          "swaps": 903,
+          "gain_bits": 0.0059109035850437456
+        },
+        {
+          "depth": 3,
+          "swaps": 150,
+          "gain_bits": 0.004124458750216623
+        },
+        {
+          "depth": 2,
+          "swaps": 27,
+          "gain_bits": 0.0030955302116757867
+        },
+        {
+          "depth": 1,
+          "swaps": 2,
+          "gain_bits": 0.007455328678588946
+        }
+      ],
+      "entropy_bits": 9.481628532690548
+    },
+    {
+      "epoch": 5,
+      "moves": [
+        {
+          "depth": 4,
+          "swaps": 645,
+          "gain_bits": 0.003943467791324008
+        },
+        {
+          "depth": 3,
+          "swaps": 128,
+          "gain_bits": 0.003056822451391614
+        },
+        {
+          "depth": 2,
+          "swaps": 15,
+          "gain_bits": 0.0013786823140346915
+        },
+        {
+          "depth": 1,
+          "swaps": 2,
+          "gain_bits": 0.00117775447562532
+        }
+      ],
+      "entropy_bits": 9.472071805658171
+    }
+  ],
+  "auxiliary_edges": 595946,
+  "adjacent_entropy_bits": 9.399849599292107,
+  "true_teacher_retention_by_depth": [
+    0.5686119885644171,
+    0.394054946852821,
+    0.26587622352188145,
+    0.09724215219105116
+  ],
+  "mean_bucket_text_cosine": 0.874189567563819
+}

@@ -1,0 +1,89 @@
+{
+  "cache_key": {
+    "codebook_sha256": "cd6e3950de2b502877d4c401c1113e6766577955f29964a39487083ffc1ba6ed",
+    "protocol": {
+      "code_sha256": "ad73d7cec4da09c050185d86babf6fc0222a7b590d1f8202591d664974ecab09",
+      "torch_version": "2.8.0+cu126",
+      "numpy_version": "2.2.6",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce GTX 1080 Ti",
+      "deterministic_algorithms": true,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "widths": [
+        6,
+        36,
+        216,
+        1222,
+        46
+      ],
+      "max_history": 20,
+      "train_examples": 131413,
+      "validation_queries": 22363,
+      "test_queries": 22363,
+      "items": 12101,
+      "epochs": 5,
+      "batch_size": 512,
+      "length_bins": [
+        4,
+        8,
+        12,
+        16,
+        20
+      ],
+      "hidden": 64,
+      "embedding_per_digit": 16,
+      "lr": 0.003,
+      "weight_decay": 0.01,
+      "grad_clip": 2.0,
+      "data_sha256": {
+        "items.json": "9dc382bb37fe5ca4801c8ddba77c9317a441ddec5be22bf06970fdef6b46afdf",
+        "Beauty.inter.json": "ee5a1dbca3c8fb7651322f5b04f7a3965da655d01f6e80d366e4d60ac116b08c"
+      },
+      "user_order_sha256": "134de0a3b1a38d16a4db635e36a393d9e71f646c785f9ffaeb8294945575fb35"
+    }
+  },
+  "codebook": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID-CFStudy/prefix/outputs/Beauty/teacher/Beauty.sem_ids",
+  "seed": 44,
+  "trace": [
+    {
+      "epoch": 1,
+      "steps": 260,
+      "prefix_nats": 5.748262405395508,
+      "leaf_nats": 2.3544511795043945,
+      "seconds": 3.4118413645774126
+    },
+    {
+      "epoch": 2,
+      "steps": 260,
+      "prefix_nats": 5.268287181854248,
+      "leaf_nats": 2.281006097793579,
+      "seconds": 3.456617046147585
+    },
+    {
+      "epoch": 3,
+      "steps": 260,
+      "prefix_nats": 5.129103183746338,
+      "leaf_nats": 2.2400245666503906,
+      "seconds": 3.3662559371441603
+    },
+    {
+      "epoch": 4,
+      "steps": 260,
+      "prefix_nats": 5.035538673400879,
+      "leaf_nats": 2.2136332988739014,
+      "seconds": 3.4904852397739887
+    },
+    {
+      "epoch": 5,
+      "steps": 260,
+      "prefix_nats": 4.966595649719238,
+      "leaf_nats": 2.196749448776245,
+      "seconds": 3.4609927721321583
+    }
+  ],
+  "training_steps": 1300
+}

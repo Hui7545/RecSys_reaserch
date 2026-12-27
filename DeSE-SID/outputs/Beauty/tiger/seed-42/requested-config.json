@@ -1,0 +1,53 @@
+{
+  "lr": 0.0003,
+  "weight_decay": 0.05,
+  "epochs": 150,
+  "patience": 20,
+  "warmup_steps": 10000,
+  "scheduler": "cosine",
+  "train_batch_size": 512,
+  "eval_batch_size": 32,
+  "val_eval_user_limit": 0.2,
+  "val_metric": "ndcg@10",
+  "max_item_seq_len": 20,
+  "num_beams": 20,
+  "num_layers": 4,
+  "num_decoder_layers": 4,
+  "d_model": 128,
+  "d_ff": 1024,
+  "num_heads": 6,
+  "d_kv": 64,
+  "dropout_rate": 0.1,
+  "n_user_tokens": 2000,
+  "num_proc": 1,
+  "num_workers": 2,
+  "metadata": "sentence",
+  "deduplicate_on_creation": false,
+  "deduplicate_on_load": false,
+  "val_on_test": false,
+  "metrics": [
+    "recall",
+    "ndcg"
+  ],
+  "topk": [
+    5,
+    10
+  ],
+  "category": "Beauty",
+  "rand_seed": 42,
+  "cache_dir": "/tmp/gris-repro-assets/cache",
+  "run_id": "Beauty-DeSE-SID-TIGER-seed42",
+  "rq_codebook_size": [
+    6,
+    36,
+    216,
+    1265,
+    95
+  ],
+  "rq_n_codebooks": 5,
+  "sem_ids_path": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/Beauty.sem_ids",
+  "log_dir": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/logs",
+  "ckpt_dir": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints",
+  "tensorboard_log_dir": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/tensorboard",
+  "final_metrics_file": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/metrics.json"
+}

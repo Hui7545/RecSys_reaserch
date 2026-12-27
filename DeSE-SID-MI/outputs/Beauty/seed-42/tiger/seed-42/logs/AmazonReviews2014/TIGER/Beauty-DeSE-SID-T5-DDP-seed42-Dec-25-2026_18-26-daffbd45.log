@@ -1,0 +1,294 @@
+Fri 25 Dec 2026 18:26:31 INFO  Device: cuda
+Fri 25 Dec 2026 18:26:31 INFO  Config:
+{
+    "dataset": "AmazonReviews2014",
+    "model": "TIGER",
+    "num_proc": "1",
+    "eval_num_proc": "1",
+    "cache_dir": "/tmp/gris-repro-assets/cache",
+    "log_dir": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID-MI/outputs/Beauty/seed-42/tiger/seed-42/logs",
+    "tensorboard_log_dir": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID-MI/outputs/Beauty/seed-42/tiger/seed-42/tensorboard",
+    "ckpt_dir": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID-MI/outputs/Beauty/seed-42/tiger/seed-42/checkpoints",
+    "run_id": "Beauty-DeSE-SID-T5-DDP-seed42",
+    "rand_seed": "42",
+    "reproducibility": "True",
+    "train_batch_size": "512",
+    "eval_batch_size": "32",
+    "final_metrics_file": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID-MI/outputs/Beauty/seed-42/tiger/seed-42/metrics.json",
+    "num_workers": "2",
+    "lr": "0.0003",
+    "weight_decay": "0.05",
+    "scheduler": "cosine",
+    "warmup_steps": "10000",
+    "steps": "None",
+    "epochs": "150",
+    "max_grad_norm": "1.0",
+    "eval_interval": "1",
+    "patience": "20",
+    "val_eval_user_limit": "0.2",
+    "val_on_test": "False",
+    "topk": "[5, 10]",
+    "metrics": "['recall', 'ndcg']",
+    "val_metric": "ndcg@10",
+    "category": "Beauty",
+    "metadata": "sentence",
+    "split": "leave_one_out",
+    "sent_emb_model": "sentence-transformers/sentence-t5-base",
+    "sent_emb_batch_size": "512",
+    "sent_emb_dim": "768",
+    "sent_emb_pca": "-1",
+    "rq_faiss": "False",
+    "faiss_omp_num_threads": "32",
+    "rq_n_codebooks": "5",
+    "rq_codebook_size": "[6, 36, 216, 1223, 54]",
+    "rqvae_hidden_sizes": "[512, 256, 128, 32]",
+    "rqvae_dropout": "0.0",
+    "rqvae_lr": "0.4",
+    "rqvae_batch_size": "1024",
+    "rqvae_epoch": "20000",
+    "rqvae_beta": "0.25",
+    "rqvae_verbose": "500",
+    "rqvae_low_usage_threshold": "-1",
+    "deduplicate_on_creation": "False",
+    "deduplicate_on_load": "False",
+    "n_user_tokens": "2000",
+    "max_item_seq_len": "20",
+    "num_beams": "20",
+    "num_layers": "4",
+    "num_decoder_layers": "4",
+    "d_model": "128",
+    "d_ff": "1024",
+    "num_heads": "6",
+    "d_kv": "64",
+    "dropout_rate": "0.1",
+    "activation_function": "relu",
+    "feed_forward_proj": "relu",
+    "sem_ids_path": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID-MI/outputs/Beauty/seed-42/Beauty.sem_ids",
+    "run_local_time": "Dec-25-2026_18-26",
+    "device": "cuda",
+    "use_ddp": "True",
+    "test_nrows": "None",
+    "resume_training": "False",
+    "accelerator": "<accelerate.accelerator.Accelerator object at 0x71aae50b9cf0>"
+}
+Fri 25 Dec 2026 18:26:31 INFO  [DATASET] Amazon Reviews 2014 for category: Beauty
+Fri 25 Dec 2026 18:26:32 INFO  [DATASET] Reviews have been processed...
+Fri 25 Dec 2026 18:26:32 INFO  [DATASET] Metadata has been processed...
+Fri 25 Dec 2026 18:26:32 INFO  [Dataset] AmazonReviews2014
+	Number of users: 22364
+	Number of items: 12102
+	Number of interactions: 198502
+	Average item sequence length: 8.875961366481846
+Fri 25 Dec 2026 18:26:36 INFO  [TOKENIZER] Loading semantic IDs from /mnt/home/lxh/Graph-rec-sid/DeSE-SID-MI/outputs/Beauty/seed-42/Beauty.sem_ids...
+Fri 25 Dec 2026 18:26:52 INFO  TIGER(
+  (t5): T5ForConditionalGeneration(
+    (shared): Embedding(3537, 128)
+    (encoder): T5Stack(
+      (embed_tokens): Embedding(3537, 128)
+      (block): ModuleList(
+        (0): T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+                (relative_attention_bias): Embedding(32, 6)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerFF(
+              (DenseReluDense): T5DenseActDense(
+                (wi): Linear(in_features=128, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=128, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): ReLU()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+        (1-3): 3 x T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerFF(
+              (DenseReluDense): T5DenseActDense(
+                (wi): Linear(in_features=128, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=128, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): ReLU()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+      )
+      (final_layer_norm): T5LayerNorm()
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+    (decoder): T5Stack(
+      (embed_tokens): Embedding(3537, 128)
+      (block): ModuleList(
+        (0): T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+                (relative_attention_bias): Embedding(32, 6)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerCrossAttention(
+              (EncDecAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (2): T5LayerFF(
+              (DenseReluDense): T5DenseActDense(
+                (wi): Linear(in_features=128, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=128, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): ReLU()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+        (1-3): 3 x T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerCrossAttention(
+              (EncDecAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (2): T5LayerFF(
+              (DenseReluDense): T5DenseActDense(
+                (wi): Linear(in_features=128, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=128, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): ReLU()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+      )
+      (final_layer_norm): T5LayerNorm()
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+    (lm_head): Linear(in_features=128, out_features=3537, bias=False)
+  )
+)
+Fri 25 Dec 2026 18:26:52 INFO  #Embedding parameters: 452736
+#Non-embedding parameters: 4459648
+#Total trainable parameters: 4912384
+
+Fri 25 Dec 2026 18:26:52 INFO  Validation evaluation limited to 4473 randomly sampled users/sequences out of 22363 using rand_seed=42.
+Fri 25 Dec 2026 18:26:52 INFO  DDP ready: 4 GPUs, 4912384 parameters, 257 steps/epoch, 4473 validation users, 22363 test users
+Fri 25 Dec 2026 18:27:33 INFO  Epoch 1/150 loss=7.55043 val={'recall@5': 0.0, 'recall@10': 0.0, 'ndcg@5': 0.0, 'ndcg@10': 0.0} best=1 steps=257 seconds=33.16
+Fri 25 Dec 2026 18:28:05 INFO  Epoch 2/150 loss=5.48496 val={'recall@5': 0.00044712721137329936, 'recall@10': 0.0008942544227465987, 'ndcg@5': 0.0001827698142733425, 'ndcg@10': 0.00032702917815186083} best=2 steps=514 seconds=32.09
+Fri 25 Dec 2026 18:28:38 INFO  Epoch 3/150 loss=4.41750 val={'recall@5': 0.0026827631518244743, 'recall@10': 0.006036217324435711, 'ndcg@5': 0.0018270581495016813, 'ndcg@10': 0.002881078515201807} best=3 steps=771 seconds=32.72
+Fri 25 Dec 2026 18:29:10 INFO  Epoch 4/150 loss=3.91067 val={'recall@5': 0.008048289455473423, 'recall@10': 0.01743796095252037, 'ndcg@5': 0.005351360887289047, 'ndcg@10': 0.008300455287098885} best=4 steps=1028 seconds=32.16
+Fri 25 Dec 2026 18:29:42 INFO  Epoch 5/150 loss=3.58825 val={'recall@5': 0.015425888821482658, 'recall@10': 0.028392577543854713, 'ndcg@5': 0.010180626064538956, 'ndcg@10': 0.01433219388127327} best=5 steps=1285 seconds=32.62
+Fri 25 Dec 2026 18:30:15 INFO  Epoch 6/150 loss=3.33570 val={'recall@5': 0.019450033083558083, 'recall@10': 0.0317460335791111, 'ndcg@5': 0.01258301455527544, 'ndcg@10': 0.016581691801548004} best=6 steps=1542 seconds=32.15
+Fri 25 Dec 2026 18:30:47 INFO  Epoch 7/150 loss=3.12421 val={'recall@5': 0.021909233182668686, 'recall@10': 0.03398166596889496, 'ndcg@5': 0.013609165325760841, 'ndcg@10': 0.017424114048480988} best=7 steps=1799 seconds=32.21
+Fri 25 Dec 2026 18:31:19 INFO  Epoch 8/150 loss=2.93484 val={'recall@5': 0.022356361150741577, 'recall@10': 0.03867650404572487, 'ndcg@5': 0.014434964396059513, 'ndcg@10': 0.019748957827687263} best=8 steps=2056 seconds=32.41
+Fri 25 Dec 2026 18:31:52 INFO  Epoch 9/150 loss=2.75870 val={'recall@5': 0.02436843328177929, 'recall@10': 0.042029958218336105, 'ndcg@5': 0.015275700949132442, 'ndcg@10': 0.02101808227598667} best=9 steps=2313 seconds=33.12
+Fri 25 Dec 2026 18:32:25 INFO  Epoch 10/150 loss=2.59534 val={'recall@5': 0.026156941428780556, 'recall@10': 0.04292421042919159, 'ndcg@5': 0.016756411641836166, 'ndcg@10': 0.022207297384738922} best=10 steps=2570 seconds=32.43
+Fri 25 Dec 2026 18:32:57 INFO  Epoch 11/150 loss=2.43779 val={'recall@5': 0.030404649674892426, 'recall@10': 0.046277664601802826, 'ndcg@5': 0.0194550771266222, 'ndcg@10': 0.024576418101787567} best=11 steps=2827 seconds=32.2
+Fri 25 Dec 2026 18:33:31 INFO  Epoch 12/150 loss=2.29254 val={'recall@5': 0.03286384791135788, 'recall@10': 0.04985468462109566, 'ndcg@5': 0.0202300027012825, 'ndcg@10': 0.025683216750621796} best=12 steps=3084 seconds=33.69
+Fri 25 Dec 2026 18:34:03 INFO  Epoch 13/150 loss=2.15892 val={'recall@5': 0.031075341627001762, 'recall@10': 0.053655266761779785, 'ndcg@5': 0.019981149584054947, 'ndcg@10': 0.027193721383810043} best=13 steps=3341 seconds=32.58
+Fri 25 Dec 2026 18:34:37 INFO  Epoch 14/150 loss=2.03848 val={'recall@5': 0.036217302083969116, 'recall@10': 0.05969148129224777, 'ndcg@5': 0.02196342498064041, 'ndcg@10': 0.02952434867620468} best=14 steps=3598 seconds=33.81
+Fri 25 Dec 2026 18:35:09 INFO  Epoch 15/150 loss=1.93279 val={'recall@5': 0.03822937607765198, 'recall@10': 0.0632684975862503, 'ndcg@5': 0.023014355450868607, 'ndcg@10': 0.03098198026418686} best=15 steps=3855 seconds=32.22
+Fri 25 Dec 2026 18:35:41 INFO  Epoch 16/150 loss=1.84134 val={'recall@5': 0.040465012192726135, 'recall@10': 0.06595126539468765, 'ndcg@5': 0.024928541854023933, 'ndcg@10': 0.033202286809682846} best=16 steps=4112 seconds=32.16
+Fri 25 Dec 2026 18:36:13 INFO  Epoch 17/150 loss=1.76204 val={'recall@5': 0.043594904243946075, 'recall@10': 0.06706908345222473, 'ndcg@5': 0.026151152327656746, 'ndcg@10': 0.0337805412709713} best=17 steps=4369 seconds=31.75
+Fri 25 Dec 2026 18:36:46 INFO  Epoch 18/150 loss=1.69618 val={'recall@5': 0.04337133839726448, 'recall@10': 0.069081149995327, 'ndcg@5': 0.026218652725219727, 'ndcg@10': 0.03440559282898903} best=18 steps=4626 seconds=32.61
+Fri 25 Dec 2026 18:37:18 INFO  Epoch 19/150 loss=1.63956 val={'recall@5': 0.04292421042919159, 'recall@10': 0.07131678611040115, 'ndcg@5': 0.02648276649415493, 'ndcg@10': 0.03564215451478958} best=19 steps=4883 seconds=32.18
+Fri 25 Dec 2026 18:37:50 INFO  Epoch 20/150 loss=1.59186 val={'recall@5': 0.04180639237165451, 'recall@10': 0.07064609974622726, 'ndcg@5': 0.02497728168964386, 'ndcg@10': 0.034274619072675705} best=19 steps=5140 seconds=32.24
+Fri 25 Dec 2026 18:38:23 INFO  Epoch 21/150 loss=1.55021 val={'recall@5': 0.04292421042919159, 'recall@10': 0.07534093409776688, 'ndcg@5': 0.027648890390992165, 'ndcg@10': 0.037946976721286774} best=21 steps=5397 seconds=32.39
+Fri 25 Dec 2026 18:38:56 INFO  Epoch 22/150 loss=1.51739 val={'recall@5': 0.04404202848672867, 'recall@10': 0.07489380985498428, 'ndcg@5': 0.026873957365751266, 'ndcg@10': 0.03686390444636345} best=21 steps=5654 seconds=32.9
+Fri 25 Dec 2026 18:39:29 INFO  Epoch 23/150 loss=1.48693 val={'recall@5': 0.043594904243946075, 'recall@10': 0.07645875215530396, 'ndcg@5': 0.028119897469878197, 'ndcg@10': 0.03871079906821251} best=23 steps=5911 seconds=32.91
+Fri 25 Dec 2026 18:40:01 INFO  Epoch 24/150 loss=1.46055 val={'recall@5': 0.048513300716876984, 'recall@10': 0.07757657021284103, 'ndcg@5': 0.030117765069007874, 'ndcg@10': 0.03945080190896988} best=24 steps=6168 seconds=32.97
+Fri 25 Dec 2026 18:40:35 INFO  Epoch 25/150 loss=1.43729 val={'recall@5': 0.05074893683195114, 'recall@10': 0.08405991643667221, 'ndcg@5': 0.031257182359695435, 'ndcg@10': 0.041928231716156006} best=25 steps=6425 seconds=33.77
+Fri 25 Dec 2026 18:41:08 INFO  Epoch 26/150 loss=1.41674 val={'recall@5': 0.050972502678632736, 'recall@10': 0.08025933057069778, 'ndcg@5': 0.0327245257794857, 'ndcg@10': 0.04220591112971306} best=26 steps=6682 seconds=32.25
+Fri 25 Dec 2026 18:41:40 INFO  Epoch 27/150 loss=1.40050 val={'recall@5': 0.05141963064670563, 'recall@10': 0.08227140456438065, 'ndcg@5': 0.03223026171326637, 'ndcg@10': 0.04207729548215866} best=26 steps=6939 seconds=32.13
+Fri 25 Dec 2026 18:42:12 INFO  Epoch 28/150 loss=1.38432 val={'recall@5': 0.04918399453163147, 'recall@10': 0.08338922262191772, 'ndcg@5': 0.030900677666068077, 'ndcg@10': 0.04175185784697533} best=26 steps=7196 seconds=32.59
+Fri 25 Dec 2026 18:42:45 INFO  Epoch 29/150 loss=1.37096 val={'recall@5': 0.0529845729470253, 'recall@10': 0.08182428032159805, 'ndcg@5': 0.033036671578884125, 'ndcg@10': 0.042361531406641006} best=29 steps=7453 seconds=33.21
+Fri 25 Dec 2026 18:43:18 INFO  Epoch 30/150 loss=1.35875 val={'recall@5': 0.054773081094026566, 'recall@10': 0.08540129661560059, 'ndcg@5': 0.033463552594184875, 'ndcg@10': 0.04326821491122246} best=30 steps=7710 seconds=32.37
+Fri 25 Dec 2026 18:43:52 INFO  Epoch 31/150 loss=1.34645 val={'recall@5': 0.05454951897263527, 'recall@10': 0.08696623891592026, 'ndcg@5': 0.035631898790597916, 'ndcg@10': 0.046120841056108475} best=31 steps=7967 seconds=33.99
+Fri 25 Dec 2026 18:44:25 INFO  Epoch 32/150 loss=1.33661 val={'recall@5': 0.053208138793706894, 'recall@10': 0.08875475078821182, 'ndcg@5': 0.033727508038282394, 'ndcg@10': 0.04509982839226723} best=31 steps=8224 seconds=32.84
+Fri 25 Dec 2026 18:44:58 INFO  Epoch 33/150 loss=1.32805 val={'recall@5': 0.05522020906209946, 'recall@10': 0.08741337060928345, 'ndcg@5': 0.03522781655192375, 'ndcg@10': 0.04554562643170357} best=31 steps=8481 seconds=33.04
+Fri 25 Dec 2026 18:45:29 INFO  Epoch 34/150 loss=1.31971 val={'recall@5': 0.05656159296631813, 'recall@10': 0.0847306028008461, 'ndcg@5': 0.03547907993197441, 'ndcg@10': 0.04451909288764} best=31 steps=8738 seconds=31.48
+Fri 25 Dec 2026 18:46:01 INFO  Epoch 35/150 loss=1.31183 val={'recall@5': 0.05656159296631813, 'recall@10': 0.0896490067243576, 'ndcg@5': 0.03426642715930939, 'ndcg@10': 0.04496322572231293} best=31 steps=8995 seconds=31.71
+Fri 25 Dec 2026 18:46:33 INFO  Epoch 36/150 loss=1.30446 val={'recall@5': 0.060585737228393555, 'recall@10': 0.09188464283943176, 'ndcg@5': 0.0385950431227684, 'ndcg@10': 0.04873430356383324} best=36 steps=9252 seconds=31.63
+Fri 25 Dec 2026 18:47:05 INFO  Epoch 37/150 loss=1.29746 val={'recall@5': 0.059020791202783585, 'recall@10': 0.08897831290960312, 'ndcg@5': 0.036846525967121124, 'ndcg@10': 0.04645857214927673} best=36 steps=9509 seconds=32.07
+Fri 25 Dec 2026 18:47:37 INFO  Epoch 38/150 loss=1.29214 val={'recall@5': 0.057455845177173615, 'recall@10': 0.09054326266050339, 'ndcg@5': 0.03528463840484619, 'ndcg@10': 0.04598438739776611} best=36 steps=9766 seconds=32.04
+Fri 25 Dec 2026 18:48:08 INFO  Epoch 39/150 loss=1.28577 val={'recall@5': 0.06013860926032066, 'recall@10': 0.09255532920360565, 'ndcg@5': 0.036821234971284866, 'ndcg@10': 0.04730787128210068} best=36 steps=10023 seconds=31.76
+Fri 25 Dec 2026 18:48:41 INFO  Epoch 40/150 loss=1.27940 val={'recall@5': 0.06259781122207642, 'recall@10': 0.09434384107589722, 'ndcg@5': 0.03869413956999779, 'ndcg@10': 0.04887768626213074} best=40 steps=10280 seconds=32.99
+Fri 25 Dec 2026 18:49:14 INFO  Epoch 41/150 loss=1.27315 val={'recall@5': 0.05700871720910072, 'recall@10': 0.09054326266050339, 'ndcg@5': 0.03672643378376961, 'ndcg@10': 0.04750356823205948} best=40 steps=10537 seconds=32.65
+Fri 25 Dec 2026 18:49:45 INFO  Epoch 42/150 loss=1.26844 val={'recall@5': 0.05969148129224777, 'recall@10': 0.09121394902467728, 'ndcg@5': 0.03818565607070923, 'ndcg@10': 0.048447687178850174} best=40 steps=10794 seconds=31.19
+Fri 25 Dec 2026 18:50:18 INFO  Epoch 43/150 loss=1.26206 val={'recall@5': 0.06282137334346771, 'recall@10': 0.09881511330604553, 'ndcg@5': 0.040076158940792084, 'ndcg@10': 0.05168983340263367} best=43 steps=11051 seconds=32.58
+Fri 25 Dec 2026 18:50:51 INFO  Epoch 44/150 loss=1.25577 val={'recall@5': 0.059467919170856476, 'recall@10': 0.09456740319728851, 'ndcg@5': 0.03780211880803108, 'ndcg@10': 0.04914366453886032} best=43 steps=11308 seconds=32.61
+Fri 25 Dec 2026 18:51:24 INFO  Epoch 45/150 loss=1.25085 val={'recall@5': 0.0634920671582222, 'recall@10': 0.09322602301836014, 'ndcg@5': 0.03987620398402214, 'ndcg@10': 0.049389321357011795} best=43 steps=11565 seconds=33.6
+Fri 25 Dec 2026 18:51:57 INFO  Epoch 46/150 loss=1.24562 val={'recall@5': 0.06416275352239609, 'recall@10': 0.09859155118465424, 'ndcg@5': 0.042662639170885086, 'ndcg@10': 0.05372445657849312} best=46 steps=11822 seconds=32.94
+Fri 25 Dec 2026 18:52:29 INFO  Epoch 47/150 loss=1.23999 val={'recall@5': 0.06192711740732193, 'recall@10': 0.09747373312711716, 'ndcg@5': 0.040063709020614624, 'ndcg@10': 0.05151066929101944} best=46 steps=12079 seconds=31.97
+Fri 25 Dec 2026 18:53:02 INFO  Epoch 48/150 loss=1.23445 val={'recall@5': 0.0634920671582222, 'recall@10': 0.09680303931236267, 'ndcg@5': 0.03969205915927887, 'ndcg@10': 0.05037786439061165} best=46 steps=12336 seconds=32.84
+Fri 25 Dec 2026 18:53:35 INFO  Epoch 49/150 loss=1.23115 val={'recall@5': 0.0634920671582222, 'recall@10': 0.09881511330604553, 'ndcg@5': 0.03937843441963196, 'ndcg@10': 0.05064055696129799} best=46 steps=12593 seconds=32.7
+Fri 25 Dec 2026 18:54:07 INFO  Epoch 50/150 loss=1.22464 val={'recall@5': 0.06460988521575928, 'recall@10': 0.09792085736989975, 'ndcg@5': 0.040378935635089874, 'ndcg@10': 0.05109357088804245} best=46 steps=12850 seconds=32.06
+Fri 25 Dec 2026 18:54:40 INFO  Epoch 51/150 loss=1.22040 val={'recall@5': 0.06483344733715057, 'recall@10': 0.1003800556063652, 'ndcg@5': 0.041271306574344635, 'ndcg@10': 0.05288780480623245} best=46 steps=13107 seconds=33.0
+Fri 25 Dec 2026 18:55:12 INFO  Epoch 52/150 loss=1.21522 val={'recall@5': 0.06684551388025284, 'recall@10': 0.09948580712080002, 'ndcg@5': 0.04266143962740898, 'ndcg@10': 0.053086988627910614} best=46 steps=13364 seconds=32.11
+Fri 25 Dec 2026 18:55:44 INFO  Epoch 53/150 loss=1.21018 val={'recall@5': 0.06818690150976181, 'recall@10': 0.10261569172143936, 'ndcg@5': 0.04232845827937126, 'ndcg@10': 0.05344950407743454} best=46 steps=13621 seconds=32.63
+Fri 25 Dec 2026 18:56:17 INFO  Epoch 54/150 loss=1.20659 val={'recall@5': 0.0632684975862503, 'recall@10': 0.09814441949129105, 'ndcg@5': 0.04039817303419113, 'ndcg@10': 0.051623255014419556} best=46 steps=13878 seconds=32.57
+Fri 25 Dec 2026 18:56:49 INFO  Epoch 55/150 loss=1.20240 val={'recall@5': 0.06483344733715057, 'recall@10': 0.09680303931236267, 'ndcg@5': 0.0420694425702095, 'ndcg@10': 0.05236787721514702} best=46 steps=14135 seconds=32.06
+Fri 25 Dec 2026 18:57:22 INFO  Epoch 56/150 loss=1.19736 val={'recall@5': 0.06460988521575928, 'recall@10': 0.09747373312711716, 'ndcg@5': 0.04174625128507614, 'ndcg@10': 0.05238380655646324} best=46 steps=14392 seconds=32.5
+Fri 25 Dec 2026 18:57:53 INFO  Epoch 57/150 loss=1.19236 val={'recall@5': 0.06416275352239609, 'recall@10': 0.09903867542743683, 'ndcg@5': 0.0417371466755867, 'ndcg@10': 0.053113535046577454} best=46 steps=14649 seconds=31.63
+Fri 25 Dec 2026 18:58:25 INFO  Epoch 58/150 loss=1.18816 val={'recall@5': 0.06595126539468765, 'recall@10': 0.09881511330604553, 'ndcg@5': 0.04182572290301323, 'ndcg@10': 0.05231922119855881} best=46 steps=14906 seconds=32.08
+Fri 25 Dec 2026 18:58:59 INFO  Epoch 59/150 loss=1.18267 val={'recall@5': 0.06304493546485901, 'recall@10': 0.09769729524850845, 'ndcg@5': 0.041835665702819824, 'ndcg@10': 0.052961286157369614} best=46 steps=15163 seconds=33.68
+Fri 25 Dec 2026 18:59:31 INFO  Epoch 60/150 loss=1.17924 val={'recall@5': 0.0632684975862503, 'recall@10': 0.09926223754882812, 'ndcg@5': 0.04068617522716522, 'ndcg@10': 0.052244387567043304} best=46 steps=15420 seconds=31.99
+Fri 25 Dec 2026 19:00:04 INFO  Epoch 61/150 loss=1.17456 val={'recall@5': 0.06572769582271576, 'recall@10': 0.10149787366390228, 'ndcg@5': 0.040419574826955795, 'ndcg@10': 0.05183077231049538} best=46 steps=15677 seconds=32.74
+Fri 25 Dec 2026 19:00:36 INFO  Epoch 62/150 loss=1.16944 val={'recall@5': 0.06662195175886154, 'recall@10': 0.0954616591334343, 'ndcg@5': 0.04173264652490616, 'ndcg@10': 0.051051124930381775} best=46 steps=15934 seconds=31.87
+Fri 25 Dec 2026 19:01:08 INFO  Epoch 63/150 loss=1.16537 val={'recall@5': 0.06304493546485901, 'recall@10': 0.10127431154251099, 'ndcg@5': 0.04041889309883118, 'ndcg@10': 0.05280643329024315} best=46 steps=16191 seconds=32.23
+Fri 25 Dec 2026 19:01:41 INFO  Epoch 64/150 loss=1.16127 val={'recall@5': 0.06282137334346771, 'recall@10': 0.09099038690328598, 'ndcg@5': 0.03996782377362251, 'ndcg@10': 0.049033187329769135} best=46 steps=16448 seconds=33.31
+Fri 25 Dec 2026 19:02:14 INFO  Epoch 65/150 loss=1.15703 val={'recall@5': 0.06282137334346771, 'recall@10': 0.09367314726114273, 'ndcg@5': 0.039774052798748016, 'ndcg@10': 0.049785830080509186} best=46 steps=16705 seconds=32.71
+Fri 25 Dec 2026 19:02:46 INFO  Epoch 66/150 loss=1.15415 val={'recall@5': 0.061032865196466446, 'recall@10': 0.09590878337621689, 'ndcg@5': 0.0397377572953701, 'ndcg@10': 0.05104587599635124} best=46 steps=16962 seconds=31.85
+Fri 25 Dec 2026 19:03:36 INFO  Saved final test metrics JSON to /mnt/home/lxh/Graph-rec-sid/DeSE-SID-MI/outputs/Beauty/seed-42/tiger/seed-42/metrics.json
+Fri 25 Dec 2026 19:03:37 INFO  Finished at epoch 66, best epoch 46, test={'recall@5': 0.04498501867055893, 'recall@10': 0.07387202233076096, 'ndcg@5': 0.028398994356393814, 'ndcg@10': 0.03762982413172722}

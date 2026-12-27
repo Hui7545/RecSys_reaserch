@@ -1,0 +1,30 @@
+{
+  "n_items": 12101,
+  "sid_length": 5,
+  "codebook_sizes": [
+    256,
+    256,
+    256,
+    256,
+    2
+  ],
+  "distinct_prefixes": [
+    256,
+    8870,
+    11629,
+    12099,
+    12101
+  ],
+  "before_leaf": {
+    "num_unique_sids": 12099,
+    "num_colliding_items": 4,
+    "collision_rate": 0.00016527559705809436,
+    "max_collision_group_size": 2
+  },
+  "after_leaf": {
+    "num_unique_sids": 12101,
+    "num_colliding_items": 0,
+    "collision_rate": 0.0,
+    "max_collision_group_size": 1
+  }
+}

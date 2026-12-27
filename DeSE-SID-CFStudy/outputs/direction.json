@@ -1,0 +1,1035 @@
+{
+  "prior_parameters": {
+    "smoothing": 50.0,
+    "recency": 0.6,
+    "max_lag": 16,
+    "decay": 0.5,
+    "reverse_weight": 0.35
+  },
+  "exclude_recent": 20,
+  "catalog_size": 12101,
+  "train_reversal": "Reverse each user's sequence after removing the last two interactions",
+  "eval": "Exact full-catalog Top-10 with the original evaluation histories, visible items filtered, ties by item ID",
+  "same_timestamp_definition": "The target and its immediately preceding observed item share the original Unix timestamp",
+  "strict_timestamp_definition": "The target Unix timestamp is strictly higher than its predecessor's",
+  "timestamps_sha256": "63aae9eebdca932c8b379ca3aafe7a5e2e7303ea08a8032973c32b772d880c45",
+  "timestamp_diagnostics": {
+    "train_adjacent_occurrences": 131413,
+    "train_adjacent_same_timestamp": 57021,
+    "all_timestamps": 198502,
+    "all_timestamps_at_utc_midnight": 198502
+  },
+  "graph_checks": {
+    "training_frequency_exact_equal": true,
+    "training_popularity_exact_equal": true,
+    "training_users": 22363,
+    "training_interactions": 153776,
+    "training_catalog_size": 12068,
+    "adjacent_undirected_edges": 111649,
+    "adjacent_undirected_total_weight": 131413,
+    "adjacent_undirected_exact_equal": true,
+    "adjacent_undirected_max_abs_error": 0.0,
+    "raw_lag_graph_reverse_transpose_max_abs_error": 0.0,
+    "weighted_lag_graph_reverse_transpose_max_abs_error": 0.0,
+    "weighted_directional_entries_changed": 1189430,
+    "weighted_lag_graph_stored_entries": 1191892,
+    "matched_mass_symmetric_graph_reverse_max_abs_error": 0.0,
+    "equal_weight_symmetric_graph_reverse_max_abs_error": 0.0,
+    "symmetric_prior_parameters_exact_equal_after_reverse": true,
+    "original_weighted_edge_mass": 301386.68652791355,
+    "matched_symmetric_edge_mass": 301386.69170544785,
+    "equal_weight_symmetric_edge_mass": 446498.79681396484,
+    "ordinary_reverse_backoff_mean_abs_change": 0.02137908525764942,
+    "ordinary_reverse_backoff_max_abs_change": 0.17239099740982056,
+    "fixed_reverse_backoff_exact_equal": true,
+    "graph_tolerance": {
+      "rtol": 1e-06,
+      "atol": 2e-06
+    }
+  },
+  "intervals": {
+    "type": "paired user percentile bootstrap",
+    "samples": 10000,
+    "seed": 42
+  },
+  "splits": {
+    "val": {
+      "standard_top10_and_scores_exact_match": true,
+      "minimum_positive_target_predecessor_gap_seconds": 86400,
+      "strata": {
+        "all": {
+          "users": 22363,
+          "methods": {
+            "standard": {
+              "recall@5": 0.07964047757456513,
+              "ndcg@5": 0.058836875186513336,
+              "recall@10": 0.10588919196887717,
+              "ndcg@10": 0.0673097004123962,
+              "hits@10": 2368
+            },
+            "reversed_training": {
+              "recall@5": 0.05245271206904262,
+              "ndcg@5": 0.03502957727199848,
+              "recall@10": 0.07454277154227966,
+              "ndcg@10": 0.04218760175115823,
+              "hits@10": 1667
+            },
+            "symmetric_matched_mass": {
+              "recall@5": 0.07346957027232483,
+              "ndcg@5": 0.052863342830439426,
+              "recall@10": 0.09855564995751911,
+              "ndcg@10": 0.06094317997841882,
+              "hits@10": 2204
+            },
+            "symmetric_equal_weights": {
+              "recall@5": 0.07270938603944015,
+              "ndcg@5": 0.05252113407080126,
+              "recall@10": 0.09842149979877476,
+              "ndcg@10": 0.06082409781818328,
+              "hits@10": 2201
+            },
+            "reversed_fixed_backoff": {
+              "recall@5": 0.05222912847113536,
+              "ndcg@5": 0.034909339907234514,
+              "recall@10": 0.07445333810311676,
+              "ndcg@10": 0.04208190784827058,
+              "hits@10": 1665
+            },
+            "reversed_history_weights": {
+              "recall@5": 0.037249027411349105,
+              "ndcg@5": 0.02546437824306453,
+              "recall@10": 0.05567231587890712,
+              "ndcg@10": 0.03140746504066471,
+              "hits@10": 1245
+            },
+            "uniform_history_weights": {
+              "recall@5": 0.06622546170012968,
+              "ndcg@5": 0.046712789284750166,
+              "recall@10": 0.09081965746992801,
+              "ndcg@10": 0.05463576475128735,
+              "hits@10": 2031
+            }
+          },
+          "paired": {
+            "standard_minus_reversed_training": {
+              "delta_ndcg@10": 0.025122098661237956,
+              "ndcg@10_ci95": [
+                0.02317036406324727,
+                0.027022573550294863
+              ],
+              "delta_recall@10": 0.03134642042659751,
+              "recall@10_ci95": [
+                0.02826096677547735,
+                0.03443187407771766
+              ],
+              "gained_hits": 970,
+              "lost_hits": 269,
+              "users_with_changed_top10_order_or_items": 22361
+            },
+            "standard_minus_symmetric_matched_mass": {
+              "delta_ndcg@10": 0.0063665204339773815,
+              "ndcg@10_ci95": [
+                0.005286973505886921,
+                0.007442965541924349
+              ],
+              "delta_recall@10": 0.007333542011358047,
+              "recall@10_ci95": [
+                0.0053212896301927295,
+                0.009301077672941914
+              ],
+              "gained_hits": 343,
+              "lost_hits": 179,
+              "users_with_changed_top10_order_or_items": 22359
+            },
+            "standard_minus_symmetric_equal_weights": {
+              "delta_ndcg@10": 0.006485602594212904,
+              "ndcg@10_ci95": [
+                0.005435088102023726,
+                0.007560392474236063
+              ],
+              "delta_recall@10": 0.0074676921701024015,
+              "recall@10_ci95": [
+                0.0054554397889370835,
+                0.009436345749675787
+              ],
+              "gained_hits": 348,
+              "lost_hits": 181,
+              "users_with_changed_top10_order_or_items": 22358
+            },
+            "standard_minus_reversed_fixed_backoff": {
+              "delta_ndcg@10": 0.02522779256412561,
+              "ndcg@10_ci95": [
+                0.02331457682515008,
+                0.02715282109413662
+              ],
+              "delta_recall@10": 0.03143585386576041,
+              "recall@10_ci95": [
+                0.028350400214640255,
+                0.03452130751688056
+              ],
+              "gained_hits": 964,
+              "lost_hits": 261,
+              "users_with_changed_top10_order_or_items": 22361
+            },
+            "standard_minus_reversed_history_weights": {
+              "delta_ndcg@10": 0.03590223537173148,
+              "ndcg@10_ci95": [
+                0.033462788197165874,
+                0.03829036549177069
+              ],
+              "delta_recall@10": 0.05021687608997004,
+              "recall@10_ci95": [
+                0.04663953852345392,
+                0.05379421365648616
+              ],
+              "gained_hits": 1407,
+              "lost_hits": 284,
+              "users_with_changed_top10_order_or_items": 22359
+            },
+            "standard_minus_uniform_history_weights": {
+              "delta_ndcg@10": 0.012673935661108828,
+              "ndcg@10_ci95": [
+                0.011150652509484162,
+                0.014219656838387273
+              ],
+              "delta_recall@10": 0.015069534498949157,
+              "recall@10_ci95": [
+                0.01247596476322497,
+                0.017618387515091892
+              ],
+              "gained_hits": 596,
+              "lost_hits": 259,
+              "users_with_changed_top10_order_or_items": 22331
+            },
+            "reversed_fixed_backoff_minus_reversed_training": {
+              "delta_ndcg@10": -0.00010569390288764553,
+              "ndcg@10_ci95": [
+                -0.0004126287051135302,
+                0.0001992207565113006
+              ],
+              "delta_recall@10": -8.9433439162903e-05,
+              "recall@10_ci95": [
+                -0.0008049009524661271,
+                0.0006707507937217726
+              ],
+              "gained_hits": 35,
+              "lost_hits": 37,
+              "users_with_changed_top10_order_or_items": 13836
+            }
+          }
+        },
+        "same_timestamp": {
+          "users": 10662,
+          "methods": {
+            "standard": {
+              "recall@5": 0.11789532920652786,
+              "ndcg@5": 0.08884998746372773,
+              "recall@10": 0.15156631026073908,
+              "ndcg@10": 0.09972804498127295,
+              "hits@10": 1616
+            },
+            "reversed_training": {
+              "recall@5": 0.06781091727630839,
+              "ndcg@5": 0.044507979936126214,
+              "recall@10": 0.09819921215531795,
+              "ndcg@10": 0.05436838759238365,
+              "hits@10": 1047
+            },
+            "symmetric_matched_mass": {
+              "recall@5": 0.10410804727068092,
+              "ndcg@5": 0.07555509959336051,
+              "recall@10": 0.13693490902269742,
+              "ndcg@10": 0.08610105833085589,
+              "hits@10": 1460
+            },
+            "symmetric_equal_weights": {
+              "recall@5": 0.10251359969986869,
+              "ndcg@5": 0.07501157597173784,
+              "recall@10": 0.13665353592196586,
+              "ndcg@10": 0.08604426110278673,
+              "hits@10": 1457
+            },
+            "reversed_fixed_backoff": {
+              "recall@5": 0.06668542487338211,
+              "ndcg@5": 0.04401458845888126,
+              "recall@10": 0.09810542112174077,
+              "ndcg@10": 0.05417080804613944,
+              "hits@10": 1046
+            },
+            "reversed_history_weights": {
+              "recall@5": 0.05242918776964922,
+              "ndcg@5": 0.036000315192567155,
+              "recall@10": 0.07869067717126242,
+              "ndcg@10": 0.04446259837043352,
+              "hits@10": 839
+            },
+            "uniform_history_weights": {
+              "recall@5": 0.09669855561808291,
+              "ndcg@5": 0.0696995071618968,
+              "recall@10": 0.13036953667229412,
+              "ndcg@10": 0.08053742832249099,
+              "hits@10": 1390
+            }
+          },
+          "paired": {
+            "standard_minus_reversed_training": {
+              "delta_ndcg@10": 0.045359657388889314,
+              "ndcg@10_ci95": [
+                0.04218499183029615,
+                0.04863803816032872
+              ],
+              "delta_recall@10": 0.053367098105421125,
+              "recall@10_ci95": [
+                0.04830238229225286,
+                0.05852560495216657
+              ],
+              "gained_hits": 677,
+              "lost_hits": 108,
+              "users_with_changed_top10_order_or_items": 10660
+            },
+            "standard_minus_symmetric_matched_mass": {
+              "delta_ndcg@10": 0.013626986650417066,
+              "ndcg@10_ci95": [
+                0.0120133914348867,
+                0.015317282704860208
+              ],
+              "delta_recall@10": 0.014631401238041642,
+              "recall@10_ci95": [
+                0.011536297129994372,
+                0.017726505346088915
+              ],
+              "gained_hits": 223,
+              "lost_hits": 67,
+              "users_with_changed_top10_order_or_items": 10659
+            },
+            "standard_minus_symmetric_equal_weights": {
+              "delta_ndcg@10": 0.013683783878486228,
+              "ndcg@10_ci95": [
+                0.01209648839847065,
+                0.01530654404291675
+              ],
+              "delta_recall@10": 0.014912774338773213,
+              "recall@10_ci95": [
+                0.011817670230725942,
+                0.018101669480397674
+              ],
+              "gained_hits": 227,
+              "lost_hits": 68,
+              "users_with_changed_top10_order_or_items": 10658
+            },
+            "standard_minus_reversed_fixed_backoff": {
+              "delta_ndcg@10": 0.04555723693513351,
+              "ndcg@10_ci95": [
+                0.04240763459219025,
+                0.04876730775940821
+              ],
+              "delta_recall@10": 0.05346088913899831,
+              "recall@10_ci95": [
+                0.04839617332583005,
+                0.05852560495216657
+              ],
+              "gained_hits": 677,
+              "lost_hits": 107,
+              "users_with_changed_top10_order_or_items": 10660
+            },
+            "standard_minus_reversed_history_weights": {
+              "delta_ndcg@10": 0.05526544661083945,
+              "ndcg@10_ci95": [
+                0.05118081413785922,
+                0.059297428276452735
+              ],
+              "delta_recall@10": 0.07287563308947664,
+              "recall@10_ci95": [
+                0.06696679797411367,
+                0.0788782592384168
+              ],
+              "gained_hits": 940,
+              "lost_hits": 163,
+              "users_with_changed_top10_order_or_items": 10659
+            },
+            "standard_minus_uniform_history_weights": {
+              "delta_ndcg@10": 0.01919061665878198,
+              "ndcg@10_ci95": [
+                0.016675238568331627,
+                0.02173704907669339
+              ],
+              "delta_recall@10": 0.021196773588444944,
+              "recall@10_ci95": [
+                0.017163759144625774,
+                0.025229788032264115
+              ],
+              "gained_hits": 361,
+              "lost_hits": 135,
+              "users_with_changed_top10_order_or_items": 10646
+            },
+            "reversed_fixed_backoff_minus_reversed_training": {
+              "delta_ndcg@10": -0.00019757954624419593,
+              "ndcg@10_ci95": [
+                -0.0006534703626414292,
+                0.00027027770726724333
+              ],
+              "delta_recall@10": -9.379103357719002e-05,
+              "recall@10_ci95": [
+                -0.0013130744700806604,
+                0.0011254924029262803
+              ],
+              "gained_hits": 20,
+              "lost_hits": 21,
+              "users_with_changed_top10_order_or_items": 6552
+            }
+          }
+        },
+        "strict_timestamp": {
+          "users": 11701,
+          "methods": {
+            "standard": {
+              "recall@5": 0.04478249722245962,
+              "ndcg@5": 0.0314888021073184,
+              "recall@10": 0.06426801128108708,
+              "ndcg@10": 0.03776996963781588,
+              "hits@10": 752
+            },
+            "reversed_training": {
+              "recall@5": 0.03845825143150158,
+              "ndcg@5": 0.026392817233973527,
+              "recall@10": 0.05298692419451329,
+              "ndcg@10": 0.03108841889164661,
+              "hits@10": 620
+            },
+            "symmetric_matched_mass": {
+              "recall@5": 0.04555166225108965,
+              "ndcg@5": 0.03218651943019459,
+              "recall@10": 0.06358430903341594,
+              "ndcg@10": 0.03801921630064048,
+              "hits@10": 744
+            },
+            "symmetric_equal_weights": {
+              "recall@5": 0.04555166225108965,
+              "ndcg@5": 0.03202774961239718,
+              "recall@10": 0.06358430903341594,
+              "ndcg@10": 0.03784337985045044,
+              "hits@10": 744
+            },
+            "reversed_fixed_backoff": {
+              "recall@5": 0.03905649089821383,
+              "ndcg@5": 0.026612599452772702,
+              "recall@10": 0.052901461413554396,
+              "ndcg@10": 0.031066451570202224,
+              "hits@10": 619
+            },
+            "reversed_history_weights": {
+              "recall@5": 0.023416801982736518,
+              "ndcg@5": 0.015863988553670716,
+              "recall@10": 0.03469788906931032,
+              "ndcg@10": 0.01951157310305296,
+              "hits@10": 406
+            },
+            "uniform_history_weights": {
+              "recall@5": 0.03845825143150158,
+              "ndcg@5": 0.025767196087063002,
+              "recall@10": 0.05478164259465003,
+              "ndcg@10": 0.03103406088015044,
+              "hits@10": 641
+            }
+          },
+          "paired": {
+            "standard_minus_reversed_training": {
+              "delta_ndcg@10": 0.00668155074616927,
+              "ndcg@10_ci95": [
+                0.004534602430006412,
+                0.008864619649913098
+              ],
+              "delta_recall@10": 0.011281087086573797,
+              "recall@10_ci95": [
+                0.007691650286300316,
+                0.014785061105888385
+              ],
+              "gained_hits": 293,
+              "lost_hits": 161,
+              "users_with_changed_top10_order_or_items": 11701
+            },
+            "standard_minus_symmetric_matched_mass": {
+              "delta_ndcg@10": -0.0002492466628245957,
+              "ndcg@10_ci95": [
+                -0.001651596844651937,
+                0.0010793136900249304
+              ],
+              "delta_recall@10": 0.0006837022476711392,
+              "recall@10_ci95": [
+                -0.001880181181095633,
+                0.003162122895479019
+              ],
+              "gained_hits": 120,
+              "lost_hits": 112,
+              "users_with_changed_top10_order_or_items": 11700
+            },
+            "standard_minus_symmetric_equal_weights": {
+              "delta_ndcg@10": -7.341021263456282e-05,
+              "ndcg@10_ci95": [
+                -0.0014519291467591192,
+                0.0012951566487264614
+              ],
+              "delta_recall@10": 0.0006837022476711392,
+              "recall@10_ci95": [
+                -0.001880181181095633,
+                0.003247585676437911
+              ],
+              "gained_hits": 121,
+              "lost_hits": 113,
+              "users_with_changed_top10_order_or_items": 11700
+            },
+            "standard_minus_reversed_fixed_backoff": {
+              "delta_ndcg@10": 0.006703518067613659,
+              "ndcg@10_ci95": [
+                0.004566671190550389,
+                0.008920794382010737
+              ],
+              "delta_recall@10": 0.01136654986753269,
+              "recall@10_ci95": [
+                0.007862575848218102,
+                0.014870523886847278
+              ],
+              "gained_hits": 287,
+              "lost_hits": 154,
+              "users_with_changed_top10_order_or_items": 11701
+            },
+            "standard_minus_reversed_history_weights": {
+              "delta_ndcg@10": 0.018258396534762918,
+              "ndcg@10_ci95": [
+                0.015792435200242046,
+                0.020826880908021546
+              ],
+              "delta_recall@10": 0.02957012221177677,
+              "recall@10_ci95": [
+                0.02555337150670883,
+                0.033586872916844715
+              ],
+              "gained_hits": 467,
+              "lost_hits": 121,
+              "users_with_changed_top10_order_or_items": 11700
+            },
+            "standard_minus_uniform_history_weights": {
+              "delta_ndcg@10": 0.006735908757665436,
+              "ndcg@10_ci95": [
+                0.004939595987379486,
+                0.008499254519118853
+              ],
+              "delta_recall@10": 0.009486368686437057,
+              "recall@10_ci95": [
+                0.006324245790958038,
+                0.012648491581916076
+              ],
+              "gained_hits": 235,
+              "lost_hits": 124,
+              "users_with_changed_top10_order_or_items": 11685
+            },
+            "reversed_fixed_backoff_minus_reversed_training": {
+              "delta_ndcg@10": -2.19673214443894e-05,
+              "ndcg@10_ci95": [
+                -0.0004283834284094458,
+                0.0003736315652549059
+              ],
+              "delta_recall@10": -8.54627809588924e-05,
+              "recall@10_ci95": [
+                -0.0010255533715067089,
+                0.0008546278095889241
+              ],
+              "gained_hits": 15,
+              "lost_hits": 16,
+              "users_with_changed_top10_order_or_items": 7284
+            }
+          }
+        }
+      }
+    },
+    "test": {
+      "standard_top10_and_scores_exact_match": true,
+      "minimum_positive_target_predecessor_gap_seconds": 86400,
+      "strata": {
+        "all": {
+          "users": 22363,
+          "methods": {
+            "standard": {
+              "recall@5": 0.06135133926575147,
+              "ndcg@5": 0.045320932186465886,
+              "recall@10": 0.08415686625229173,
+              "ndcg@10": 0.05267209588361933,
+              "hits@10": 1882
+            },
+            "reversed_training": {
+              "recall@5": 0.0400214640253991,
+              "ndcg@5": 0.02663271297589962,
+              "recall@10": 0.05795286857756115,
+              "ndcg@10": 0.03244078393268063,
+              "hits@10": 1296
+            },
+            "symmetric_matched_mass": {
+              "recall@5": 0.057192684344676475,
+              "ndcg@5": 0.040686802078012,
+              "recall@10": 0.07825425926754014,
+              "ndcg@10": 0.047423231800926044,
+              "hits@10": 1750
+            },
+            "symmetric_equal_weights": {
+              "recall@5": 0.057237401064257926,
+              "ndcg@5": 0.040851895993918155,
+              "recall@10": 0.07780709207172562,
+              "ndcg@10": 0.04743601017235216,
+              "hits@10": 1740
+            },
+            "reversed_fixed_backoff": {
+              "recall@5": 0.038545812279211195,
+              "ndcg@5": 0.025749213338990936,
+              "recall@10": 0.0566113669901176,
+              "ndcg@10": 0.03157418112586072,
+              "hits@10": 1266
+            },
+            "reversed_history_weights": {
+              "recall@5": 0.023565711219424943,
+              "ndcg@5": 0.015229998036337586,
+              "recall@10": 0.03805392836381523,
+              "ndcg@10": 0.019888798445244767,
+              "hits@10": 851
+            },
+            "uniform_history_weights": {
+              "recall@5": 0.04999329249206278,
+              "ndcg@5": 0.03500030946303573,
+              "recall@10": 0.0711890175736708,
+              "ndcg@10": 0.04183044135472822,
+              "hits@10": 1592
+            }
+          },
+          "paired": {
+            "standard_minus_reversed_training": {
+              "delta_ndcg@10": 0.02023131195093872,
+              "ndcg@10_ci95": [
+                0.018428389352390252,
+                0.022012328548749256
+              ],
+              "delta_recall@10": 0.02620399767473058,
+              "recall@10_ci95": [
+                0.02325269418235478,
+                0.02911058444752493
+              ],
+              "gained_hits": 843,
+              "lost_hits": 257,
+              "users_with_changed_top10_order_or_items": 22361
+            },
+            "standard_minus_symmetric_matched_mass": {
+              "delta_ndcg@10": 0.005248864082693297,
+              "ndcg@10_ci95": [
+                0.0042126442988361405,
+                0.006258631972976019
+              ],
+              "delta_recall@10": 0.005902606984751598,
+              "recall@10_ci95": [
+                0.003933953405178197,
+                0.007914859365916916
+              ],
+              "gained_hits": 326,
+              "lost_hits": 194,
+              "users_with_changed_top10_order_or_items": 22360
+            },
+            "standard_minus_symmetric_equal_weights": {
+              "delta_ndcg@10": 0.005236085711267186,
+              "ndcg@10_ci95": [
+                0.004218469864574843,
+                0.006232612587469459
+              ],
+              "delta_recall@10": 0.006349774180566114,
+              "recall@10_ci95": [
+                0.004382238518982247,
+                0.00831730984214998
+              ],
+              "gained_hits": 326,
+              "lost_hits": 184,
+              "users_with_changed_top10_order_or_items": 22358
+            },
+            "standard_minus_reversed_fixed_backoff": {
+              "delta_ndcg@10": 0.021097914757758622,
+              "ndcg@10_ci95": [
+                0.01929384394920024,
+                0.022930660839530798
+              ],
+              "delta_recall@10": 0.027545499262174127,
+              "recall@10_ci95": [
+                0.024549479050216875,
+                0.030452086034968476
+              ],
+              "gained_hits": 870,
+              "lost_hits": 254,
+              "users_with_changed_top10_order_or_items": 22361
+            },
+            "standard_minus_reversed_history_weights": {
+              "delta_ndcg@10": 0.032783297438374576,
+              "ndcg@10_ci95": [
+                0.03046242376165525,
+                0.03513844677135153
+              ],
+              "delta_recall@10": 0.046102937888476504,
+              "recall@10_ci95": [
+                0.042570317041541836,
+                0.049590842015829716
+              ],
+              "gained_hits": 1329,
+              "lost_hits": 298,
+              "users_with_changed_top10_order_or_items": 22363
+            },
+            "standard_minus_uniform_history_weights": {
+              "delta_ndcg@10": 0.010841654528891118,
+              "ndcg@10_ci95": [
+                0.009296067645763606,
+                0.012356657219319882
+              ],
+              "delta_recall@10": 0.012967848678620936,
+              "recall@10_ci95": [
+                0.010329562223315297,
+                0.015561418414345123
+              ],
+              "gained_hits": 594,
+              "lost_hits": 304,
+              "users_with_changed_top10_order_or_items": 22358
+            },
+            "reversed_fixed_backoff_minus_reversed_training": {
+              "delta_ndcg@10": -0.0008666028068199055,
+              "ndcg@10_ci95": [
+                -0.0012102848798435499,
+                -0.0005387029454251548
+              ],
+              "delta_recall@10": -0.0013415015874435451,
+              "recall@10_ci95": [
+                -0.002146402539909672,
+                -0.0005813173545588696
+              ],
+              "gained_hits": 25,
+              "lost_hits": 55,
+              "users_with_changed_top10_order_or_items": 14252
+            }
+          }
+        },
+        "same_timestamp": {
+          "users": 9719,
+          "methods": {
+            "standard": {
+              "recall@5": 0.09692355180574133,
+              "ndcg@5": 0.07396337623189746,
+              "recall@10": 0.12624755633295606,
+              "ndcg@10": 0.08341563362096165,
+              "hits@10": 1227
+            },
+            "reversed_training": {
+              "recall@5": 0.055767054223685567,
+              "ndcg@5": 0.03660919624420843,
+              "recall@10": 0.07788867167404054,
+              "ndcg@10": 0.043769819188433166,
+              "hits@10": 757
+            },
+            "symmetric_matched_mass": {
+              "recall@5": 0.0850910587509003,
+              "ndcg@5": 0.06189594539779339,
+              "recall@10": 0.11297458586274307,
+              "ndcg@10": 0.07080636844393788,
+              "hits@10": 1098
+            },
+            "symmetric_equal_weights": {
+              "recall@5": 0.08591418870254142,
+              "ndcg@5": 0.062484206667240735,
+              "recall@10": 0.11287169461878795,
+              "ndcg@10": 0.07108539068812343,
+              "hits@10": 1097
+            },
+            "reversed_fixed_backoff": {
+              "recall@5": 0.05268031690503138,
+              "ndcg@5": 0.03487021047204753,
+              "recall@10": 0.07531639057516205,
+              "ndcg@10": 0.04215049254699995,
+              "hits@10": 732
+            },
+            "reversed_history_weights": {
+              "recall@5": 0.03302808930959975,
+              "ndcg@5": 0.021198708275736153,
+              "recall@10": 0.05134273073361457,
+              "ndcg@10": 0.027118906035357403,
+              "hits@10": 499
+            },
+            "uniform_history_weights": {
+              "recall@5": 0.07624241177075831,
+              "ndcg@5": 0.05494463096629786,
+              "recall@10": 0.10340570017491511,
+              "ndcg@10": 0.0637054353780575,
+              "hits@10": 1005
+            }
+          },
+          "paired": {
+            "standard_minus_reversed_training": {
+              "delta_ndcg@10": 0.03964581443252847,
+              "ndcg@10_ci95": [
+                0.036461034251468516,
+                0.042947069959042294
+              ],
+              "delta_recall@10": 0.048358884658915524,
+              "recall@10_ci95": [
+                0.0433172137051137,
+                0.05340055561271736
+              ],
+              "gained_hits": 554,
+              "lost_hits": 84,
+              "users_with_changed_top10_order_or_items": 9718
+            },
+            "standard_minus_symmetric_matched_mass": {
+              "delta_ndcg@10": 0.012609265177023767,
+              "ndcg@10_ci95": [
+                0.010905221950515128,
+                0.014296518407531048
+              ],
+              "delta_recall@10": 0.013272970470212985,
+              "recall@10_ci95": [
+                0.010083341907603663,
+                0.016565490276777447
+              ],
+              "gained_hits": 196,
+              "lost_hits": 67,
+              "users_with_changed_top10_order_or_items": 9718
+            },
+            "standard_minus_symmetric_equal_weights": {
+              "delta_ndcg@10": 0.012330242932838199,
+              "ndcg@10_ci95": [
+                0.010681259688096589,
+                0.01402215048197906
+              ],
+              "delta_recall@10": 0.013375861714168125,
+              "recall@10_ci95": [
+                0.010186233151558803,
+                0.016565490276777447
+              ],
+              "gained_hits": 191,
+              "lost_hits": 61,
+              "users_with_changed_top10_order_or_items": 9716
+            },
+            "standard_minus_reversed_fixed_backoff": {
+              "delta_ndcg@10": 0.041265141073961696,
+              "ndcg@10_ci95": [
+                0.03800347685509181,
+                0.04463636168863826
+              ],
+              "delta_recall@10": 0.05093116575779401,
+              "recall@10_ci95": [
+                0.0456837123160819,
+                0.056075727955550984
+              ],
+              "gained_hits": 580,
+              "lost_hits": 85,
+              "users_with_changed_top10_order_or_items": 9718
+            },
+            "standard_minus_reversed_history_weights": {
+              "delta_ndcg@10": 0.056296727585604237,
+              "ndcg@10_ci95": [
+                0.05188343914111492,
+                0.06069401828445433
+              ],
+              "delta_recall@10": 0.0749048255993415,
+              "recall@10_ci95": [
+                0.06873135096203313,
+                0.0810808725177487
+              ],
+              "gained_hits": 856,
+              "lost_hits": 128,
+              "users_with_changed_top10_order_or_items": 9719
+            },
+            "standard_minus_uniform_history_weights": {
+              "delta_ndcg@10": 0.01971019824290413,
+              "ndcg@10_ci95": [
+                0.017062886838242742,
+                0.022328525632948674
+              ],
+              "delta_recall@10": 0.02284185615804095,
+              "recall@10_ci95": [
+                0.018417532667969957,
+                0.027163288404156806
+              ],
+              "gained_hits": 352,
+              "lost_hits": 130,
+              "users_with_changed_top10_order_or_items": 9719
+            },
+            "reversed_fixed_backoff_minus_reversed_training": {
+              "delta_ndcg@10": -0.0016193266414332099,
+              "ndcg@10_ci95": [
+                -0.0022622535626809757,
+                -0.0010162726795771785
+              ],
+              "delta_recall@10": -0.0025722810988784853,
+              "recall@10_ci95": [
+                -0.004012758514250437,
+                -0.0011318036835065335
+              ],
+              "gained_hits": 13,
+              "lost_hits": 38,
+              "users_with_changed_top10_order_or_items": 6146
+            }
+          }
+        },
+        "strict_timestamp": {
+          "users": 12644,
+          "methods": {
+            "standard": {
+              "recall@5": 0.03400822524517558,
+              "ndcg@5": 0.023304488523262046,
+              "recall@10": 0.05180322682695349,
+              "ndcg@10": 0.029040615080927954,
+              "hits@10": 655
+            },
+            "reversed_training": {
+              "recall@5": 0.02791838025941158,
+              "ndcg@5": 0.01896413966961258,
+              "recall@10": 0.042628914900347994,
+              "ndcg@10": 0.023732551280777833,
+              "hits@10": 539
+            },
+            "symmetric_matched_mass": {
+              "recall@5": 0.035748180955393866,
+              "ndcg@5": 0.024384076364238255,
+              "recall@10": 0.051565960139196454,
+              "ndcg@10": 0.029449433554055438,
+              "hits@10": 652
+            },
+            "symmetric_equal_weights": {
+              "recall@5": 0.03519455868396077,
+              "ndcg@5": 0.024223896355036294,
+              "recall@10": 0.05085416007592534,
+              "ndcg@10": 0.029257559584501696,
+              "hits@10": 643
+            },
+            "reversed_fixed_backoff": {
+              "recall@5": 0.02768111357165454,
+              "ndcg@5": 0.01873822226526608,
+              "recall@10": 0.04223347042075293,
+              "ndcg@10": 0.023444540924812615,
+              "hits@10": 534
+            },
+            "reversed_history_weights": {
+              "recall@5": 0.016292312559316673,
+              "ndcg@5": 0.010642059502905546,
+              "recall@10": 0.027839291363492565,
+              "ndcg@10": 0.01433126794316436,
+              "hits@10": 352
+            },
+            "uniform_history_weights": {
+              "recall@5": 0.02981651376146789,
+              "ndcg@5": 0.019669807984848065,
+              "recall@10": 0.04642518190446061,
+              "ndcg@10": 0.025015899523603786,
+              "hits@10": 587
+            }
+          },
+          "paired": {
+            "standard_minus_reversed_training": {
+              "delta_ndcg@10": 0.005308063800150129,
+              "ndcg@10_ci95": [
+                0.0034410814207468366,
+                0.007258140662447155
+              ],
+              "delta_recall@10": 0.009174311926605505,
+              "recall@10_ci95": [
+                0.00585257829800696,
+                0.01249604555520405
+              ],
+              "gained_hits": 289,
+              "lost_hits": 173,
+              "users_with_changed_top10_order_or_items": 12643
+            },
+            "standard_minus_symmetric_matched_mass": {
+              "delta_ndcg@10": -0.0004088184731274753,
+              "ndcg@10_ci95": [
+                -0.0016879516884388704,
+                0.00084061490822578
+              ],
+              "delta_recall@10": 0.0002372666877570389,
+              "recall@10_ci95": [
+                -0.002214489085732363,
+                0.002689022461246441
+              ],
+              "gained_hits": 130,
+              "lost_hits": 127,
+              "users_with_changed_top10_order_or_items": 12642
+            },
+            "standard_minus_symmetric_equal_weights": {
+              "delta_ndcg@10": -0.000216944503573738,
+              "ndcg@10_ci95": [
+                -0.0014696696329490205,
+                0.0010154431163407393
+              ],
+              "delta_recall@10": 0.0009490667510281556,
+              "recall@10_ci95": [
+                -0.0015817779183802593,
+                0.003400822524517558
+              ],
+              "gained_hits": 135,
+              "lost_hits": 123,
+              "users_with_changed_top10_order_or_items": 12642
+            },
+            "standard_minus_reversed_fixed_backoff": {
+              "delta_ndcg@10": 0.005596074156115345,
+              "ndcg@10_ci95": [
+                0.0037042333875503012,
+                0.007540131072151392
+              ],
+              "delta_recall@10": 0.00956975640620057,
+              "recall@10_ci95": [
+                0.006248022777602025,
+                0.012814378361278047
+              ],
+              "gained_hits": 290,
+              "lost_hits": 169,
+              "users_with_changed_top10_order_or_items": 12643
+            },
+            "standard_minus_reversed_history_weights": {
+              "delta_ndcg@10": 0.014709347137763597,
+              "ndcg@10_ci95": [
+                0.012399788967163691,
+                0.017069413774762555
+              ],
+              "delta_recall@10": 0.02396393546346093,
+              "recall@10_ci95": [
+                0.020088579563429295,
+                0.027839291363492565
+              ],
+              "gained_hits": 473,
+              "lost_hits": 170,
+              "users_with_changed_top10_order_or_items": 12644
+            },
+            "standard_minus_uniform_history_weights": {
+              "delta_ndcg@10": 0.004024715557324173,
+              "ndcg@10_ci95": [
+                0.0023156115813204536,
+                0.005772736231625178
+              ],
+              "delta_recall@10": 0.005378044922492882,
+              "recall@10_ci95": [
+                0.0021354001898133503,
+                0.008541600759253401
+              ],
+              "gained_hits": 242,
+              "lost_hits": 174,
+              "users_with_changed_top10_order_or_items": 12639
+            },
+            "reversed_fixed_backoff_minus_reversed_training": {
+              "delta_ndcg@10": -0.0002880103559652151,
+              "ndcg@10_ci95": [
+                -0.000669125848450221,
+                7.653936058520886e-05
+              ],
+              "delta_recall@10": -0.00039544447959506484,
+              "recall@10_ci95": [
+                -0.0012654223347042075,
+                0.0004745333755140778
+              ],
+              "gained_hits": 12,
+              "lost_hits": 17,
+              "users_with_changed_top10_order_or_items": 8106
+            }
+          }
+        }
+      }
+    }
+  }
+}

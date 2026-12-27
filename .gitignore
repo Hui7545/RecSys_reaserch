@@ -1,0 +1,12 @@
+# Model checkpoints and exported model parameters
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+student.npz
+
+# Local runtime files
+__pycache__/
+*.pyc
+*.pid
+*.lock

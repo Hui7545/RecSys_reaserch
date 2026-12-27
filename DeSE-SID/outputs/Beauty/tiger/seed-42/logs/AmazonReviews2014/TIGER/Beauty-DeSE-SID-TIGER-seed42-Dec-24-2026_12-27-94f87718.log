@@ -1,0 +1,411 @@
+Thu 24 Dec 2026 12:27:50 INFO  Device: cuda
+Thu 24 Dec 2026 12:27:50 INFO  Config:
+{
+    "dataset": "AmazonReviews2014",
+    "model": "TIGER",
+    "num_proc": "1",
+    "eval_num_proc": "1",
+    "cache_dir": "/tmp/gris-repro-assets/cache",
+    "log_dir": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/logs",
+    "tensorboard_log_dir": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/tensorboard",
+    "ckpt_dir": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints",
+    "run_id": "Beauty-DeSE-SID-TIGER-seed42",
+    "rand_seed": "42",
+    "reproducibility": "True",
+    "train_batch_size": "512",
+    "eval_batch_size": "32",
+    "final_metrics_file": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/metrics.json",
+    "num_workers": "2",
+    "lr": "0.0003",
+    "weight_decay": "0.05",
+    "scheduler": "cosine",
+    "warmup_steps": "10000",
+    "steps": "None",
+    "epochs": "150",
+    "max_grad_norm": "1.0",
+    "eval_interval": "1",
+    "patience": "20",
+    "val_eval_user_limit": "0.2",
+    "val_on_test": "False",
+    "topk": "[5, 10]",
+    "metrics": "['recall', 'ndcg']",
+    "val_metric": "ndcg@10",
+    "category": "Beauty",
+    "metadata": "sentence",
+    "split": "leave_one_out",
+    "sent_emb_model": "sentence-transformers/sentence-t5-base",
+    "sent_emb_batch_size": "512",
+    "sent_emb_dim": "768",
+    "sent_emb_pca": "-1",
+    "rq_faiss": "False",
+    "faiss_omp_num_threads": "32",
+    "rq_n_codebooks": "5",
+    "rq_codebook_size": "[6, 36, 216, 1265, 95]",
+    "rqvae_hidden_sizes": "[512, 256, 128, 32]",
+    "rqvae_dropout": "0.0",
+    "rqvae_lr": "0.4",
+    "rqvae_batch_size": "1024",
+    "rqvae_epoch": "20000",
+    "rqvae_beta": "0.25",
+    "rqvae_verbose": "500",
+    "rqvae_low_usage_threshold": "-1",
+    "deduplicate_on_creation": "False",
+    "deduplicate_on_load": "False",
+    "n_user_tokens": "2000",
+    "max_item_seq_len": "20",
+    "num_beams": "20",
+    "num_layers": "4",
+    "num_decoder_layers": "4",
+    "d_model": "128",
+    "d_ff": "1024",
+    "num_heads": "6",
+    "d_kv": "64",
+    "dropout_rate": "0.1",
+    "activation_function": "relu",
+    "feed_forward_proj": "relu",
+    "sem_ids_path": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/Beauty.sem_ids",
+    "run_local_time": "Dec-24-2026_12-27",
+    "device": "cuda",
+    "use_ddp": "False",
+    "test_nrows": "None",
+    "resume_training": "False",
+    "accelerator": "<accelerate.accelerator.Accelerator object at 0x7ac006fa9ea0>"
+}
+Thu 24 Dec 2026 12:27:50 INFO  [DATASET] Amazon Reviews 2014 for category: Beauty
+Thu 24 Dec 2026 12:27:50 INFO  [DATASET] Reviews have been processed...
+Thu 24 Dec 2026 12:27:50 INFO  [DATASET] Metadata has been processed...
+Thu 24 Dec 2026 12:27:50 INFO  [Dataset] AmazonReviews2014
+	Number of users: 22364
+	Number of items: 12102
+	Number of interactions: 198502
+	Average item sequence length: 8.875961366481846
+Thu 24 Dec 2026 12:27:55 INFO  [TOKENIZER] Loading semantic IDs from /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/Beauty.sem_ids...
+Thu 24 Dec 2026 12:28:09 INFO  TIGER(
+  (t5): T5ForConditionalGeneration(
+    (shared): Embedding(3620, 128)
+    (encoder): T5Stack(
+      (embed_tokens): Embedding(3620, 128)
+      (block): ModuleList(
+        (0): T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+                (relative_attention_bias): Embedding(32, 6)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerFF(
+              (DenseReluDense): T5DenseActDense(
+                (wi): Linear(in_features=128, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=128, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): ReLU()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+        (1-3): 3 x T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerFF(
+              (DenseReluDense): T5DenseActDense(
+                (wi): Linear(in_features=128, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=128, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): ReLU()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+      )
+      (final_layer_norm): T5LayerNorm()
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+    (decoder): T5Stack(
+      (embed_tokens): Embedding(3620, 128)
+      (block): ModuleList(
+        (0): T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+                (relative_attention_bias): Embedding(32, 6)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerCrossAttention(
+              (EncDecAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (2): T5LayerFF(
+              (DenseReluDense): T5DenseActDense(
+                (wi): Linear(in_features=128, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=128, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): ReLU()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+        (1-3): 3 x T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerCrossAttention(
+              (EncDecAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (2): T5LayerFF(
+              (DenseReluDense): T5DenseActDense(
+                (wi): Linear(in_features=128, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=128, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): ReLU()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+      )
+      (final_layer_norm): T5LayerNorm()
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+    (lm_head): Linear(in_features=128, out_features=3620, bias=False)
+  )
+)
+Thu 24 Dec 2026 12:28:09 INFO  #Embedding parameters: 463360
+#Non-embedding parameters: 4459648
+#Total trainable parameters: 4923008
+
+Thu 24 Dec 2026 12:28:10 INFO  Validation evaluation limited to 4473 randomly sampled users/sequences out of 22363 using rand_seed=42.
+Thu 24 Dec 2026 12:29:27 INFO  [Epoch 1] Train Loss: 7.8007946070066225
+Thu 24 Dec 2026 12:29:41 INFO  [Epoch 1] Val Results: OrderedDict([('recall@5', 0.0), ('recall@10', 0.0), ('ndcg@5', 0.0), ('ndcg@10', 0.0)])
+Thu 24 Dec 2026 12:29:41 INFO  [Epoch 1] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 12:30:51 INFO  [Epoch 2] Train Loss: 5.684030295346034
+Thu 24 Dec 2026 12:31:04 INFO  [Epoch 2] Val Results: OrderedDict([('recall@5', 0.003800581209361553), ('recall@10', 0.00424770824611187), ('ndcg@5', 0.0024695219472050667), ('ndcg@10', 0.0026196835096925497)])
+Thu 24 Dec 2026 12:31:04 INFO  [Epoch 2] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 12:32:15 INFO  [Epoch 3] Train Loss: 4.569858755119116
+Thu 24 Dec 2026 12:32:28 INFO  [Epoch 3] Val Results: OrderedDict([('recall@5', 0.007824726402759552), ('recall@10', 0.01140174362808466), ('ndcg@5', 0.005050462670624256), ('ndcg@10', 0.006175576243549585)])
+Thu 24 Dec 2026 12:32:28 INFO  [Epoch 3] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 12:33:39 INFO  [Epoch 4] Train Loss: 3.9727317748830475
+Thu 24 Dec 2026 12:33:53 INFO  [Epoch 4] Val Results: OrderedDict([('recall@5', 0.011625307612121105), ('recall@10', 0.019897161051630974), ('ndcg@5', 0.007100281771272421), ('ndcg@10', 0.009718243964016438)])
+Thu 24 Dec 2026 12:33:53 INFO  [Epoch 4] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 12:35:04 INFO  [Epoch 5] Train Loss: 3.610949904074465
+Thu 24 Dec 2026 12:35:18 INFO  [Epoch 5] Val Results: OrderedDict([('recall@5', 0.013413816690444946), ('recall@10', 0.021909233182668686), ('ndcg@5', 0.008356100879609585), ('ndcg@10', 0.011126916855573654)])
+Thu 24 Dec 2026 12:35:18 INFO  [Epoch 5] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 12:36:29 INFO  [Epoch 6] Train Loss: 3.3416140877319216
+Thu 24 Dec 2026 12:36:43 INFO  [Epoch 6] Val Results: OrderedDict([('recall@5', 0.012743125669658184), ('recall@10', 0.026827633380889893), ('ndcg@5', 0.0087579395622015), ('ndcg@10', 0.013237206265330315)])
+Thu 24 Dec 2026 12:36:43 INFO  [Epoch 6] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 12:37:54 INFO  [Epoch 7] Train Loss: 3.1234327884035817
+Thu 24 Dec 2026 12:38:08 INFO  [Epoch 7] Val Results: OrderedDict([('recall@5', 0.016767270863056183), ('recall@10', 0.03018108569085598), ('ndcg@5', 0.010753306560218334), ('ndcg@10', 0.015015173703432083)])
+Thu 24 Dec 2026 12:38:08 INFO  [Epoch 7] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 12:39:19 INFO  [Epoch 8] Train Loss: 2.9279928476430097
+Thu 24 Dec 2026 12:39:33 INFO  [Epoch 8] Val Results: OrderedDict([('recall@5', 0.021909233182668686), ('recall@10', 0.03644086793065071), ('ndcg@5', 0.014233769848942757), ('ndcg@10', 0.018892236053943634)])
+Thu 24 Dec 2026 12:39:33 INFO  [Epoch 8] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 12:40:44 INFO  [Epoch 9] Train Loss: 2.752400117161673
+Thu 24 Dec 2026 12:40:57 INFO  [Epoch 9] Val Results: OrderedDict([('recall@5', 0.023921305313706398), ('recall@10', 0.04180639237165451), ('ndcg@5', 0.015765225514769554), ('ndcg@10', 0.021562347188591957)])
+Thu 24 Dec 2026 12:40:58 INFO  [Epoch 9] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 12:42:09 INFO  [Epoch 10] Train Loss: 2.587080892421856
+Thu 24 Dec 2026 12:42:22 INFO  [Epoch 10] Val Results: OrderedDict([('recall@5', 0.02861614152789116), ('recall@10', 0.04404202848672867), ('ndcg@5', 0.01824760250747204), ('ndcg@10', 0.023238738998770714)])
+Thu 24 Dec 2026 12:42:22 INFO  [Epoch 10] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 12:43:34 INFO  [Epoch 11] Train Loss: 2.4295270081160134
+Thu 24 Dec 2026 12:43:47 INFO  [Epoch 11] Val Results: OrderedDict([('recall@5', 0.029510395601391792), ('recall@10', 0.04448915645480156), ('ndcg@5', 0.019240910187363625), ('ndcg@10', 0.02406097762286663)])
+Thu 24 Dec 2026 12:43:47 INFO  [Epoch 11] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 12:44:58 INFO  [Epoch 12] Train Loss: 2.2853649080031575
+Thu 24 Dec 2026 12:45:12 INFO  [Epoch 12] Val Results: OrderedDict([('recall@5', 0.0317460335791111), ('recall@10', 0.0476190485060215), ('ndcg@5', 0.02117006853222847), ('ndcg@10', 0.026225807145237923)])
+Thu 24 Dec 2026 12:45:12 INFO  [Epoch 12] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 12:46:23 INFO  [Epoch 13] Train Loss: 2.1501561315143154
+Thu 24 Dec 2026 12:46:37 INFO  [Epoch 13] Val Results: OrderedDict([('recall@5', 0.0317460335791111), ('recall@10', 0.05141963064670563), ('ndcg@5', 0.021347137168049812), ('ndcg@10', 0.02771763689815998)])
+Thu 24 Dec 2026 12:46:37 INFO  [Epoch 13] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 12:47:48 INFO  [Epoch 14] Train Loss: 2.0304075627939246
+Thu 24 Dec 2026 12:48:02 INFO  [Epoch 14] Val Results: OrderedDict([('recall@5', 0.03264028578996658), ('recall@10', 0.05231388285756111), ('ndcg@5', 0.02131883054971695), ('ndcg@10', 0.02772284485399723)])
+Thu 24 Dec 2026 12:48:02 INFO  [Epoch 14] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 12:49:13 INFO  [Epoch 15] Train Loss: 1.9244165564325533
+Thu 24 Dec 2026 12:49:27 INFO  [Epoch 15] Val Results: OrderedDict([('recall@5', 0.034652359783649445), ('recall@10', 0.05544377490878105), ('ndcg@5', 0.021976513788104057), ('ndcg@10', 0.028676439076662064)])
+Thu 24 Dec 2026 12:49:27 INFO  [Epoch 15] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 12:50:38 INFO  [Epoch 16] Train Loss: 1.8327004338980648
+Thu 24 Dec 2026 12:50:51 INFO  [Epoch 16] Val Results: OrderedDict([('recall@5', 0.03509948402643204), ('recall@10', 0.05656159296631813), ('ndcg@5', 0.022813959047198296), ('ndcg@10', 0.029765544459223747)])
+Thu 24 Dec 2026 12:50:52 INFO  [Epoch 16] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 12:52:03 INFO  [Epoch 17] Train Loss: 1.7548903147998023
+Thu 24 Dec 2026 12:52:16 INFO  [Epoch 17] Val Results: OrderedDict([('recall@5', 0.036217302083969116), ('recall@10', 0.057902973145246506), ('ndcg@5', 0.024178268387913704), ('ndcg@10', 0.031117253005504608)])
+Thu 24 Dec 2026 12:52:16 INFO  [Epoch 17] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 12:53:28 INFO  [Epoch 18] Train Loss: 1.6892336342585226
+Thu 24 Dec 2026 12:53:41 INFO  [Epoch 18] Val Results: OrderedDict([('recall@5', 0.0368879958987236), ('recall@10', 0.06080929934978485), ('ndcg@5', 0.02372359111905098), ('ndcg@10', 0.03126528486609459)])
+Thu 24 Dec 2026 12:53:41 INFO  [Epoch 18] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 12:54:52 INFO  [Epoch 19] Train Loss: 1.6354059602499935
+Thu 24 Dec 2026 12:55:06 INFO  [Epoch 19] Val Results: OrderedDict([('recall@5', 0.03644086793065071), ('recall@10', 0.06416275352239609), ('ndcg@5', 0.022747062146663666), ('ndcg@10', 0.03156125918030739)])
+Thu 24 Dec 2026 12:55:06 INFO  [Epoch 19] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 12:56:17 INFO  [Epoch 20] Train Loss: 1.5887468380686838
+Thu 24 Dec 2026 12:56:30 INFO  [Epoch 20] Val Results: OrderedDict([('recall@5', 0.03957075625658035), ('recall@10', 0.06259781122207642), ('ndcg@5', 0.025317367166280746), ('ndcg@10', 0.03271600231528282)])
+Thu 24 Dec 2026 12:56:31 INFO  [Epoch 20] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 12:57:42 INFO  [Epoch 21] Train Loss: 1.550990313407512
+Thu 24 Dec 2026 12:57:55 INFO  [Epoch 21] Val Results: OrderedDict([('recall@5', 0.042029958218336105), ('recall@10', 0.06550413370132446), ('ndcg@5', 0.026665814220905304), ('ndcg@10', 0.034161292016506195)])
+Thu 24 Dec 2026 12:57:55 INFO  [Epoch 21] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 12:59:07 INFO  [Epoch 22] Train Loss: 1.5176406236010302
+Thu 24 Dec 2026 12:59:20 INFO  [Epoch 22] Val Results: OrderedDict([('recall@5', 0.03979432210326195), ('recall@10', 0.06460988521575928), ('ndcg@5', 0.025480065494775772), ('ndcg@10', 0.03356070816516876)])
+Thu 24 Dec 2026 13:00:31 INFO  [Epoch 23] Train Loss: 1.490313441373031
+Thu 24 Dec 2026 13:00:45 INFO  [Epoch 23] Val Results: OrderedDict([('recall@5', 0.040912140160799026), ('recall@10', 0.06595126539468765), ('ndcg@5', 0.025638572871685028), ('ndcg@10', 0.03372694551944733)])
+Thu 24 Dec 2026 13:01:56 INFO  [Epoch 24] Train Loss: 1.4676117345052935
+Thu 24 Dec 2026 13:02:09 INFO  [Epoch 24] Val Results: OrderedDict([('recall@5', 0.04538341239094734), ('recall@10', 0.07019896805286407), ('ndcg@5', 0.027375977486371994), ('ndcg@10', 0.03532788157463074)])
+Thu 24 Dec 2026 13:02:10 INFO  [Epoch 24] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 13:03:21 INFO  [Epoch 25] Train Loss: 1.4465405695169353
+Thu 24 Dec 2026 13:03:34 INFO  [Epoch 25] Val Results: OrderedDict([('recall@5', 0.042477086186409), ('recall@10', 0.0684104636311531), ('ndcg@5', 0.02667424827814102), ('ndcg@10', 0.03501042723655701)])
+Thu 24 Dec 2026 13:04:45 INFO  [Epoch 26] Train Loss: 1.4296081914975949
+Thu 24 Dec 2026 13:04:59 INFO  [Epoch 26] Val Results: OrderedDict([('recall@5', 0.043594904243946075), ('recall@10', 0.07243460416793823), ('ndcg@5', 0.027463745325803757), ('ndcg@10', 0.0367499515414238)])
+Thu 24 Dec 2026 13:04:59 INFO  [Epoch 26] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 13:06:10 INFO  [Epoch 27] Train Loss: 1.4134367328673485
+Thu 24 Dec 2026 13:06:23 INFO  [Epoch 27] Val Results: OrderedDict([('recall@5', 0.04694835841655731), ('recall@10', 0.07243460416793823), ('ndcg@5', 0.03054730035364628), ('ndcg@10', 0.03884663060307503)])
+Thu 24 Dec 2026 13:06:23 INFO  [Epoch 27] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 13:07:35 INFO  [Epoch 28] Train Loss: 1.3995801767022693
+Thu 24 Dec 2026 13:07:48 INFO  [Epoch 28] Val Results: OrderedDict([('recall@5', 0.04493628442287445), ('recall@10', 0.07064609974622726), ('ndcg@5', 0.030056733638048172), ('ndcg@10', 0.038265161216259)])
+Thu 24 Dec 2026 13:08:59 INFO  [Epoch 29] Train Loss: 1.388038522538508
+Thu 24 Dec 2026 13:09:13 INFO  [Epoch 29] Val Results: OrderedDict([('recall@5', 0.044712722301483154), ('recall@10', 0.07019896805286407), ('ndcg@5', 0.026940613985061646), ('ndcg@10', 0.03523989021778107)])
+Thu 24 Dec 2026 13:10:24 INFO  [Epoch 30] Train Loss: 1.376528679164931
+Thu 24 Dec 2026 13:10:37 INFO  [Epoch 30] Val Results: OrderedDict([('recall@5', 0.047842610627412796), ('recall@10', 0.07712944597005844), ('ndcg@5', 0.030221592634916306), ('ndcg@10', 0.03968295082449913)])
+Thu 24 Dec 2026 13:10:38 INFO  [Epoch 30] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 13:11:49 INFO  [Epoch 31] Train Loss: 1.367729197216405
+Thu 24 Dec 2026 13:12:02 INFO  [Epoch 31] Val Results: OrderedDict([('recall@5', 0.04448915645480156), ('recall@10', 0.0737759917974472), ('ndcg@5', 0.028249800205230713), ('ndcg@10', 0.03765581175684929)])
+Thu 24 Dec 2026 13:13:14 INFO  [Epoch 32] Train Loss: 1.3578893382261699
+Thu 24 Dec 2026 13:13:27 INFO  [Epoch 32] Val Results: OrderedDict([('recall@5', 0.04583054035902023), ('recall@10', 0.0737759917974472), ('ndcg@5', 0.028623277321457863), ('ndcg@10', 0.037619698792696)])
+Thu 24 Dec 2026 13:14:38 INFO  [Epoch 33] Train Loss: 1.349910662795783
+Thu 24 Dec 2026 13:14:52 INFO  [Epoch 33] Val Results: OrderedDict([('recall@5', 0.04583054035902023), ('recall@10', 0.0737759917974472), ('ndcg@5', 0.028115928173065186), ('ndcg@10', 0.037150900810956955)])
+Thu 24 Dec 2026 13:16:03 INFO  [Epoch 34] Train Loss: 1.3424589044852944
+Thu 24 Dec 2026 13:16:16 INFO  [Epoch 34] Val Results: OrderedDict([('recall@5', 0.044712722301483154), ('recall@10', 0.07109322398900986), ('ndcg@5', 0.02805778570473194), ('ndcg@10', 0.036591146141290665)])
+Thu 24 Dec 2026 13:17:28 INFO  [Epoch 35] Train Loss: 1.3351141891590816
+Thu 24 Dec 2026 13:17:41 INFO  [Epoch 35] Val Results: OrderedDict([('recall@5', 0.048513300716876984), ('recall@10', 0.07735300809144974), ('ndcg@5', 0.030234452337026596), ('ndcg@10', 0.03940149024128914)])
+Thu 24 Dec 2026 13:18:52 INFO  [Epoch 36] Train Loss: 1.3288105721603571
+Thu 24 Dec 2026 13:19:06 INFO  [Epoch 36] Val Results: OrderedDict([('recall@5', 0.047395482659339905), ('recall@10', 0.07623519003391266), ('ndcg@5', 0.029816461727023125), ('ndcg@10', 0.03905916213989258)])
+Thu 24 Dec 2026 13:20:17 INFO  [Epoch 37] Train Loss: 1.3234226986591917
+Thu 24 Dec 2026 13:20:30 INFO  [Epoch 37] Val Results: OrderedDict([('recall@5', 0.04717192053794861), ('recall@10', 0.07645875215530396), ('ndcg@5', 0.029569054022431374), ('ndcg@10', 0.03907282277941704)])
+Thu 24 Dec 2026 13:21:42 INFO  [Epoch 38] Train Loss: 1.316928957686814
+Thu 24 Dec 2026 13:21:55 INFO  [Epoch 38] Val Results: OrderedDict([('recall@5', 0.043594904243946075), ('recall@10', 0.07467024028301239), ('ndcg@5', 0.027651295065879822), ('ndcg@10', 0.03757485747337341)])
+Thu 24 Dec 2026 13:23:06 INFO  [Epoch 39] Train Loss: 1.3110820695120073
+Thu 24 Dec 2026 13:23:20 INFO  [Epoch 39] Val Results: OrderedDict([('recall@5', 0.048513300716876984), ('recall@10', 0.07467024028301239), ('ndcg@5', 0.03057432919740677), ('ndcg@10', 0.03899829462170601)])
+Thu 24 Dec 2026 13:24:31 INFO  [Epoch 40] Train Loss: 1.3069230689148958
+Thu 24 Dec 2026 13:24:44 INFO  [Epoch 40] Val Results: OrderedDict([('recall@5', 0.048513300716876984), ('recall@10', 0.07757657021284103), ('ndcg@5', 0.02884620614349842), ('ndcg@10', 0.038230691105127335)])
+Thu 24 Dec 2026 13:25:55 INFO  [Epoch 41] Train Loss: 1.3003563421709528
+Thu 24 Dec 2026 13:26:09 INFO  [Epoch 41] Val Results: OrderedDict([('recall@5', 0.04717192053794861), ('recall@10', 0.07578805834054947), ('ndcg@5', 0.029532551765441895), ('ndcg@10', 0.03877708688378334)])
+Thu 24 Dec 2026 13:27:20 INFO  [Epoch 42] Train Loss: 1.294605704596998
+Thu 24 Dec 2026 13:27:33 INFO  [Epoch 42] Val Results: OrderedDict([('recall@5', 0.047842610627412796), ('recall@10', 0.07556449621915817), ('ndcg@5', 0.029308827593922615), ('ndcg@10', 0.03829295560717583)])
+Thu 24 Dec 2026 13:28:45 INFO  [Epoch 43] Train Loss: 1.2894361557199798
+Thu 24 Dec 2026 13:28:58 INFO  [Epoch 43] Val Results: OrderedDict([('recall@5', 0.04650123044848442), ('recall@10', 0.07690587639808655), ('ndcg@5', 0.029204193502664566), ('ndcg@10', 0.03907312452793121)])
+Thu 24 Dec 2026 13:30:09 INFO  [Epoch 44] Train Loss: 1.2844274359454442
+Thu 24 Dec 2026 13:30:22 INFO  [Epoch 44] Val Results: OrderedDict([('recall@5', 0.04560697451233864), ('recall@10', 0.0793650820851326), ('ndcg@5', 0.029778756201267242), ('ndcg@10', 0.04064178094267845)])
+Thu 24 Dec 2026 13:30:23 INFO  [Epoch 44] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 13:31:34 INFO  [Epoch 45] Train Loss: 1.2789287260998083
+Thu 24 Dec 2026 13:31:47 INFO  [Epoch 45] Val Results: OrderedDict([('recall@5', 0.0476190485060215), ('recall@10', 0.07645875215530396), ('ndcg@5', 0.030904533341526985), ('ndcg@10', 0.04019865393638611)])
+Thu 24 Dec 2026 13:32:58 INFO  [Epoch 46] Train Loss: 1.2729095382913078
+Thu 24 Dec 2026 13:33:12 INFO  [Epoch 46] Val Results: OrderedDict([('recall@5', 0.04985468462109566), ('recall@10', 0.07623519003391266), ('ndcg@5', 0.031087543815374374), ('ndcg@10', 0.03959594666957855)])
+Thu 24 Dec 2026 13:34:23 INFO  [Epoch 47] Train Loss: 1.2691424454232598
+Thu 24 Dec 2026 13:34:36 INFO  [Epoch 47] Val Results: OrderedDict([('recall@5', 0.048513300716876984), ('recall@10', 0.0793650820851326), ('ndcg@5', 0.03005577251315117), ('ndcg@10', 0.039851803332567215)])
+Thu 24 Dec 2026 13:35:47 INFO  [Epoch 48] Train Loss: 1.2641514994291017
+Thu 24 Dec 2026 13:36:01 INFO  [Epoch 48] Val Results: OrderedDict([('recall@5', 0.04963111877441406), ('recall@10', 0.0791415125131607), ('ndcg@5', 0.031405914574861526), ('ndcg@10', 0.04085645452141762)])
+Thu 24 Dec 2026 13:36:01 INFO  [Epoch 48] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 13:37:12 INFO  [Epoch 49] Train Loss: 1.2586484437786651
+Thu 24 Dec 2026 13:37:26 INFO  [Epoch 49] Val Results: OrderedDict([('recall@5', 0.05432595685124397), ('recall@10', 0.08249496668577194), ('ndcg@5', 0.0344160720705986), ('ndcg@10', 0.04340354725718498)])
+Thu 24 Dec 2026 13:37:26 INFO  [Epoch 49] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 13:38:38 INFO  [Epoch 50] Train Loss: 1.2546101483853411
+Thu 24 Dec 2026 13:38:52 INFO  [Epoch 50] Val Results: OrderedDict([('recall@5', 0.052537448704242706), ('recall@10', 0.08115358650684357), ('ndcg@5', 0.03304819017648697), ('ndcg@10', 0.042342446744441986)])
+Thu 24 Dec 2026 13:40:03 INFO  [Epoch 51] Train Loss: 1.2492098372270162
+Thu 24 Dec 2026 13:40:17 INFO  [Epoch 51] Val Results: OrderedDict([('recall@5', 0.051643192768096924), ('recall@10', 0.08249496668577194), ('ndcg@5', 0.03263642638921738), ('ndcg@10', 0.04258110746741295)])
+Thu 24 Dec 2026 13:41:28 INFO  [Epoch 52] Train Loss: 1.2455684104318285
+Thu 24 Dec 2026 13:41:42 INFO  [Epoch 52] Val Results: OrderedDict([('recall@5', 0.05499664694070816), ('recall@10', 0.08070646226406097), ('ndcg@5', 0.035549912601709366), ('ndcg@10', 0.04367278143763542)])
+Thu 24 Dec 2026 13:41:42 INFO  [Epoch 52] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 13:42:54 INFO  [Epoch 53] Train Loss: 1.241562971809031
+Thu 24 Dec 2026 13:43:09 INFO  [Epoch 53] Val Results: OrderedDict([('recall@5', 0.052761010825634), ('recall@10', 0.08160071820020676), ('ndcg@5', 0.03351663425564766), ('ndcg@10', 0.042734675109386444)])
+Thu 24 Dec 2026 13:44:20 INFO  [Epoch 54] Train Loss: 1.2365575824730126
+Thu 24 Dec 2026 13:44:35 INFO  [Epoch 54] Val Results: OrderedDict([('recall@5', 0.05432595685124397), ('recall@10', 0.08249496668577194), ('ndcg@5', 0.0350014753639698), ('ndcg@10', 0.04404941946268082)])
+Thu 24 Dec 2026 13:44:35 INFO  [Epoch 54] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 13:45:46 INFO  [Epoch 55] Train Loss: 1.2319945444856637
+Thu 24 Dec 2026 13:46:00 INFO  [Epoch 55] Val Results: OrderedDict([('recall@5', 0.052537448704242706), ('recall@10', 0.0845070406794548), ('ndcg@5', 0.03397781774401665), ('ndcg@10', 0.04421408101916313)])
+Thu 24 Dec 2026 13:46:01 INFO  [Epoch 55] Saved model checkpoint to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 13:47:12 INFO  [Epoch 56] Train Loss: 1.2273187391488933
+Thu 24 Dec 2026 13:47:26 INFO  [Epoch 56] Val Results: OrderedDict([('recall@5', 0.04650123044848442), ('recall@10', 0.08204784244298935), ('ndcg@5', 0.030280666425824165), ('ndcg@10', 0.04173227772116661)])
+Thu 24 Dec 2026 13:48:37 INFO  [Epoch 57] Train Loss: 1.2229506760719686
+Thu 24 Dec 2026 13:48:51 INFO  [Epoch 57] Val Results: OrderedDict([('recall@5', 0.050078246742486954), ('recall@10', 0.08115358650684357), ('ndcg@5', 0.03142353147268295), ('ndcg@10', 0.04133028909564018)])
+Thu 24 Dec 2026 13:50:02 INFO  [Epoch 58] Train Loss: 1.2190047734442389
+Thu 24 Dec 2026 13:50:16 INFO  [Epoch 58] Val Results: OrderedDict([('recall@5', 0.054773081094026566), ('recall@10', 0.08204784244298935), ('ndcg@5', 0.03531385958194733), ('ndcg@10', 0.04397962614893913)])
+Thu 24 Dec 2026 13:51:27 INFO  [Epoch 59] Train Loss: 1.2149341959897646
+Thu 24 Dec 2026 13:51:41 INFO  [Epoch 59] Val Results: OrderedDict([('recall@5', 0.05343170091509819), ('recall@10', 0.08093002438545227), ('ndcg@5', 0.03461197018623352), ('ndcg@10', 0.0434337817132473)])
+Thu 24 Dec 2026 13:52:52 INFO  [Epoch 60] Train Loss: 1.210727251457333
+Thu 24 Dec 2026 13:53:06 INFO  [Epoch 60] Val Results: OrderedDict([('recall@5', 0.05432595685124397), ('recall@10', 0.08115358650684357), ('ndcg@5', 0.03467565402388573), ('ndcg@10', 0.04331400245428085)])
+Thu 24 Dec 2026 13:54:17 INFO  [Epoch 61] Train Loss: 1.2051570127910214
+Thu 24 Dec 2026 13:54:31 INFO  [Epoch 61] Val Results: OrderedDict([('recall@5', 0.052090320736169815), ('recall@10', 0.08271853625774384), ('ndcg@5', 0.033661022782325745), ('ndcg@10', 0.043513402342796326)])
+Thu 24 Dec 2026 13:55:42 INFO  [Epoch 62] Train Loss: 1.2024899011456085
+Thu 24 Dec 2026 13:55:57 INFO  [Epoch 62] Val Results: OrderedDict([('recall@5', 0.05074893683195114), ('recall@10', 0.08316566050052643), ('ndcg@5', 0.03324224054813385), ('ndcg@10', 0.04373648017644882)])
+Thu 24 Dec 2026 13:57:08 INFO  [Epoch 63] Train Loss: 1.1977128500140595
+Thu 24 Dec 2026 13:57:22 INFO  [Epoch 63] Val Results: OrderedDict([('recall@5', 0.05186675488948822), ('recall@10', 0.08316566050052643), ('ndcg@5', 0.034068673849105835), ('ndcg@10', 0.044125594198703766)])
+Thu 24 Dec 2026 13:58:33 INFO  [Epoch 64] Train Loss: 1.194135708103848
+Thu 24 Dec 2026 13:58:47 INFO  [Epoch 64] Val Results: OrderedDict([('recall@5', 0.051643192768096924), ('recall@10', 0.08093002438545227), ('ndcg@5', 0.03323176130652428), ('ndcg@10', 0.04263385757803917)])
+Thu 24 Dec 2026 13:59:58 INFO  [Epoch 65] Train Loss: 1.190630458672223
+Thu 24 Dec 2026 14:00:12 INFO  [Epoch 65] Val Results: OrderedDict([('recall@5', 0.05454951897263527), ('recall@10', 0.08070646226406097), ('ndcg@5', 0.03363018110394478), ('ndcg@10', 0.042124032974243164)])
+Thu 24 Dec 2026 14:01:23 INFO  [Epoch 66] Train Loss: 1.1861559630368006
+Thu 24 Dec 2026 14:01:38 INFO  [Epoch 66] Val Results: OrderedDict([('recall@5', 0.052761010825634), ('recall@10', 0.08070646226406097), ('ndcg@5', 0.033184897154569626), ('ndcg@10', 0.04211128503084183)])
+Thu 24 Dec 2026 14:02:49 INFO  [Epoch 67] Train Loss: 1.1806138939430741
+Thu 24 Dec 2026 14:03:04 INFO  [Epoch 67] Val Results: OrderedDict([('recall@5', 0.050525374710559845), ('recall@10', 0.07712944597005844), ('ndcg@5', 0.03308993950486183), ('ndcg@10', 0.04160255938768387)])
+Thu 24 Dec 2026 14:04:15 INFO  [Epoch 68] Train Loss: 1.1778371797925304
+Thu 24 Dec 2026 14:04:30 INFO  [Epoch 68] Val Results: OrderedDict([('recall@5', 0.05410239100456238), ('recall@10', 0.0791415125131607), ('ndcg@5', 0.03443252667784691), ('ndcg@10', 0.0425235889852047)])
+Thu 24 Dec 2026 14:05:41 INFO  [Epoch 69] Train Loss: 1.1743075253898532
+Thu 24 Dec 2026 14:05:56 INFO  [Epoch 69] Val Results: OrderedDict([('recall@5', 0.04963111877441406), ('recall@10', 0.08048290014266968), ('ndcg@5', 0.031719136983156204), ('ndcg@10', 0.04159790650010109)])
+Thu 24 Dec 2026 14:07:07 INFO  [Epoch 70] Train Loss: 1.16955821245097
+Thu 24 Dec 2026 14:07:22 INFO  [Epoch 70] Val Results: OrderedDict([('recall@5', 0.05231388285756111), ('recall@10', 0.08048290014266968), ('ndcg@5', 0.032842934131622314), ('ndcg@10', 0.041801732033491135)])
+Thu 24 Dec 2026 14:08:34 INFO  [Epoch 71] Train Loss: 1.1656722465841687
+Thu 24 Dec 2026 14:08:47 INFO  [Epoch 71] Val Results: OrderedDict([('recall@5', 0.05454951897263527), ('recall@10', 0.08048290014266968), ('ndcg@5', 0.03431223705410957), ('ndcg@10', 0.042650140821933746)])
+Thu 24 Dec 2026 14:09:59 INFO  [Epoch 72] Train Loss: 1.1618843834687764
+Thu 24 Dec 2026 14:10:13 INFO  [Epoch 72] Val Results: OrderedDict([('recall@5', 0.05186675488948822), ('recall@10', 0.08316566050052643), ('ndcg@5', 0.03324592858552933), ('ndcg@10', 0.043397776782512665)])
+Thu 24 Dec 2026 14:11:24 INFO  [Epoch 73] Train Loss: 1.1570961229532146
+Thu 24 Dec 2026 14:11:38 INFO  [Epoch 73] Val Results: OrderedDict([('recall@5', 0.05343170091509819), ('recall@10', 0.08182428032159805), ('ndcg@5', 0.03360553830862045), ('ndcg@10', 0.04277591034770012)])
+Thu 24 Dec 2026 14:12:50 INFO  [Epoch 74] Train Loss: 1.1543111490368378
+Thu 24 Dec 2026 14:13:03 INFO  [Epoch 74] Val Results: OrderedDict([('recall@5', 0.05119606480002403), ('recall@10', 0.07802369445562363), ('ndcg@5', 0.03237210959196091), ('ndcg@10', 0.04106244072318077)])
+Thu 24 Dec 2026 14:14:14 INFO  [Epoch 75] Train Loss: 1.1496848113805866
+Thu 24 Dec 2026 14:14:28 INFO  [Epoch 75] Val Results: OrderedDict([('recall@5', 0.052090320736169815), ('recall@10', 0.0795886442065239), ('ndcg@5', 0.03348451107740402), ('ndcg@10', 0.042364008724689484)])
+Thu 24 Dec 2026 14:14:28 INFO  Early stopping at epoch 75
+Thu 24 Dec 2026 14:14:28 INFO  Best epoch: 55, Best val score: 0.04421408101916313
+Thu 24 Dec 2026 14:14:28 INFO  Loaded best model checkpoint from /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/checkpoints/Beauty-DeSE-SID-TIGER-seed42-Dec-24-2026_12-27-94f87718.pth
+Thu 24 Dec 2026 14:15:37 INFO  Saved final test metrics JSON to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/tiger/seed-42/metrics.json
+Thu 24 Dec 2026 14:15:37 INFO  Test Results: OrderedDict([('recall@5', 0.04024504870176315), ('recall@10', 0.06287170946598053), ('ndcg@5', 0.026091651991009712), ('ndcg@10', 0.033370524644851685)])

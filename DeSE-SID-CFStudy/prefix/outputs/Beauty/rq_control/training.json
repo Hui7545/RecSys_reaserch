@@ -1,0 +1,110 @@
+{
+  "method": "rqvae_archived_five_digit_control",
+  "dataset": "Amazon Reviews 2014 Beauty 5-core",
+  "encoder": "sentence-transformers/sentence-t5-base",
+  "embedding_shape": [
+    12101,
+    768
+  ],
+  "embedding_revision": "fc5d4628481afbbaaacd7af6bb07cf9d3865f781",
+  "split": {
+    "users": 22363,
+    "items": 12101,
+    "interactions": 198502,
+    "train_interactions": 153776,
+    "validation_targets": 22363,
+    "test_targets": 22363,
+    "train_catalog_size": 12068,
+    "train_adjacent_pairs": 131413,
+    "undirected_edges": 111649,
+    "undirected_weight": 131413,
+    "holdout_per_user": 2
+  },
+  "rq_source": {
+    "table": {
+      "path": "/mnt/home/lxh/RecModel-Analysis/paper/GrIS/results/per_seed/Beauty/tiger/seed-42/items.sem_ids",
+      "size": 414374,
+      "sha256": "1c7e22868e045babcb7b378a370a7974eb423caa087dc42266e20eb196b37235"
+    },
+    "manifest_sha256": "f40d27a4c54a73d300c96a94a5338f198f1437a7501398c72eb0783a7460efcc",
+    "quantizer_checkpoint": {
+      "path": "/mnt/home/lxh/RecModel-Analysis/paper/GrIS/results/per_seed/Beauty/tiger/seed-42/checkpoints/rqvae-best-collision.pth",
+      "size": 14070833,
+      "sha256": "1a4549cdb45a9ced5836cfec384def8588e839b254807ca5ddbbefee86876c86"
+    },
+    "quantizer": {
+      "epochs": 20000,
+      "eval_step": 100,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 1024,
+      "layers": [
+        512,
+        256,
+        128,
+        64
+      ],
+      "quant_loss_weight": 0.25,
+      "e_dim": 32,
+      "num_emb_list": [
+        256,
+        256,
+        256,
+        256
+      ]
+    },
+    "full_catalog_kmeans": true,
+    "seed": 42,
+    "inputs_sha256": {
+      "Beauty.json": "1a945ca791afdbab70d824c6961631141501f44784c2a3ba199c73f9427e2922",
+      "sentence-t5-base.json": "3ed734aa8f0df3a9ea848aa024ed6f84561461dd534c363bdcbe3974d0164c30",
+      "protocol.json": "44554afe1083ddfa0810a18bbb4a615be1500c80089eee347e5f81e412b52aeb",
+      "Beauty.emb-sentence-t5-base-td.npy": "17d8d4253acb28e039d753862048f825aa7ff1aaa37b20227def00c9b4727a2c",
+      "Beauty.inter.json": "ee5a1dbca3c8fb7651322f5b04f7a3965da655d01f6e80d366e4d60ac116b08c",
+      "id_mapping.json": "4d88fede709699e3415962419728b07dc8600140ebc000484dd371c81f66a0be"
+    }
+  },
+  "dese_reference_sid_sha256": "0fd628bf5c2998f81dc9a12527c8a5fd171d2488928b44abf1cd9d65525ec52f",
+  "dese_reference_config_sha256": "d6dca0564ad4ac2811193c7554a8d4258e9d137fe08d523e4744d3000f00d003",
+  "preprocessing_sha256": {
+    "all_seqs.json": "63aae9eebdca932c8b379ca3aafe7a5e2e7303ea08a8032973c32b772d880c45",
+    "id_mapping.json": "4d88fede709699e3415962419728b07dc8600140ebc000484dd371c81f66a0be",
+    "metadata.sentence.json": "94c01bae4513fdda2435f1d33e0a141ccabf8fdf58cf2fd2d8adda2ee742f5bd",
+    "Beauty.inter.json": "ee5a1dbca3c8fb7651322f5b04f7a3965da655d01f6e80d366e4d60ac116b08c",
+    "item_raw2id.mapping.json": "57f25a0918c00ebd1dd30374f2cdcd9f45571a0488d181ce02b918d0fdcb80e1"
+  },
+  "dese_input_sha256": {
+    "items.json": "9dc382bb37fe5ca4801c8ddba77c9317a441ddec5be22bf06970fdef6b46afdf",
+    "texts.json": "1a81506b8a6c37b1f96dc95a7bd5003931895b629a65e87f5af5cc8fe8acb03b",
+    "Beauty.inter.json": "ee5a1dbca3c8fb7651322f5b04f7a3965da655d01f6e80d366e4d60ac116b08c",
+    "Beauty.emb-sentence-t5-base-td.npy": "17d8d4253acb28e039d753862048f825aa7ff1aaa37b20227def00c9b4727a2c"
+  },
+  "training_graph": "none",
+  "cf_objective": false,
+  "leaf_order": "zero-based catalog index order within each full four-digit prefix",
+  "level_tokens_shared_across_parents": true,
+  "tiger": {
+    "allocated_sid_widths": [
+      256,
+      256,
+      256,
+      256,
+      511
+    ],
+    "actual_sid_widths": [
+      256,
+      256,
+      256,
+      256,
+      2
+    ],
+    "vocab_size": 3537,
+    "parameters": 4912384,
+    "world_size_for_training": 4,
+    "validation_users": 4473,
+    "verification_device": "cpu"
+  },
+  "exported_sid_sha256": "d70540f92a1b15bd0af28ef477afc965b45c718d219c5af651e6519a729457a1",
+  "export_code_sha256": "d66f880e2b7485e1ed6dcb5c11d9d42ff3e5197d61665364311b096b656d4be7",
+  "trainer_code_sha256": "4fb1d61a9d488650dbfaca41e32066b8a49eb109633cb592376c394928d656c6"
+}

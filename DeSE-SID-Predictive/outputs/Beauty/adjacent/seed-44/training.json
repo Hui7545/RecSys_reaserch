@@ -1,0 +1,183 @@
+{
+  "dataset": "Amazon Reviews 2014 Beauty 5-core",
+  "split": {
+    "users": 22363,
+    "items": 12101,
+    "interactions": 198502,
+    "train_interactions": 153776,
+    "validation_targets": 22363,
+    "test_targets": 22363,
+    "train_catalog_size": 12068,
+    "train_adjacent_pairs": 131413,
+    "undirected_edges": 111649,
+    "undirected_weight": 131413,
+    "holdout_per_user": 2
+  },
+  "encoder": "sentence-transformers/sentence-t5-base",
+  "embedding_shape": [
+    12101,
+    768
+  ],
+  "name": "all-seed-44-lambda-1",
+  "seed": 44,
+  "lambda": 1.0,
+  "scope": "all",
+  "alpha": 4.0,
+  "trials": 8,
+  "rounds": 5,
+  "history": [
+    {
+      "entropy": 9.636829847312583,
+      "cross_fit_nll": 11.5624853623851,
+      "cross_fit_flat": 13.359667631098425,
+      "loss": 7.8396475785992585
+    },
+    {
+      "epoch": 1,
+      "moves": {
+        "4": {
+          "swaps": 3379,
+          "gain": 0.058957942683873756
+        },
+        "3": {
+          "swaps": 436,
+          "gain": 0.04112599423579982
+        },
+        "2": {
+          "swaps": 66,
+          "gain": 0.047822396552529824
+        },
+        "1": {
+          "swaps": 7,
+          "gain": 0.04695992764758372
+        }
+      },
+      "entropy": 9.533950017474305,
+      "cross_fit_nll": 11.470498931103673,
+      "cross_fit_flat": 13.359667631098425,
+      "loss": 7.644781317479554
+    },
+    {
+      "epoch": 2,
+      "moves": {
+        "4": {
+          "swaps": 1911,
+          "gain": 0.028486209326746267
+        },
+        "3": {
+          "swaps": 266,
+          "gain": 0.02262904989592357
+        },
+        "2": {
+          "swaps": 26,
+          "gain": 0.00847018624591932
+        },
+        "1": {
+          "swaps": 12,
+          "gain": 0.031260175372250676
+        }
+      },
+      "entropy": 9.489433226168025,
+      "cross_fit_nll": 11.424170101569096,
+      "cross_fit_flat": 13.359667631098425,
+      "loss": 7.553935696638696
+    },
+    {
+      "epoch": 3,
+      "moves": {
+        "4": {
+          "swaps": 1264,
+          "gain": 0.01571295565191309
+        },
+        "3": {
+          "swaps": 211,
+          "gain": 0.01172972695170706
+        },
+        "2": {
+          "swaps": 36,
+          "gain": 0.00815677874095791
+        },
+        "1": {
+          "swaps": 1,
+          "gain": 0.004980144661684616
+        }
+      },
+      "entropy": 9.470094617624419,
+      "cross_fit_nll": 11.402929104106429,
+      "cross_fit_flat": 13.359667631098425,
+      "loss": 7.513356090632422
+    },
+    {
+      "epoch": 4,
+      "moves": {
+        "4": {
+          "swaps": 916,
+          "gain": 0.011899218604348357
+        },
+        "3": {
+          "swaps": 177,
+          "gain": 0.006930389275679935
+        },
+        "2": {
+          "swaps": 24,
+          "gain": 0.005878123898763777
+        },
+        "1": {
+          "swaps": 4,
+          "gain": 0.012978367475600106
+        }
+      },
+      "entropy": 9.449119388575813,
+      "cross_fit_nll": 11.386218233900637,
+      "cross_fit_flat": 13.359667631098425,
+      "loss": 7.475669991378025
+    },
+    {
+      "epoch": 5,
+      "moves": {
+        "4": {
+          "swaps": 723,
+          "gain": 0.0072681380005796496
+        },
+        "3": {
+          "swaps": 147,
+          "gain": 0.008456890040172386
+        },
+        "2": {
+          "swaps": 13,
+          "gain": 0.0036424617230694286
+        },
+        "1": {
+          "swaps": 1,
+          "gain": 0.0012239971189742516
+        }
+      },
+      "entropy": 9.437311486951614,
+      "cross_fit_nll": 11.377434648642016,
+      "cross_fit_flat": 13.359667631098425,
+      "loss": 7.455078504495205
+    }
+  ],
+  "validation": {
+    "nll": 12.172960385257992,
+    "step_bits": [
+      1.9021087995667747,
+      2.1066879319813956,
+      2.4225552082018633,
+      2.540846789376083,
+      3.200761656131764
+    ],
+    "backoff_nll": 13.149882573034418,
+    "prefix_gain": [
+      0.44522326981343185,
+      0.6733503651034414,
+      0.6935506923359654,
+      0.496715325600842
+    ]
+  },
+  "method": "cross_fitted_predictive_structural_entropy",
+  "init": "base",
+  "user_split_seed": 2026,
+  "max_lag": 1,
+  "leaf_order": "catalog_index"
+}

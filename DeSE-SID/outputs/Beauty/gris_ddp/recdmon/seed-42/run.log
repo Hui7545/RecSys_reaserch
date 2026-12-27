@@ -1,0 +1,385 @@
+/mnt/home/lxh/miniconda3/envs/mit/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+[rank3]:[W1225 15:30:35.482028643 ProcessGroupNCCL.cpp:5023] [PG ID 0 PG GUID 0 Rank 3]  using GPU 3 as device used by this process is currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. You can specify device_id in init_process_group() to force use of a particular device.
+/mnt/home/lxh/miniconda3/envs/mit/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+[rank1]:[W1225 15:30:35.489282724 ProcessGroupNCCL.cpp:5023] [PG ID 0 PG GUID 0 Rank 1]  using GPU 1 as device used by this process is currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. You can specify device_id in init_process_group() to force use of a particular device.
+INFO:root:Device: cuda
+INFO:root:Config:
+{
+    "dataset": "AmazonReviews2014",
+    "model": "TIGER",
+    "num_proc": "1",
+    "eval_num_proc": "1",
+    "cache_dir": "/tmp/gris-repro-assets/cache",
+    "log_dir": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/gris_ddp/recdmon/seed-42/logs",
+    "tensorboard_log_dir": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/gris_ddp/recdmon/seed-42/tensorboard",
+    "ckpt_dir": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/gris_ddp/recdmon/seed-42/checkpoints",
+    "run_id": "Beauty-GrIS-Qwen-DDP-seed42",
+    "rand_seed": "42",
+    "reproducibility": "True",
+    "train_batch_size": "512",
+    "eval_batch_size": "32",
+    "final_metrics_file": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/gris_ddp/recdmon/seed-42/metrics.json",
+    "num_workers": "2",
+    "lr": "0.0003",
+    "weight_decay": "0.05",
+    "scheduler": "cosine",
+    "warmup_steps": "10000",
+    "steps": "None",
+    "epochs": "150",
+    "max_grad_norm": "1.0",
+    "eval_interval": "1",
+    "patience": "20",
+    "val_eval_user_limit": "0.2",
+    "val_on_test": "False",
+    "topk": "[5, 10]",
+    "metrics": "['recall', 'ndcg']",
+    "val_metric": "ndcg@10",
+    "category": "Beauty",
+    "metadata": "sentence",
+    "split": "leave_one_out",
+    "sent_emb_model": "sentence-transformers/sentence-t5-base",
+    "sent_emb_batch_size": "512",
+    "sent_emb_dim": "768",
+    "sent_emb_pca": "-1",
+    "rq_faiss": "False",
+    "faiss_omp_num_threads": "32",
+    "rq_n_codebooks": "5",
+    "rq_codebook_size": "[6, 35, 210, 1235, 49]",
+    "rqvae_hidden_sizes": "[512, 256, 128, 32]",
+    "rqvae_dropout": "0.0",
+    "rqvae_lr": "0.4",
+    "rqvae_batch_size": "1024",
+    "rqvae_epoch": "20000",
+    "rqvae_beta": "0.25",
+    "rqvae_verbose": "500",
+    "rqvae_low_usage_threshold": "-1",
+    "deduplicate_on_creation": "False",
+    "deduplicate_on_load": "False",
+    "n_user_tokens": "2000",
+    "max_item_seq_len": "20",
+    "num_beams": "20",
+    "num_layers": "4",
+    "num_decoder_layers": "4",
+    "d_model": "128",
+    "d_ff": "1024",
+    "num_heads": "6",
+    "d_kv": "64",
+    "dropout_rate": "0.1",
+    "activation_function": "relu",
+    "feed_forward_proj": "relu",
+    "sem_ids_path": "/mnt/home/lxh/RecModel-Analysis/paper/GrIS/results/per_seed/Beauty/recdmon/seed-42/items.sem_ids",
+    "run_local_time": "Dec-25-2026_15-30",
+    "device": "cuda",
+    "use_ddp": "True",
+    "test_nrows": "None",
+    "resume_training": "False",
+    "accelerator": "<accelerate.accelerator.Accelerator object at 0x762ecdab5c30>"
+}
+INFO:root:[DATASET] Amazon Reviews 2014 for category: Beauty
+/mnt/home/lxh/miniconda3/envs/mit/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+[rank0]:[W1225 15:30:35.582752576 ProcessGroupNCCL.cpp:5023] [PG ID 0 PG GUID 0 Rank 0]  using GPU 0 as device used by this process is currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. You can specify device_id in init_process_group() to force use of a particular device.
+/mnt/home/lxh/miniconda3/envs/mit/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+[rank2]:[W1225 15:30:35.592009729 ProcessGroupNCCL.cpp:5023] [PG ID 0 PG GUID 0 Rank 2]  using GPU 2 as device used by this process is currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. You can specify device_id in init_process_group() to force use of a particular device.
+INFO:root:[DATASET] Reviews have been processed...
+INFO:root:[DATASET] Metadata has been processed...
+INFO:root:[Dataset] AmazonReviews2014
+	Number of users: 22364
+	Number of items: 12102
+	Number of interactions: 198502
+	Average item sequence length: 8.875961366481846
+INFO:root:[TOKENIZER] Loading semantic IDs from /mnt/home/lxh/RecModel-Analysis/paper/GrIS/results/per_seed/Beauty/recdmon/seed-42/items.sem_ids...
+/mnt/home/lxh/miniconda3/envs/mit/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/mnt/home/lxh/miniconda3/envs/mit/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/mnt/home/lxh/miniconda3/envs/mit/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/mnt/home/lxh/miniconda3/envs/mit/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+INFO:root:TIGER(
+  (t5): T5ForConditionalGeneration(
+    (shared): Embedding(3537, 128)
+    (encoder): T5Stack(
+      (embed_tokens): Embedding(3537, 128)
+      (block): ModuleList(
+        (0): T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+                (relative_attention_bias): Embedding(32, 6)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerFF(
+              (DenseReluDense): T5DenseActDense(
+                (wi): Linear(in_features=128, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=128, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): ReLU()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+        (1-3): 3 x T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerFF(
+              (DenseReluDense): T5DenseActDense(
+                (wi): Linear(in_features=128, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=128, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): ReLU()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+      )
+      (final_layer_norm): T5LayerNorm()
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+    (decoder): T5Stack(
+      (embed_tokens): Embedding(3537, 128)
+      (block): ModuleList(
+        (0): T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+                (relative_attention_bias): Embedding(32, 6)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerCrossAttention(
+              (EncDecAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (2): T5LayerFF(
+              (DenseReluDense): T5DenseActDense(
+                (wi): Linear(in_features=128, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=128, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): ReLU()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+        (1-3): 3 x T5Block(
+          (layer): ModuleList(
+            (0): T5LayerSelfAttention(
+              (SelfAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (1): T5LayerCrossAttention(
+              (EncDecAttention): T5Attention(
+                (q): Linear(in_features=128, out_features=384, bias=False)
+                (k): Linear(in_features=128, out_features=384, bias=False)
+                (v): Linear(in_features=128, out_features=384, bias=False)
+                (o): Linear(in_features=384, out_features=128, bias=False)
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+            (2): T5LayerFF(
+              (DenseReluDense): T5DenseActDense(
+                (wi): Linear(in_features=128, out_features=1024, bias=False)
+                (wo): Linear(in_features=1024, out_features=128, bias=False)
+                (dropout): Dropout(p=0.1, inplace=False)
+                (act): ReLU()
+              )
+              (layer_norm): T5LayerNorm()
+              (dropout): Dropout(p=0.1, inplace=False)
+            )
+          )
+        )
+      )
+      (final_layer_norm): T5LayerNorm()
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+    (lm_head): Linear(in_features=128, out_features=3537, bias=False)
+  )
+)
+INFO:root:#Embedding parameters: 452736
+#Non-embedding parameters: 4459648
+#Total trainable parameters: 4912384
+
+INFO:root:Validation evaluation limited to 4473 randomly sampled users/sequences out of 22363 using rand_seed=42.
+INFO:root:DDP ready: 4 GPUs, 4912384 parameters, 257 steps/epoch, 4473 validation users, 22363 test users
+2026-12-25 15:30:56.805914: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1798183856.826019 2166920 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1798183856.831765 2166920 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1798183856.849198 2166920 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1798183856.849222 2166920 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1798183856.849227 2166920 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1798183856.849230 2166920 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+2026-12-25 15:30:56.854090: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/lxh/.local/lib/python3.10/site-packages/tensorboard/compat/__init__.py", line 42, in tf
+[rank0]:     from tensorboard.compat import notf  # noqa: F401
+[rank0]: ImportError: cannot import name 'notf' from 'tensorboard.compat' (/home/lxh/.local/lib/python3.10/site-packages/tensorboard/compat/__init__.py)
+
+[rank0]: During handling of the above exception, another exception occurred:
+
+[rank0]: AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/lxh/.local/lib/python3.10/site-packages/tensorboard/compat/__init__.py", line 42, in tf
+[rank0]:     from tensorboard.compat import notf  # noqa: F401
+[rank0]: ImportError: cannot import name 'notf' from 'tensorboard.compat' (/home/lxh/.local/lib/python3.10/site-packages/tensorboard/compat/__init__.py)
+
+[rank0]: During handling of the above exception, another exception occurred:
+
+[rank0]: AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/lxh/.local/lib/python3.10/site-packages/tensorboard/compat/__init__.py", line 42, in tf
+[rank0]:     from tensorboard.compat import notf  # noqa: F401
+[rank0]: ImportError: cannot import name 'notf' from 'tensorboard.compat' (/home/lxh/.local/lib/python3.10/site-packages/tensorboard/compat/__init__.py)
+
+[rank0]: During handling of the above exception, another exception occurred:
+
+[rank0]: AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/lxh/.local/lib/python3.10/site-packages/tensorboard/compat/__init__.py", line 42, in tf
+[rank0]:     from tensorboard.compat import notf  # noqa: F401
+[rank0]: ImportError: cannot import name 'notf' from 'tensorboard.compat' (/home/lxh/.local/lib/python3.10/site-packages/tensorboard/compat/__init__.py)
+
+[rank0]: During handling of the above exception, another exception occurred:
+
+[rank0]: AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/lxh/.local/lib/python3.10/site-packages/tensorboard/compat/__init__.py", line 42, in tf
+[rank0]:     from tensorboard.compat import notf  # noqa: F401
+[rank0]: ImportError: cannot import name 'notf' from 'tensorboard.compat' (/home/lxh/.local/lib/python3.10/site-packages/tensorboard/compat/__init__.py)
+
+[rank0]: During handling of the above exception, another exception occurred:
+
+[rank0]: AttributeError: 'MessageFactory' object has no attribute 'GetPrototype'
+INFO:root:Epoch 1/150 loss=7.58224 val={'recall@5': 0.0, 'recall@10': 0.0, 'ndcg@5': 0.0, 'ndcg@10': 0.0} best=1 steps=257 seconds=33.67
+INFO:root:Epoch 2/150 loss=5.64841 val={'recall@5': 0.00044712721137329936, 'recall@10': 0.0013413815759122372, 'ndcg@5': 0.0002080654085148126, 'ndcg@10': 0.0004962533712387085} best=2 steps=514 seconds=33.88
+INFO:root:Epoch 3/150 loss=4.58417 val={'recall@5': 0.010954616591334343, 'recall@10': 0.018332215026021004, 'ndcg@5': 0.0066550010815262794, 'ndcg@10': 0.00906109157949686} best=3 steps=771 seconds=32.83
+INFO:root:Epoch 4/150 loss=4.07223 val={'recall@5': 0.01699083298444748, 'recall@10': 0.028839705511927605, 'ndcg@5': 0.011113557033240795, 'ndcg@10': 0.01494280993938446} best=4 steps=1028 seconds=32.92
+INFO:root:Epoch 5/150 loss=3.72345 val={'recall@5': 0.020344287157058716, 'recall@10': 0.031969595700502396, 'ndcg@5': 0.013385209254920483, 'ndcg@10': 0.017079513520002365} best=5 steps=1285 seconds=34.05
+INFO:root:Epoch 6/150 loss=3.45504 val={'recall@5': 0.02056785114109516, 'recall@10': 0.03554661199450493, 'ndcg@5': 0.01339343748986721, 'ndcg@10': 0.018121525645256042} best=6 steps=1542 seconds=33.08
+INFO:root:Epoch 7/150 loss=3.23005 val={'recall@5': 0.02436843328177929, 'recall@10': 0.03822937607765198, 'ndcg@5': 0.015150949358940125, 'ndcg@10': 0.01957901008427143} best=7 steps=1799 seconds=33.36
+INFO:root:Epoch 8/150 loss=3.02688 val={'recall@5': 0.027945449575781822, 'recall@10': 0.040017884224653244, 'ndcg@5': 0.017026590183377266, 'ndcg@10': 0.020889218896627426} best=8 steps=2056 seconds=33.11
+INFO:root:Epoch 9/150 loss=2.84065 val={'recall@5': 0.030851777642965317, 'recall@10': 0.04515984654426575, 'ndcg@5': 0.018806912004947662, 'ndcg@10': 0.023389846086502075} best=9 steps=2313 seconds=33.85
+INFO:root:Epoch 10/150 loss=2.66606 val={'recall@5': 0.030851777642965317, 'recall@10': 0.04404202848672867, 'ndcg@5': 0.019092991948127747, 'ndcg@10': 0.02335265651345253} best=9 steps=2570 seconds=32.88
+INFO:root:Epoch 11/150 loss=2.49605 val={'recall@5': 0.03062821365892887, 'recall@10': 0.04918399453163147, 'ndcg@5': 0.019545266404747963, 'ndcg@10': 0.025515275076031685} best=11 steps=2827 seconds=33.16
+INFO:root:Epoch 12/150 loss=2.33929 val={'recall@5': 0.030404649674892426, 'recall@10': 0.051643192768096924, 'ndcg@5': 0.018997356295585632, 'ndcg@10': 0.025929072871804237} best=12 steps=3084 seconds=33.75
+INFO:root:Epoch 13/150 loss=2.19538 val={'recall@5': 0.031969595700502396, 'recall@10': 0.05387882888317108, 'ndcg@5': 0.01985888183116913, 'ndcg@10': 0.026998817920684814} best=13 steps=3341 seconds=34.15
+INFO:root:Epoch 14/150 loss=2.06529 val={'recall@5': 0.03442879393696785, 'recall@10': 0.05678515508770943, 'ndcg@5': 0.02187797985970974, 'ndcg@10': 0.02905910648405552} best=14 steps=3598 seconds=33.43
+INFO:root:Epoch 15/150 loss=1.95258 val={'recall@5': 0.038900066167116165, 'recall@10': 0.061703555285930634, 'ndcg@5': 0.023803172633051872, 'ndcg@10': 0.031156666576862335} best=15 steps=3855 seconds=36.26
+INFO:root:Epoch 16/150 loss=1.85368 val={'recall@5': 0.038900066167116165, 'recall@10': 0.06304493546485901, 'ndcg@5': 0.023583056405186653, 'ndcg@10': 0.03140589967370033} best=16 steps=4112 seconds=33.75
+INFO:root:Epoch 17/150 loss=1.77180 val={'recall@5': 0.03979432210326195, 'recall@10': 0.06528057157993317, 'ndcg@5': 0.02553953230381012, 'ndcg@10': 0.033849071711301804} best=17 steps=4369 seconds=32.63
+INFO:root:Epoch 18/150 loss=1.70271 val={'recall@5': 0.04270064830780029, 'recall@10': 0.06796333193778992, 'ndcg@5': 0.027224170044064522, 'ndcg@10': 0.03526843711733818} best=18 steps=4626 seconds=34.99
+INFO:root:Epoch 19/150 loss=1.64399 val={'recall@5': 0.043594904243946075, 'recall@10': 0.06729264557361603, 'ndcg@5': 0.026858225464820862, 'ndcg@10': 0.03451608866453171} best=18 steps=4883 seconds=34.8
+INFO:root:Epoch 20/150 loss=1.59455 val={'recall@5': 0.041582830250263214, 'recall@10': 0.07176391780376434, 'ndcg@5': 0.02662183903157711, 'ndcg@10': 0.03637741133570671} best=20 steps=5140 seconds=32.93
+INFO:root:Epoch 21/150 loss=1.55287 val={'recall@5': 0.04560697451233864, 'recall@10': 0.07288173586130142, 'ndcg@5': 0.02882436476647854, 'ndcg@10': 0.03764313831925392} best=21 steps=5397 seconds=33.45
+INFO:root:Epoch 22/150 loss=1.51740 val={'recall@5': 0.04694835841655731, 'recall@10': 0.0791415125131607, 'ndcg@5': 0.029383113607764244, 'ndcg@10': 0.03980045020580292} best=22 steps=5654 seconds=32.78
+INFO:root:Epoch 23/150 loss=1.48757 val={'recall@5': 0.04560697451233864, 'recall@10': 0.07735300809144974, 'ndcg@5': 0.029401667416095734, 'ndcg@10': 0.039827071130275726} best=23 steps=5911 seconds=33.13
+INFO:root:Epoch 24/150 loss=1.46177 val={'recall@5': 0.04985468462109566, 'recall@10': 0.08070646226406097, 'ndcg@5': 0.030420424416661263, 'ndcg@10': 0.040489427745342255} best=24 steps=6168 seconds=33.53
+INFO:root:Epoch 25/150 loss=1.43964 val={'recall@5': 0.049407556653022766, 'recall@10': 0.08048290014266968, 'ndcg@5': 0.030468612909317017, 'ndcg@10': 0.04049932584166527} best=25 steps=6425 seconds=33.6
+INFO:root:Epoch 26/150 loss=1.41962 val={'recall@5': 0.050078246742486954, 'recall@10': 0.07824726402759552, 'ndcg@5': 0.0304843932390213, 'ndcg@10': 0.03965946286916733} best=25 steps=6682 seconds=35.58
+INFO:root:Epoch 27/150 loss=1.40159 val={'recall@5': 0.053208138793706894, 'recall@10': 0.08137714862823486, 'ndcg@5': 0.03175848349928856, 'ndcg@10': 0.04089763015508652} best=27 steps=6939 seconds=33.54
+INFO:root:Epoch 28/150 loss=1.38706 val={'recall@5': 0.053208138793706894, 'recall@10': 0.08204784244298935, 'ndcg@5': 0.03212374448776245, 'ndcg@10': 0.04137660935521126} best=28 steps=7196 seconds=33.1
+INFO:root:Epoch 29/150 loss=1.37271 val={'recall@5': 0.05231388285756111, 'recall@10': 0.08025933057069778, 'ndcg@5': 0.03225145861506462, 'ndcg@10': 0.04123686999082565} best=28 steps=7453 seconds=32.27
+INFO:root:Epoch 30/150 loss=1.36211 val={'recall@5': 0.052090320736169815, 'recall@10': 0.0845070406794548, 'ndcg@5': 0.03213317319750786, 'ndcg@10': 0.04263639450073242} best=30 steps=7710 seconds=33.26
+INFO:root:Epoch 31/150 loss=1.34840 val={'recall@5': 0.056338027119636536, 'recall@10': 0.08718980848789215, 'ndcg@5': 0.034035034477710724, 'ndcg@10': 0.04385831207036972} best=31 steps=7967 seconds=33.4
+INFO:root:Epoch 32/150 loss=1.33957 val={'recall@5': 0.05522020906209946, 'recall@10': 0.09121394902467728, 'ndcg@5': 0.0339847207069397, 'ndcg@10': 0.04563193395733833} best=32 steps=8224 seconds=32.7
+INFO:root:Epoch 33/150 loss=1.33103 val={'recall@5': 0.05700871720910072, 'recall@10': 0.08875475078821182, 'ndcg@5': 0.03504781797528267, 'ndcg@10': 0.0452563650906086} best=32 steps=8481 seconds=32.32
+INFO:root:Epoch 34/150 loss=1.32199 val={'recall@5': 0.057455845177173615, 'recall@10': 0.08786049485206604, 'ndcg@5': 0.035854700952768326, 'ndcg@10': 0.04563368484377861} best=34 steps=8738 seconds=32.94
+INFO:root:Epoch 35/150 loss=1.31415 val={'recall@5': 0.05767941102385521, 'recall@10': 0.0900961309671402, 'ndcg@5': 0.03523487597703934, 'ndcg@10': 0.04573773220181465} best=35 steps=8995 seconds=34.3
+INFO:root:Epoch 36/150 loss=1.30846 val={'recall@5': 0.05723228305578232, 'recall@10': 0.09568522125482559, 'ndcg@5': 0.034949447959661484, 'ndcg@10': 0.047324154525995255} best=36 steps=9252 seconds=43.44
+INFO:root:Epoch 37/150 loss=1.30003 val={'recall@5': 0.05969148129224777, 'recall@10': 0.0950145348906517, 'ndcg@5': 0.03628098592162132, 'ndcg@10': 0.04768719524145126} best=37 steps=9509 seconds=45.0
+INFO:root:Epoch 38/150 loss=1.29392 val={'recall@5': 0.059467919170856476, 'recall@10': 0.09367314726114273, 'ndcg@5': 0.03606047481298447, 'ndcg@10': 0.047043804079294205} best=37 steps=9766 seconds=33.29
+INFO:root:Epoch 39/150 loss=1.28875 val={'recall@5': 0.05454951897263527, 'recall@10': 0.0900961309671402, 'ndcg@5': 0.03378339111804962, 'ndcg@10': 0.04532888904213905} best=37 steps=10023 seconds=32.76
+INFO:root:Epoch 40/150 loss=1.28242 val={'recall@5': 0.06080929934978485, 'recall@10': 0.09657947719097137, 'ndcg@5': 0.036523621529340744, 'ndcg@10': 0.04807025194168091} best=40 steps=10280 seconds=32.64
+INFO:root:Epoch 41/150 loss=1.27541 val={'recall@5': 0.056338027119636536, 'recall@10': 0.0898725688457489, 'ndcg@5': 0.03597651794552803, 'ndcg@10': 0.04684215411543846} best=40 steps=10537 seconds=32.41
+INFO:root:Epoch 42/150 loss=1.27017 val={'recall@5': 0.05924435332417488, 'recall@10': 0.09590878337621689, 'ndcg@5': 0.037393033504486084, 'ndcg@10': 0.04919111728668213} best=42 steps=10794 seconds=33.25
+INFO:root:Epoch 43/150 loss=1.26334 val={'recall@5': 0.06147998943924904, 'recall@10': 0.0954616591334343, 'ndcg@5': 0.03825829178094864, 'ndcg@10': 0.04924826696515083} best=43 steps=11051 seconds=33.8
+INFO:root:Epoch 44/150 loss=1.25765 val={'recall@5': 0.06080929934978485, 'recall@10': 0.09590878337621689, 'ndcg@5': 0.03804038465023041, 'ndcg@10': 0.049277327954769135} best=44 steps=11308 seconds=32.51
+INFO:root:Epoch 45/150 loss=1.25207 val={'recall@5': 0.05857366323471069, 'recall@10': 0.09277889877557755, 'ndcg@5': 0.03695635125041008, 'ndcg@10': 0.04802572354674339} best=44 steps=11565 seconds=33.59
+INFO:root:Epoch 46/150 loss=1.24738 val={'recall@5': 0.06304493546485901, 'recall@10': 0.09792085736989975, 'ndcg@5': 0.0390830859541893, 'ndcg@10': 0.05029607191681862} best=46 steps=11822 seconds=34.14
+INFO:root:Epoch 47/150 loss=1.24135 val={'recall@5': 0.06438631564378738, 'recall@10': 0.09859155118465424, 'ndcg@5': 0.040345679968595505, 'ndcg@10': 0.05129528045654297} best=47 steps=12079 seconds=32.64
+INFO:root:Epoch 48/150 loss=1.23622 val={'recall@5': 0.06438631564378738, 'recall@10': 0.09836798906326294, 'ndcg@5': 0.040058162063360214, 'ndcg@10': 0.050946835428476334} best=47 steps=12336 seconds=33.26
+INFO:root:Epoch 49/150 loss=1.23179 val={'recall@5': 0.06013860926032066, 'recall@10': 0.09635591506958008, 'ndcg@5': 0.03805945813655853, 'ndcg@10': 0.049609921872615814} best=47 steps=12593 seconds=32.18
+INFO:root:Epoch 50/150 loss=1.22661 val={'recall@5': 0.06259781122207642, 'recall@10': 0.09769729524850845, 'ndcg@5': 0.03871769830584526, 'ndcg@10': 0.04995610564947128} best=47 steps=12850 seconds=32.76
+INFO:root:Epoch 51/150 loss=1.22226 val={'recall@5': 0.05924435332417488, 'recall@10': 0.09479096531867981, 'ndcg@5': 0.03693823143839836, 'ndcg@10': 0.048418208956718445} best=47 steps=13107 seconds=32.1
+INFO:root:Epoch 52/150 loss=1.21623 val={'recall@5': 0.06192711740732193, 'recall@10': 0.09814441949129105, 'ndcg@5': 0.03989394009113312, 'ndcg@10': 0.05152429640293121} best=52 steps=13364 seconds=33.31
+INFO:root:Epoch 53/150 loss=1.21217 val={'recall@5': 0.06080929934978485, 'recall@10': 0.1006036251783371, 'ndcg@5': 0.03890485316514969, 'ndcg@10': 0.05170319601893425} best=53 steps=13621 seconds=32.85
+INFO:root:Epoch 54/150 loss=1.20817 val={'recall@5': 0.06438631564378738, 'recall@10': 0.1006036251783371, 'ndcg@5': 0.04091877117753029, 'ndcg@10': 0.052571747452020645} best=54 steps=13878 seconds=32.32
+INFO:root:Epoch 55/150 loss=1.20344 val={'recall@5': 0.06304493546485901, 'recall@10': 0.09881511330604553, 'ndcg@5': 0.04076262190937996, 'ndcg@10': 0.052310068160295486} best=54 steps=14135 seconds=32.41
+INFO:root:Epoch 56/150 loss=1.19811 val={'recall@5': 0.06639838963747025, 'recall@10': 0.09970936924219131, 'ndcg@5': 0.041589461266994476, 'ndcg@10': 0.05230320617556572} best=54 steps=14392 seconds=32.32
+INFO:root:Epoch 57/150 loss=1.19281 val={'recall@5': 0.06282137334346771, 'recall@10': 0.09657947719097137, 'ndcg@5': 0.03939144313335419, 'ndcg@10': 0.05021063983440399} best=54 steps=14649 seconds=32.35
+INFO:root:Epoch 58/150 loss=1.18893 val={'recall@5': 0.06304493546485901, 'recall@10': 0.09814441949129105, 'ndcg@5': 0.041491977870464325, 'ndcg@10': 0.05270223319530487} best=58 steps=14906 seconds=33.95
+INFO:root:Epoch 59/150 loss=1.18547 val={'recall@5': 0.06416275352239609, 'recall@10': 0.09970936924219131, 'ndcg@5': 0.04132310673594475, 'ndcg@10': 0.05268531292676926} best=58 steps=15163 seconds=32.49
+INFO:root:Epoch 60/150 loss=1.17950 val={'recall@5': 0.06393919140100479, 'recall@10': 0.09836798906326294, 'ndcg@5': 0.04067441076040268, 'ndcg@10': 0.05182911455631256} best=58 steps=15420 seconds=31.62
+INFO:root:Epoch 61/150 loss=1.17632 val={'recall@5': 0.06550413370132446, 'recall@10': 0.1008271872997284, 'ndcg@5': 0.04131169244647026, 'ndcg@10': 0.05261798948049545} best=58 steps=15677 seconds=32.14
+INFO:root:Epoch 62/150 loss=1.17203 val={'recall@5': 0.06438631564378738, 'recall@10': 0.09993293136358261, 'ndcg@5': 0.040514834225177765, 'ndcg@10': 0.051887646317481995} best=58 steps=15934 seconds=32.07
+INFO:root:Epoch 63/150 loss=1.16701 val={'recall@5': 0.06505700945854187, 'recall@10': 0.09769729524850845, 'ndcg@5': 0.04197804257273674, 'ndcg@10': 0.052460625767707825} best=58 steps=16191 seconds=33.17
+INFO:root:Epoch 64/150 loss=1.16323 val={'recall@5': 0.06483344733715057, 'recall@10': 0.09948580712080002, 'ndcg@5': 0.04191312938928604, 'ndcg@10': 0.05295008048415184} best=64 steps=16448 seconds=32.38
+INFO:root:Epoch 65/150 loss=1.15852 val={'recall@5': 0.06729264557361603, 'recall@10': 0.09993293136358261, 'ndcg@5': 0.04362303391098976, 'ndcg@10': 0.05414317920804024} best=65 steps=16705 seconds=32.38
+INFO:root:Epoch 66/150 loss=1.15409 val={'recall@5': 0.06393919140100479, 'recall@10': 0.0954616591334343, 'ndcg@5': 0.040642622858285904, 'ndcg@10': 0.05078274756669998} best=65 steps=16962 seconds=33.12
+INFO:root:Epoch 67/150 loss=1.14931 val={'recall@5': 0.062150683254003525, 'recall@10': 0.09970936924219131, 'ndcg@5': 0.03907979652285576, 'ndcg@10': 0.051235444843769073} best=65 steps=17219 seconds=31.97
+INFO:root:Epoch 68/150 loss=1.14519 val={'recall@5': 0.06259781122207642, 'recall@10': 0.09769729524850845, 'ndcg@5': 0.040274422615766525, 'ndcg@10': 0.05157388001680374} best=65 steps=17476 seconds=33.57
+INFO:root:Epoch 69/150 loss=1.14177 val={'recall@5': 0.06416275352239609, 'recall@10': 0.09657947719097137, 'ndcg@5': 0.041738711297512054, 'ndcg@10': 0.052216801792383194} best=65 steps=17733 seconds=32.13
+INFO:root:Epoch 70/150 loss=1.13724 val={'recall@5': 0.06036217138171196, 'recall@10': 0.09792085736989975, 'ndcg@5': 0.03785019367933273, 'ndcg@10': 0.04994114860892296} best=65 steps=17990 seconds=32.1
+INFO:root:Epoch 71/150 loss=1.13373 val={'recall@5': 0.06505700945854187, 'recall@10': 0.09970936924219131, 'ndcg@5': 0.04071231186389923, 'ndcg@10': 0.05173376947641373} best=65 steps=18247 seconds=32.1
+INFO:root:Epoch 72/150 loss=1.12903 val={'recall@5': 0.06259781122207642, 'recall@10': 0.1006036251783371, 'ndcg@5': 0.04055282846093178, 'ndcg@10': 0.052682697772979736} best=65 steps=18504 seconds=32.23
+INFO:root:Epoch 73/150 loss=1.12615 val={'recall@5': 0.062150683254003525, 'recall@10': 0.09859155118465424, 'ndcg@5': 0.039419274777173996, 'ndcg@10': 0.05115854740142822} best=65 steps=18761 seconds=32.32
+INFO:root:Epoch 74/150 loss=1.12180 val={'recall@5': 0.06393919140100479, 'recall@10': 0.09903867542743683, 'ndcg@5': 0.040781017392873764, 'ndcg@10': 0.052044861018657684} best=65 steps=19018 seconds=32.06
+INFO:root:Epoch 75/150 loss=1.11730 val={'recall@5': 0.06796333193778992, 'recall@10': 0.10418064147233963, 'ndcg@5': 0.042059075087308884, 'ndcg@10': 0.053607337176799774} best=65 steps=19275 seconds=32.96
+INFO:root:Epoch 76/150 loss=1.11342 val={'recall@5': 0.06595126539468765, 'recall@10': 0.10418064147233963, 'ndcg@5': 0.041066691279411316, 'ndcg@10': 0.05350552499294281} best=65 steps=19532 seconds=32.67
+INFO:root:Epoch 77/150 loss=1.10963 val={'recall@5': 0.06505700945854187, 'recall@10': 0.09970936924219131, 'ndcg@5': 0.04191882535815239, 'ndcg@10': 0.05303585156798363} best=65 steps=19789 seconds=33.39
+INFO:root:Epoch 78/150 loss=1.10624 val={'recall@5': 0.06282137334346771, 'recall@10': 0.09859155118465424, 'ndcg@5': 0.038991060107946396, 'ndcg@10': 0.05049630627036095} best=65 steps=20046 seconds=31.79
+INFO:root:Epoch 79/150 loss=1.10251 val={'recall@5': 0.0634920671582222, 'recall@10': 0.09792085736989975, 'ndcg@5': 0.04111676290631294, 'ndcg@10': 0.05222783982753754} best=65 steps=20303 seconds=33.41
+INFO:root:Epoch 80/150 loss=1.09816 val={'recall@5': 0.06550413370132446, 'recall@10': 0.09725017100572586, 'ndcg@5': 0.041775282472372055, 'ndcg@10': 0.05203665792942047} best=65 steps=20560 seconds=32.4
+INFO:root:Epoch 81/150 loss=1.09495 val={'recall@5': 0.06684551388025284, 'recall@10': 0.09769729524850845, 'ndcg@5': 0.04277285560965538, 'ndcg@10': 0.05262811854481697} best=65 steps=20817 seconds=32.43
+INFO:root:Epoch 82/150 loss=1.09123 val={'recall@5': 0.06460988521575928, 'recall@10': 0.09993293136358261, 'ndcg@5': 0.040490325540304184, 'ndcg@10': 0.05183882638812065} best=65 steps=21074 seconds=33.1
+INFO:root:Epoch 83/150 loss=1.08724 val={'recall@5': 0.06528057157993317, 'recall@10': 0.09814441949129105, 'ndcg@5': 0.04099373519420624, 'ndcg@10': 0.051591988652944565} best=65 steps=21331 seconds=32.23
+INFO:root:Epoch 84/150 loss=1.08353 val={'recall@5': 0.06483344733715057, 'recall@10': 0.09836798906326294, 'ndcg@5': 0.041125521063804626, 'ndcg@10': 0.051887836307287216} best=65 steps=21588 seconds=33.03
+INFO:root:Epoch 85/150 loss=1.08020 val={'recall@5': 0.061032865196466446, 'recall@10': 0.09456740319728851, 'ndcg@5': 0.03868405893445015, 'ndcg@10': 0.04947184398770332} best=65 steps=21845 seconds=33.15
+/mnt/home/lxh/miniconda3/envs/mit/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+INFO:root:Saved final test metrics JSON to /mnt/home/lxh/Graph-rec-sid/DeSE-SID/outputs/Beauty/gris_ddp/recdmon/seed-42/metrics.json
+INFO:root:Finished at epoch 85, best epoch 65, test={'recall@5': 0.046460673213005066, 'recall@10': 0.07302240282297134, 'ndcg@5': 0.029773598536849022, 'ndcg@10': 0.03828374668955803}

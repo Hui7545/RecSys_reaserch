@@ -1,0 +1,46 @@
+{
+  "dataset": "Amazon Reviews 2014 Beauty 5-core",
+  "encoder": "sentence-transformers/sentence-t5-base",
+  "split": {
+    "users": 22363,
+    "items": 12101,
+    "interactions": 198502,
+    "train_interactions": 153776,
+    "validation_targets": 22363,
+    "test_targets": 22363,
+    "train_catalog_size": 12068,
+    "train_adjacent_pairs": 131413,
+    "undirected_edges": 111649,
+    "undirected_weight": 131413,
+    "holdout_per_user": 2
+  },
+  "source_sid": "DeSE-SID/outputs/Beauty/bottom_up/balanced_k3/Beauty.sem_ids",
+  "source_sid_sha256": "0fd628bf5c2998f81dc9a12527c8a5fd171d2488928b44abf1cd9d65525ec52f",
+  "data_sha256": {
+    "Beauty.inter.json": "ee5a1dbca3c8fb7651322f5b04f7a3965da655d01f6e80d366e4d60ac116b08c",
+    "items.json": "9dc382bb37fe5ca4801c8ddba77c9317a441ddec5be22bf06970fdef6b46afdf",
+    "Beauty.emb-sentence-t5-base-td.npy": "17d8d4253acb28e039d753862048f825aa7ff1aaa37b20227def00c9b4727a2c"
+  },
+  "configuration": {
+    "output": "/mnt/home/lxh/Graph-rec-sid/DeSE-SID-CFStudy/leaf/outputs/Beauty",
+    "threads": 4,
+    "seed": 42,
+    "dims": 48,
+    "l2": 0.001,
+    "leaf_iters": 28,
+    "alternations": 4,
+    "prefix_epochs": 10,
+    "folds": 3,
+    "teacher_top_k": 32,
+    "teacher_weights": [
+      0.25,
+      1.0,
+      4.0
+    ],
+    "max_history": 20,
+    "cf_selection": "minimum validation leaf NLL in non-singleton buckets"
+  },
+  "method": "fixed_prefix_leaf_catalog",
+  "leaf_order": "catalog",
+  "training_trace": []
+}
