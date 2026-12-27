@@ -1,7 +1,12 @@
-# Python 3.10+. Install a PyTorch build compatible with your CPU / GPU first.
-torch>=2.3,<3
+# Colab's CUDA-enabled PyTorch is supplied by the selected runtime.
 numpy>=1.26,<3
 scipy>=1.12,<2
 sentence-transformers==5.1.0
 transformers==4.57.3
 sentencepiece>=0.2,<1
+accelerate==1.8.1
+datasets==4.8.5
+tensorboard==2.19.0
+PyYAML==6.0.2
+scikit-learn>=1.5,<2
+tqdm>=4.66,<5

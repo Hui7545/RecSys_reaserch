@@ -5,6 +5,15 @@
 *.safetensors
 student.npz
 
+# Colab and local experiment outputs
+DeSE-SID/cache/AmazonReviews2014/
+DeSE-SID/outputs/**/logs/
+DeSE-SID/outputs/**/tensorboard/
+DeSE-SID/outputs/**/checkpoints/
+DeSE-SID/outputs/**/*.npz
+DeSE-SID/outputs/**/*.log
+DeSE-SID/outputs/**/validation-curve.json
+
 # Local runtime files
 __pycache__/
 *.pyc

@@ -278,21 +278,36 @@ def _prepare_beauty(
             encoded = _current_state(cache_dir / EMBEDDING_STATE, cache_dir)
             if reuse_embeddings and encoded is not None and encoded["data"] == previous:
                 return
-        raw_dir = cache_dir / "raw"
-        raw_dir.mkdir(exist_ok=True)
-        filenames = (REVIEWS_FILE, METADATA_FILE) if require_features else (REVIEWS_FILE,)
-        for name in filenames:
-            file = raw_dir / name
-            if not file.is_file():
-                _download(file)
-
-    if gris_cache is not None:
-        items, sequences, texts, embeddings = _read_gris(
-            gris_cache, reuse_embeddings=reuse_embeddings, require_features=require_features,
+        cached_inputs = (
+            items_path.is_file()
+            and interactions_path.is_file()
+            and (not require_features or texts_path.is_file())
         )
-    else:
-        items, sequences, texts = _read_raw(raw_dir, require_features=require_features)
-        embeddings = None
+        if cached_inputs:
+            items = _read_json(items_path)
+            sequences = _read_json(interactions_path)
+            texts = _read_json(texts_path) if texts_path.is_file() else None
+            embeddings = None
+            embedding_path = cache_dir / EMBEDDINGS_FILE
+            if reuse_embeddings and embedding_path.is_file():
+                embeddings = np.load(embedding_path, allow_pickle=False)
+        else:
+            raw_dir = cache_dir / "raw"
+            raw_dir.mkdir(exist_ok=True)
+            filenames = (REVIEWS_FILE, METADATA_FILE) if require_features else (REVIEWS_FILE,)
+            for name in filenames:
+                file = raw_dir / name
+                if not file.is_file():
+                    _download(file)
+
+    if raw_dir is not None or gris_cache is not None:
+        if gris_cache is not None:
+            items, sequences, texts, embeddings = _read_gris(
+                gris_cache, reuse_embeddings=reuse_embeddings, require_features=require_features,
+            )
+        else:
+            items, sequences, texts = _read_raw(raw_dir, require_features=require_features)
+            embeddings = None
 
     if not items or not sequences:
         raise ValueError("Beauty input has no items or interaction sequences")
