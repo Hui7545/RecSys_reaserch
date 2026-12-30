@@ -1,0 +1,5 @@
+# Use the CUDA build of PyTorch already installed in the Colab GPU runtime.
+transformers==4.57.3
+numpy>=1.26,<3
+einops>=0.8,<1
+gin-config==0.5.0
