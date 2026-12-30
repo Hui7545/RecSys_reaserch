@@ -1,4 +1,4 @@
-"""Recompute the four Colab experiment scores and paired confidence intervals."""
+"""Compare the residual CFID and SID baseline scores with paired confidence intervals."""
 
 import argparse
 import os
@@ -10,14 +10,9 @@ os.environ.setdefault("USE_TF", "0")
 os.environ.setdefault("USE_FLAX", "0")
 
 from .calendar_cfid import load_cfid
-from .data import ARCHIVE, ROOT, digest, load_tiger_data, read_json, save
+from .data import DATASETS, ROOT, archive_for, dataset_name, digest, load_tiger_data, read_json, save
 from .tiger_data import load_tokenizer
 from .tiger_eval import METRICS, TEST_FIELDS, native_items, score_predictions
-
-
-VARIANTS = ("sid", "raw", "residual", "shuffled")
-CONTRASTS = (("raw", "sid"), ("residual", "sid"), ("shuffled", "sid"),
-             ("residual", "raw"), ("residual", "shuffled"), ("raw", "shuffled"))
 
 
 def compare(a, b):
@@ -90,14 +85,15 @@ def verify_predictions(path, expected_hash, stored, cohort, token_to_item):
             for name in ("native", "catalog") for key in METRICS}
 
 
-def summarize(archive, runs):
-    data = load_tiger_data(archive)
+def summarize(archive, runs, *, data=None):
+    if data is None:
+        data = load_tiger_data(archive)
     base = read_json(runs / "sid/test-result.json")["protocol"]
     if base["smoke"] or "cfid" in base:
         raise ValueError("Use the full text SID baseline for paired evaluation")
-    tokenizer, _, _ = load_tokenizer(data, base["config"], archive)
+    tokenizer, config, _ = load_tokenizer(data, base["config"], archive)
     token_to_item = {path: i for i, path in enumerate(tokenizer.item2tokens.values())}
-    sid_path = archive / "calendar_rq/Beauty.sem_ids"
+    sid_path = Path(config["sem_ids_path"])
     sid = np.array(list(read_json(sid_path).values()))
     sid_hash = digest(sid_path)
     cohorts = {"validation": data.validation, "test": data.split.test}
@@ -105,17 +101,16 @@ def summarize(archive, runs):
     metrics = {name: {} for name in cohorts}
     selection, probes = {}, {}
     cf_weight = None
-    for variant in VARIANTS:
+    for variant in ("sid", "residual"):
         path = runs / variant
         record = read_json(path / "test-result.json")
         protocol = record["protocol"].copy()
         auxiliary = protocol.pop("cfid", None)
-        if variant != "sid":
-            weight = auxiliary["weight"]
-            if cf_weight is not None and weight != cf_weight:
-                raise ValueError("Use the same CFID loss weight across all three auxiliary runs")
-            cf_weight = weight
-            labels, settings = load_cfid(archive, data, variant, weight, record["seed"])
+        if variant == "residual":
+            if auxiliary is None:
+                raise ValueError("The residual run is missing its CFID protocol")
+            cf_weight = auxiliary["weight"]
+            labels, settings = load_cfid(archive, data, cf_weight)
             if auxiliary != settings:
                 raise ValueError(f"CFID labels differ for {variant}")
             probes[variant] = validation_probe(data, sid, labels.numpy())
@@ -142,18 +137,25 @@ def summarize(archive, runs):
                   primary="catalog NDCG@10, residual minus sid",
                   ci95_method="paired user normal approximation at fixed seed")
     for name, cohort in cohorts.items():
-        paired = {f"{a}_minus_{b}": paired_scores(predictions[name], a, b) for a, b in CONTRASTS}
+        paired = {"residual_minus_sid": paired_scores(predictions[name], "residual", "sid")}
         result[name] = dict(users=len(cohort.users), targets=len(cohort.targets), metrics=metrics[name], paired=paired)
     return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=ARCHIVE)
-    parser.add_argument("--runs", type=Path, default=ROOT / "runs/seed-42")
+    parser.add_argument("--dataset", choices=DATASETS, help="packaged dataset (default Beauty)")
+    parser.add_argument("--data", type=Path, help="override the frozen data and codebook directory")
+    parser.add_argument("--runs", type=Path, help="directory containing both full training runs")
     args = parser.parse_args()
-    result = summarize(args.data, args.runs)
-    save(args.runs / "paired-cfid.json", result)
+    archive = args.data or archive_for(args.dataset or "Beauty")
+    data = load_tiger_data(archive)
+    dataset = dataset_name(data.metadata)
+    if args.dataset is not None and args.dataset != dataset:
+        parser.error(f"{archive} contains {dataset} data, expected {args.dataset}")
+    runs = args.runs or ROOT / "runs" / dataset / "seed-42"
+    result = summarize(archive, runs, data=data)
+    save(runs / "paired-cfid.json", result)
     for name in ("validation", "test"):
         for variant, values in result[name]["metrics"].items():
             scores = values["catalog"]

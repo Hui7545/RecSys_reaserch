@@ -1,5 +1,8 @@
-/data/
 __pycache__/
 runs/
 rebuilt-codebooks/
 *.part
+*.pth
+!/data/Toys_and_Games/calendar_rq/rqvae.pth
+!/data/Toys_and_Games/cfid/residual/rqvae.pth
+!/data/Toys_and_Games/cfid/sasrec/model.pth

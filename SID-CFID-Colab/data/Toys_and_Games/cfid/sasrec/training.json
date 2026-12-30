@@ -1,0 +1,45 @@
+{
+  "config": {
+    "n_embd": 64,
+    "n_layer": 2,
+    "n_head": 2,
+    "n_inner": 256,
+    "activation_function": "gelu_new",
+    "embd_pdrop": 0.5,
+    "attn_pdrop": 0.5,
+    "layer_norm_epsilon": 1e-12,
+    "initializer_range": 0.02,
+    "loss_type": "ce",
+    "max_item_seq_len": 20,
+    "train_batch_size": 512,
+    "eval_batch_size": 512,
+    "resid_pdrop": 0.5,
+    "lr": 0.001
+  },
+  "seed": 42,
+  "catalog_items": 11636,
+  "train_rows": 95353,
+  "cutoff_utc": "2014-01-08",
+  "selection": "validation Recall@10 on unseen training-catalog items",
+  "best": {
+    "epoch": 18,
+    "loss": 7.190351902929116,
+    "best_epoch": 18,
+    "recall10": 0.028718145720134387,
+    "ndcg10": 0.016957011705165646
+  },
+  "stopped_epoch": 28,
+  "max_epochs": 100,
+  "items_sha256": "f1d8d6b19c2cd291575bf6e9e4055d1b82bd07a0bbb912166ce76c84fdda7054",
+  "embeddings_sha256": "1eac473c63fd538959c093d51afca13908a6f58872c3f36834c8cca17951b0c7",
+  "checkpoint_sha256": "2d5a5dae01b675f9aa18c78d73c3aa97a21e50661dbdbf1dc3acbdd24e449361",
+  "torch_version": "2.8.0+cu126",
+  "device_name": "NVIDIA GeForce GTX 1080 Ti",
+  "codebook_design_sha256": "b40fdae46f00bdaf5ad345f82a6861b8b288023186f0221e86c323518e285784",
+  "validation_design_sha256": "39259edc0bb171b178a9c8b30816b10dbf7090664f761ccc111fdbdc505a479d",
+  "source_sha256": {
+    "train_sasrec.py": "3faa3582ae0ea4aa529846dfff6d2b385eac9ba302a272b8bd12717168e24be7",
+    "models.py": "d26c2db4455478e7a5e86fc2ab76a71e42339008a5e65f6e2492cade2ea2daab",
+    "data.py": "cf5b8f15291f712761764c8de8dcf4d79c998ae58ed2949f262fa2ca7b1eca40"
+  }
+}

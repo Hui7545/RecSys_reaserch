@@ -1,4 +1,4 @@
-"""Train and evaluate the four portable TIGER experiment variants.
+"""Train and evaluate the SID baseline or residual CFID TIGER experiment.
 
 The training loop and epoch selection are adapted from chrono/train_tiger.py.
 """
@@ -17,14 +17,15 @@ import numpy as np
 import torch
 from transformers.optimization import get_scheduler
 
-from .data import ARCHIVE, ROOT, BATCH_SIZE, SEED, batches, digest, load_tiger_data, read_json, run_lock, save
+from .data import (BATCH_SIZE, DATASETS, ROOT, SEED, archive_for, batches, dataset_name, digest,
+                   load_tiger_data, read_json, run_lock, save)
 from .models import TIGER, init_seed
 from .tiger_data import basket_inputs, catalog_tokens, load_tokenizer, make_batch, user_tokens
 from .tiger_eval import evaluate
 
 
 CONFIG_PATH = Path(__file__).with_name("tiger_config.json")
-VARIANTS = ("sid", "raw", "residual", "shuffled")
+VARIANTS = ("sid", "residual")
 
 
 def state_digest(model):
@@ -169,8 +170,7 @@ def fit(tiger, data, tokens, device, out, protocol, *, cfid_labels=None):
     return checkpoint, trace[best_epoch - 1], trace[-1]["epoch"]
 
 
-def run(args, out):
-    data = load_tiger_data(args.data)
+def run(args, data, out):
     config = read_json(CONFIG_PATH)
     if args.smoke:
         data.train_rows = data.train_rows[:64]
@@ -187,12 +187,10 @@ def run(args, out):
     elif device.type != "cpu" or not args.smoke:
         raise ValueError("Use a CUDA device for the full run. CPU is available with --smoke.")
     if version("transformers") != "4.57.3":
-        raise RuntimeError("Install requirements.txt before running TIGER and its auxiliary T5 block.")
+        raise RuntimeError("Install requirements-colab.txt before running TIGER and its auxiliary T5 block.")
     init_seed(SEED, config["reproducibility"])
     tiger = TIGER(config, None, tokenizer)
     before = state_digest(tiger)
-    tiger.to(device)
-    tokens = catalog_tokens(data, tokenizer)
     lengths = data.split.train.length[data.train_rows]
     source_dir = Path(__file__).parent
     sources = ("data.py", "models.py", "tiger_data.py", "tiger_eval.py", "decode.py", "metrics.py",
@@ -213,15 +211,25 @@ def run(args, out):
         source_sha256={name: digest(source_dir / name) for name in sources},
     )
     cfid_labels = None
-    if args.variant != "sid":
+    if args.variant == "residual":
         from .calendar_cfid import load_cfid
 
-        cfid_labels, protocol["cfid"] = load_cfid(args.data, data, args.variant, args.cf_weight, SEED)
+        cfid_labels, protocol["cfid"] = load_cfid(args.data, data, args.cf_weight)
         protocol["training_objective"] += " plus weighted CFID cross-entropy on steps 1-3"
     protocol_path = out / "protocol.json"
     if protocol_path.is_file() and read_json(protocol_path) != protocol:
         raise ValueError("Existing output uses different settings or runtime. Choose a new output directory.")
+    result_path = out / "test-result.json"
+    if result_path.is_file():
+        result = read_json(result_path)
+        if (result["variant"] != args.variant or result["seed"] != SEED or result["protocol"] != protocol
+                or result["codebook_sha256"] != digest(Path(config["sem_ids_path"]))):
+            raise ValueError("Existing result uses a different experiment or protocol. Choose a new output directory.")
+        print(f"This run is complete: {result_path}", flush=True)
+        return
     save(protocol_path, protocol)
+    tiger.to(device)
+    tokens = catalog_tokens(data, tokenizer)
     print(f"{args.variant}: {len(data.train_rows)} training rows, {len(data.validation.users)} validation users, "
           f"{len(data.split.test.users)} test users, {protocol['device_name']}.", flush=True)
     checkpoint, validation, stopped = fit(tiger, data, tokens, device, out, protocol, cfid_labels=cfid_labels)
@@ -240,7 +248,7 @@ def run(args, out):
                   codebook_sha256=digest(Path(config["sem_ids_path"])), checkpoint_sha256=digest(checkpoint),
                   validation_metrics=validation_metrics, validation_predictions_sha256=digest(validation_path),
                   predictions_sha256=digest(path))
-    save(out / "test-result.json", result)
+    save(result_path, result)
     print(json.dumps({"validation": validation_metrics, "test": metrics}, indent=2), flush=True)
 
 
@@ -248,7 +256,8 @@ def main(variant=None):
     parser = argparse.ArgumentParser(description=__doc__)
     if variant is None:
         parser.add_argument("variant", choices=VARIANTS)
-    parser.add_argument("--data", type=Path, default=ARCHIVE, help="frozen data and codebook directory")
+    parser.add_argument("--dataset", choices=DATASETS, help="packaged dataset (default Beauty)")
+    parser.add_argument("--data", type=Path, help="override the frozen data and codebook directory")
     parser.add_argument("--out", type=Path, help="directory for this experiment's checkpoints and metrics")
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--microbatch", type=int, default=256)
@@ -265,13 +274,15 @@ def main(variant=None):
         torch.set_float32_matmul_precision("highest")
         torch.backends.cuda.matmul.allow_tf32 = False
         torch.backends.cudnn.allow_tf32 = False
-    out = args.out or ROOT / "runs" / ("smoke" if args.smoke else "seed-42") / args.variant
+    args.data = args.data or archive_for(args.dataset or "Beauty")
+    data = load_tiger_data(args.data)
+    dataset = dataset_name(data.metadata)
+    if args.dataset is not None and args.dataset != dataset:
+        parser.error(f"{args.data} contains {dataset} data, expected {args.dataset}")
+    out = args.out or ROOT / "runs" / dataset / ("smoke" if args.smoke else "seed-42") / args.variant
     out.mkdir(parents=True, exist_ok=True)
     with run_lock(out):
-        if (out / "test-result.json").exists():
-            print(f"This run is complete: {out / 'test-result.json'}", flush=True)
-            return
-        run(args, out)
+        run(args, data, out)
 
 
 if __name__ == "__main__":

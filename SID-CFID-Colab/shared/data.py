@@ -13,6 +13,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "data"
+DATASET_ARCHIVES = {"Beauty": ARCHIVE, "Toys_and_Games": ARCHIVE / "Toys_and_Games"}
+DATASETS = tuple(DATASET_ARCHIVES)
 SEED = 42
 MAX_HISTORY = 20
 BATCH_SIZE = 512
@@ -71,6 +73,17 @@ class TigerData:
     metadata: dict
 
 
+def archive_for(dataset):
+    return DATASET_ARCHIVES[dataset]
+
+
+def dataset_name(metadata):
+    dataset = metadata.get("dataset", "Beauty")
+    if dataset not in DATASETS:
+        raise ValueError(f"Unknown packaged dataset: {dataset}")
+    return dataset
+
+
 def digest(path):
     with path.open("rb") as stream:
         value = sha256()
@@ -109,6 +122,7 @@ def load_tiger_data(archive=ARCHIVE):
     design_path = archive / "design.json"
     inputs = read_json(archive / "inputs/manifest.json")
     metadata = index["metadata"]
+    dataset = dataset_name(metadata)
     design_hash = digest(design_path)
     path = archive / "split.npz"
     items_path = archive / "inputs/items.json"
@@ -116,7 +130,7 @@ def load_tiger_data(archive=ARCHIVE):
             or digest(items_path) != inputs["items_sha256"]
             or design_hash != inputs["codebook_design_sha256"]
             or design_hash != metadata["codebook_design_sha256"]):
-        raise ValueError("Beauty split or catalog differs from the packaged data")
+        raise ValueError(f"{dataset} split or catalog differs from the packaged data")
     coverage = read_json(design_path)["coverage"]
     items = read_json(items_path)
     with np.load(path, allow_pickle=False) as arrays:
@@ -130,8 +144,8 @@ def load_tiger_data(archive=ARCHIVE):
             or any(len(cohort.users) != coverage[name]["users_eligible"]
                    or len(cohort.targets) != coverage[name]["targets_eligible"]
                    for name, cohort in (("validation", validation), ("test", test)))):
-        raise ValueError("Packaged dataset counts differ from the Beauty design")
-    metadata = dict(metadata, portable_split_sha256=index["arrays_sha256"])
+        raise ValueError(f"Packaged dataset counts differ from the {dataset} design")
+    metadata = dict(metadata, dataset=dataset, portable_split_sha256=index["arrays_sha256"])
     return TigerData(split, np.arange(len(train.target)), train_users, validation, metadata)
 
 

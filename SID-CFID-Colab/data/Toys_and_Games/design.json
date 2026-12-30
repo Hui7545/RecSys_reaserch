@@ -1,0 +1,65 @@
+{
+  "dataset": "Toys_and_Games",
+  "protocol": "strict_global_calendar",
+  "coverage": {
+    "train_end_exclusive_utc": "2014-01-08",
+    "test_start_inclusive_utc": "2014-03-20",
+    "catalog_train_known": 11636,
+    "users_train_known": 17906,
+    "train_interactions": 134044,
+    "train_baskets": 81297,
+    "train_next_day_target_examples": 95353,
+    "train_directed_events": 152002,
+    "train_distinct_directed_edges": 146802,
+    "validation": {
+      "users_with_targets": 5712,
+      "targets_all": 13297,
+      "users_with_training_history": 4842,
+      "targets_with_training_history": 9533,
+      "targets_out_of_catalog_with_history": 354,
+      "targets_already_seen": 0,
+      "users_eligible": 4595,
+      "targets_eligible": 9179,
+      "users_eligible_single_target": 2544,
+      "first_day_range_utc": [
+        "2014-01-08",
+        "2014-03-19"
+      ],
+      "forward_seen_targets": 271,
+      "reverse_only_targets": 157,
+      "unseen_both_targets": 8751
+    },
+    "test": {
+      "users_with_targets": 5657,
+      "targets_all": 11516,
+      "users_with_training_history": 4708,
+      "targets_with_training_history": 7901,
+      "targets_out_of_catalog_with_history": 1307,
+      "targets_already_seen": 0,
+      "users_eligible": 3765,
+      "targets_eligible": 6594,
+      "users_eligible_single_target": 2365,
+      "first_day_range_utc": [
+        "2014-03-20",
+        "2014-07-23"
+      ],
+      "forward_seen_targets": 200,
+      "reverse_only_targets": 120,
+      "unseen_both_targets": 6274
+    },
+    "history": "Both cohorts use only the user's training-window history",
+    "item_features": "Frozen Sentence-T5 vectors from training-period reviews",
+    "target_interaction_ratio": [
+      8,
+      1,
+      1
+    ],
+    "validation_interactions": 16781,
+    "test_interactions": 16772
+  },
+  "review_source_url": "https://snap.stanford.edu/data/amazon/productGraph/categoryFiles/reviews_Toys_and_Games_5.json.gz",
+  "data_sha256": {
+    "reviews_Toys_and_Games_5.json.gz": "f9f0cc56ad6b5de15a1b0dd1c07fcfc9e7367efc73481f5d94d8065f91149286"
+  },
+  "split_source_sha256": "567825ec2ca6294259ce23da973a62264d801b50214c152b5cc2de25e240d08c"
+}

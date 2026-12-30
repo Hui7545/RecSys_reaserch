@@ -1,50 +1,68 @@
-# Beauty SID / CFID 的 Colab A100 实验包
+# SID / CFID 的 Colab A100 实验
 
-| 文件夹 | 实验 | 训练信号 |
-| --- | --- | --- |
-| [01_sid_baseline](01_sid_baseline/) | RQ-VAE + TIGER 基线 | 文本 SID 与 EOS |
-| [02_raw_cfid](02_raw_cfid/) | 原始 CFID | 文本 SID + 原始 SASRec 向量的三位量化码 |
-| [03_residual_cfid](03_residual_cfid/) | 残差 CFID | 文本 SID + 岭回归残差的三位量化码 |
-| [04_shuffled_cfid](04_shuffled_cfid/) | 打乱 CFID | 文本 SID + 按训练目标频次交换商品归属的残差码 |
+| Notebook | T5 训练信号 |
+| --- | --- |
+| [sid_baseline](01_sid_baseline/run.ipynb) | 文本 SID 和 EOS |
+| [residual_cfid](03_residual_cfid/run.ipynb) | 文本 SID 和 EOS，加上 SASRec 商品向量去除文本线性成分后的三位残差码 |
 
-每组目录包含一个 `run.ipynb` 和一个 `run.py`。四组都从头训练 TIGER，共用 `data/` 里的 Beauty 8:1:1 时间切分和既有码本，以及 `shared/` 里的模型和评估代码。训练集有 116,747 个监督样本。验证集有 5,664 名用户、9,492 个目标，测试集有 4,106 名用户、7,091 个目标。[切分记录](data/design.json)
+两组共用冻结的数据切分和文本 SID。Colab 直接读取预训练码本，运行 T5 训练、验证和测试。Toys & Games 的文本 SID、残差 CFID 和 SASRec 在本地预训练，商品向量、码本、模型权重和训练记录随数据一起提供。[Toys & Games 数据与产物](data/Toys_and_Games/)
+
+## 数据集
+
+两套数据来自 Amazon Reviews 2014 的 5-core 子集。按全局 UTC 日期边界将交互约按 8:1:1 分为训练、验证和测试。历史按活跃日聚合，同一用户的验证和测试都使用其训练期历史。商品目录、文本向量和码本均来自训练期。
+
+| 数据集 | 开始验证（UTC） | 开始测试（UTC） | 训练商品 | 训练样本 | 验证用户 / 目标 | 测试用户 / 目标 | 数据目录 |
+| --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| Beauty | 2014-03-07 | 2014-05-14 | 11,775 | 116,747 | 5,664 / 9,492 | 4,106 / 7,091 | 独立 ZIP 的 `data/` |
+| Toys & Games | 2014-01-08 | 2014-03-20 | 11,636 | 95,353 | 4,595 / 9,179 | 3,765 / 6,594 | [data/Toys_and_Games/](data/Toys_and_Games/design.json) |
+
+Toys 的 SASRec 在第 18 轮取得最高验证 Recall@10（2.8718%）和对应的 NDCG@10（1.6957%），第 28 轮早停。[SASRec 训练记录](data/Toys_and_Games/cfid/sasrec/training.json)
 
 ## 在 Google Colab 运行
 
-1. 把 `SID-CFID-Colab.zip` 上传到 Google Drive 的 `MyDrive` 根目录。需要改位置时，在 Notebook 的路径单元格修改 `ZIP_PATH`。
-2. 在本地解压得到对应组的 `run.ipynb`，从 Colab 上传并打开。在运行时设置选择 **A100 GPU**，按顺序运行单元格。安装单元格会使用 Colab 自带的 CUDA PyTorch，并安装原实验依赖的 Transformers 4.57.3。
-3. 正式结果默认保存在 Drive 的 `SID-CFID-Colab-runs/seed-42/<组名>`。短测试写入单独的 `smoke` 路径。若 Colab 断开，在相同运行时环境下重新运行同一个 Notebook，训练将从最近一次完成的轮次恢复。每个会话使用独立的输出目录。
+1. 将最新版 `SID-CFID-Colab.zip` 上传到 Google Drive 的 `MyDrive` 根目录。独立实验包支持 Beauty 和 Toys。训练 Toys 时也可上传 GitHub 主分支的 `RecSys_reaserch-main.zip`，它包含 Toys 训练所需的预处理数据和权重。若两个 ZIP 都存在，Toys 会读取修改时间较新的文件。Beauty 读取独立实验包。[下载 GitHub Toys 实验包](https://github.com/Hui7545/RecSys_reaserch/archive/refs/heads/main.zip)
+2. 从 ZIP 中取出所选实验的 `run.ipynb`，在 Colab 中上传并打开。将运行时设置为 **A100 GPU**，在第一个单元格选择 **Toys_and_Games**（默认）或 **Beauty**。按顺序运行前三个步骤。安装步骤使用 Colab 自带的 CUDA PyTorch，并安装 Transformers 4.57.3 和 NumPy。
+3. 正式结果保存在 Drive 的 `SID-CFID-Colab-runs/<数据集>/seed-42/<sid 或 residual>`。同一数据集的两组正式结果完成后，在任意 Notebook 运行可选的配对比较。短测试可启用 `SMOKE`，结果保存在该数据集的 `smoke` 目录。
 
-默认正式训练使用 FP32、seed 42、批量 512、微批量 256、10,000 步预热与 150 轮上限。验证集原生 Beam-20 NDCG@10 用来选检查点，耐心值 20。三个辅助组的损失权重为 0.1。验证和测试都会输出原生与目录约束两套排名。最终的 `checkpoints/best.pth` 保存 SID 推理模型。A100 与原训练硬件的数值差异可能造成指标波动。
+默认训练使用 FP32、seed 42、批量 512、微批量 256、10,000 步预热和 150 轮上限。残差 CFID 的辅助损失权重为 0.1。检查点按验证集原生 Beam-20 NDCG@10 选择，耐心值为 20。Colab 断开后，用同一数据集、运行名称、代码包和运行时配置重新运行，可从最近完成的轮次继续。
 
-每组会保存 `protocol.json`、`validation-curve.json`、`validation-predictions.npz`、`test-predictions.npz` 和 `test-result.json`。预测文件中使用训练目录商品索引和数字用户编号。商品索引可用 `data/inputs/items.json` 对照。
+每组写入 `protocol.json`、`validation-curve.json`、`validation-predictions.npz`、`test-predictions.npz` 和 `test-result.json`，并在 `checkpoints/best.pth` 保存选中的 T5 权重。验证和测试包含原生和目录约束两套排名。预测文件中的商品索引对应所选数据集的 `inputs/items.json`。配对比较会重新计算指标和逐用户配对区间，结果写入对应数据集运行目录中的 `paired-cfid.json`。
 
-## 命令行运行与配对比较
+## 本地训练 T5
 
-在解压后的包根目录执行。Linux GPU 环境需已有兼容 CUDA 的 PyTorch 2.6 或以上版本，原实验环境使用 PyTorch 2.8。
+在 `SID-CFID-Colab` 根目录执行。正式训练使用已有兼容 CUDA 的 PyTorch 2.6 或以上版本。
+
+~~~bash
+python -m pip install -r requirements-colab.txt
+python -B 01_sid_baseline/run.py --dataset Toys_and_Games
+python -B 03_residual_cfid/run.py --dataset Toys_and_Games
+python -B -m shared.compare --dataset Toys_and_Games
+~~~
+
+从独立实验包运行 Beauty 时，在三条命令中统一使用 `--dataset Beauty`。如果代码来自 GitHub 主分支，先解压独立实验包，在三条命令中加上 `--data /path/to/SID-CFID-Colab/data` 指向 Beauty 数据。默认结果目录为 `runs/<数据集>/seed-42`。短测试可给训练命令添加 `--smoke`，或用 `--device cpu --smoke` 在 CPU 上检查两种解码。
+
+## 本地复现预训练产物
+
+独立实验包带有重建所需的训练期 Sentence-T5 向量和交互。下列命令在独立实验包解压目录执行。使用 GitHub 主分支的代码时，给重建命令加上 `--data /path/to/SID-CFID-Colab/data/Toys_and_Games`，或按下文重新准备输入。默认每套码本训练 60,000 步，SASRec 按验证集 Recall@10 选择检查点。
 
 ~~~bash
 python -m pip install -r requirements.txt
-python -B 01_sid_baseline/run.py
-python -B 02_raw_cfid/run.py
-python -B 03_residual_cfid/run.py
-python -B 04_shuffled_cfid/run.py
-python -B -m shared.compare
+python -B -m shared.rebuild_codebooks --dataset Toys_and_Games --out rebuilt-codebooks/Toys_and_Games
+python -B 01_sid_baseline/run.py --data rebuilt-codebooks/Toys_and_Games --out runs/rebuilt/toys/sid
+python -B 03_residual_cfid/run.py --data rebuilt-codebooks/Toys_and_Games --out runs/rebuilt/toys/residual
+python -B -m shared.compare --data rebuilt-codebooks/Toys_and_Games --runs runs/rebuilt/toys
 ~~~
 
-比较入口会检查数据、码本、训练设置和预测文件，重新计算两种解码的指标及逐用户配对区间。在 Notebook 中，可运行附带的汇总单元格读取 Drive 下四组结果。汇总写入 `paired-cfid.json`。
-
-## 重建码本
-
-包内带有冻结的 Sentence-T5 评论向量。可从这些向量重建文本 SID，并从训练期日篮子重新训练 SASRec、原始 CFID 和残差 CFID。打乱对照会用残差码本在运行时生成。四组重新训练时共用同一个重建目录。
+如需从原始数据重建 Toys 切分与文本向量，准备 Amazon 2014 Toys & Games 5-core 评论归档及本地 Sentence-T5-base 快照。每件商品使用训练期最早的非空评论，编码器修订为 fc5d4628481afbbaaacd7af6bb07cf9d3865f781。[Amazon Reviews 2014 数据说明](https://jmcauley.ucsd.edu/data/amazon/links.html) · [Toys & Games 5-core 下载](https://snap.stanford.edu/data/amazon/productGraph/categoryFiles/reviews_Toys_and_Games_5.json.gz) · [Sentence-T5-base 快照](https://huggingface.co/sentence-transformers/sentence-t5-base/tree/fc5d4628481afbbaaacd7af6bb07cf9d3865f781)
 
 ~~~bash
-python -B -m shared.rebuild_codebooks --out rebuilt-codebooks
-python -B 01_sid_baseline/run.py --data rebuilt-codebooks --out runs/rebuilt/sid
-python -B 02_raw_cfid/run.py --data rebuilt-codebooks --out runs/rebuilt/raw
-python -B 03_residual_cfid/run.py --data rebuilt-codebooks --out runs/rebuilt/residual
-python -B 04_shuffled_cfid/run.py --data rebuilt-codebooks --out runs/rebuilt/shuffled
-python -B -m shared.compare --data rebuilt-codebooks --runs runs/rebuilt
+python -m pip install -r requirements.txt sentence-transformers==5.1.0
+python -B -m shared.prepare_toys \
+  --reviews /path/to/reviews_Toys_and_Games_5.json.gz \
+  --encoder /path/to/local/snapshots/fc5d4628481afbbaaacd7af6bb07cf9d3865f781 \
+  --out /path/to/toys-inputs
+python -B -m shared.rebuild_codebooks --dataset Toys_and_Games \
+  --data /path/to/toys-inputs --out rebuilt-codebooks/Toys_and_Games
 ~~~
 
 源自 GrIS 和 RQ-VAE-Recommender 的组件及适用许可证见 [licenses](licenses/)。

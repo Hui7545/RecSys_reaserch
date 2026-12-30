@@ -1,0 +1,88 @@
+{
+  "dataset": "Toys_and_Games",
+  "variant": "sid",
+  "seed": 42,
+  "steps": 60000,
+  "catalog_items": 11636,
+  "cutoff_utc": "2014-01-08",
+  "items_sha256": "f1d8d6b19c2cd291575bf6e9e4055d1b82bd07a0bbb912166ce76c84fdda7054",
+  "input_manifest_sha256": "3af5be9f97093a9e6c471cc7415feb34b4d5ca4804617ec1a5ee97369c296ca0",
+  "codebook_design_sha256": "b40fdae46f00bdaf5ad345f82a6861b8b288023186f0221e86c323518e285784",
+  "model_config": {
+    "input_dim": 768,
+    "hidden_dims": [
+      512,
+      256,
+      128
+    ],
+    "embed_dim": 32,
+    "codebook_size": 256,
+    "n_layers": 3,
+    "n_cat_features": 0,
+    "commitment_weight": 0.25,
+    "codebook_kmeans_init": false,
+    "codebook_mode": "ROTATION_TRICK",
+    "mlp_activation": "silu",
+    "decoder_output_normalize": true
+  },
+  "recipe": {
+    "batch_size": 256,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "warm_steps": 2500,
+    "warm_lr": 0.00075,
+    "refresh_every": 500,
+    "min_train_hits": 2,
+    "max_refresh": 256,
+    "refresh_until": 0,
+    "lr_ramp": 300,
+    "estimator": "rotation",
+    "code_reconstruction_weight": 0.0,
+    "pca_skip": false,
+    "decoder_noise": 0.0,
+    "mixup_weight": 0.0
+  },
+  "kmeans_iterations": 50,
+  "torch_version": "2.8.0+cu126",
+  "device_name": "NVIDIA GeForce GTX 1080 Ti",
+  "source_sha256": "e7f3b17a73736ef26f1fe858a7f65e406feb99131a79da05c0c6329b54bb5336",
+  "training_source_sha256": "1192d861adcb0b0091f78e306176e5de6ae4c4255e36574d5e3e4906d6dbec42",
+  "final_interval": {
+    "step": 60000,
+    "refreshed": [
+      0,
+      3,
+      18
+    ],
+    "active": [
+      256,
+      256,
+      256
+    ],
+    "perplexity": [
+      233.6295665343125,
+      210.61987285687334,
+      168.13649353812124
+    ],
+    "top1": [
+      0.014266070814712959,
+      0.019766242695084223,
+      0.031110347198349948
+    ],
+    "unique_triplets": 11570,
+    "largest_collision_group": 3,
+    "excess_collision_fraction": 0.005672052251632809,
+    "loss": 0.12798753380775452,
+    "reconstruction_loss": 0.12504342198371887,
+    "quantization_loss": 0.002944213105365634
+  },
+  "protocol": "strict_global_calendar",
+  "widths": [
+    256,
+    256,
+    256,
+    3
+  ],
+  "sid_sha256": "756b0cc101b0f2bef9cddafa07618d1fff78970558989f13bda76e0ed8f13795",
+  "checkpoint_sha256": "82ead2c1d8c464cd3bef1994d208c3d461140a7fa26f935b37e8a409c4a2fa4a"
+}

@@ -12,6 +12,7 @@ from torch.nn import functional as F
 from .data import BATCH_SIZE, MAX_HISTORY, SEED, batches, digest, load_tiger_data, save
 from .metrics import measure, top_items
 from .models import SASRec, init_seed
+from .train_tiger import save_state
 
 
 def batch_baskets(history, lengths, split, catalog):
@@ -60,6 +61,7 @@ def validate(model, split, validation, catalog):
 def train(archive, output, device, epochs=100):
     data = load_tiger_data(archive)
     split, train = data.split, data.split.train
+    output.mkdir(parents=True, exist_ok=True)
     items_path = archive / "inputs/items.json"
     if split.items != json.loads(items_path.read_text()):
         raise ValueError("SASRec requires the shared training catalog in SID order")
@@ -106,10 +108,14 @@ def train(archive, output, device, epochs=100):
         raise ValueError("Invalid SASRec item vectors")
     path = output / "items.npz"
     save(path, dict(embeddings=vectors))
+    checkpoint = output / "model.pth"
+    save_state(checkpoint, dict(model=best_state, config=config, epoch=best_epoch))
     save(output / "training.json", dict(config=config, seed=SEED, catalog_items=len(split.items),
          train_rows=len(targets), cutoff_utc=split.coverage["train_end_exclusive_utc"],
          selection="validation Recall@10 on unseen training-catalog items", best=trace[best_epoch - 1],
          stopped_epoch=epoch, max_epochs=epochs, items_sha256=digest(items_path), embeddings_sha256=digest(path),
+         checkpoint_sha256=digest(checkpoint), torch_version=str(torch.__version__),
+         device_name=torch.cuda.get_device_name(device) if device.type == "cuda" else "CPU",
          codebook_design_sha256=data.metadata["codebook_design_sha256"],
          validation_design_sha256=data.metadata["validation_design_sha256"],
          source_sha256={name: digest(Path(__file__).with_name(name))

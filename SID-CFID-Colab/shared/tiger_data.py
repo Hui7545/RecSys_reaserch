@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import numpy as np
 import torch
 
-from .data import MAX_HISTORY, digest, read_json
+from .data import MAX_HISTORY, dataset_name, digest, read_json
 
 
 @dataclass
@@ -30,7 +30,7 @@ class CalendarTokenizer:
 
 
 def load_tokenizer(data, config, archive):
-    path = archive / "calendar_rq/Beauty.sem_ids"
+    path = archive / "calendar_rq" / f"{dataset_name(data.metadata)}.sem_ids"
     manifest = read_json(path.with_name("training.json"))
     inputs = archive / "inputs/manifest.json"
     if (manifest["protocol"] != "strict_global_calendar"
