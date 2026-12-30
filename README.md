@@ -1,11 +1,5 @@
-# DeSE-SID Beauty reproduction
+# Beauty SID and CFID experiments
 
-This repository contains the DeSE-SID Beauty experiment prepared for a single Google Colab A100 GPU.
+Four TIGER experiments on the Beauty 8:1:1 global time split share one text RQ-VAE codebook. The runs cover the text SID baseline, raw CFID, residual CFID, and shuffled CFID.
 
-Open [DeSE-SID/DeSE-SID-Colab-A100.ipynb](DeSE-SID/DeSE-SID-Colab-A100.ipynb) in Google Colab, select an A100 runtime, and run the notebook cells in order. It reuses the checked-in Beauty cache, rebuilds the DeSE-SID codebook, trains TIGER on one GPU, then saves run artifacts to Google Drive.
-
-See [DeSE-SID/README.md](DeSE-SID/README.md) for the experiment setup, configuration, outputs, tests, and data attribution.
-
-## SID and CFID experiments on Colab A100
-
-The Beauty 8:1:1 global time split supports four TIGER runs with a shared text RQ-VAE codebook, including the SID baseline and the raw, residual, and shuffled CFID variants. Each run has its own Colab notebook and uses the prepared dataset archive in Google Drive. [SID-CFID-Colab setup](SID-CFID-Colab/README.md)
+Open the notebook for the experiment you want to run and select an A100 GPU. The notebooks load code from GitHub and read the prepared SID-CFID-Colab.zip archive from Google Drive. [Colab notebooks and setup](SID-CFID-Colab/README.md)

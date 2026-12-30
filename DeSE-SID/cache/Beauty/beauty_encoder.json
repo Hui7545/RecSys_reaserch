@@ -1,1 +1,0 @@
-{"encoder": "sentence-transformers/sentence-t5-base", "data": {"files": {"items.json": [169414, 1798083246513923042], "Beauty.inter.json": [1400360, 1798083246644922920], "texts.json": [6860472, 1798083246739922831]}}, "files": {"Beauty.emb-sentence-t5-base-td.npy": [37174400, 1798090986275592145]}}
